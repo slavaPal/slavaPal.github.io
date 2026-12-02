@@ -1263,7 +1263,7 @@ $('#f').addEventListener('submit', e=>{
       const txt=el('div');
       txt.append(el('div', null, isOk(p.status)
         ? `Готово! ${p.gameName || p.nick}: ${p.rank}, ${p.wr}% побед за ${p.games} матчей.`
-        : 'Вы зарегистрированы! Сейчас рейтинг предварительный — по рангу, который вы указали. Настоящий появится после ночной проверки (каждый день в 00:00 МСК).'));
+        : 'Вы зарегистрированы! Сейчас рейтинг предварительный — по рангу, который вы указали. Настоящий появится после ежедневной проверки (каждый день в 12:00 МСК).'));
       txt.append(el('div','hint','Обязательно проверьте UID кнопкой ниже: должен открыться ВАШ профиль. Если нет — зарегистрируйтесь ещё раз с тем же ником и правильным UID.'));
       const btns=el('div','row-btns');
       const a1=el('a','btn ghost','Моя карточка →'); a1.href=cardUrl(p.uid); a1.target='_top';
@@ -1980,7 +1980,7 @@ function renderCard(p){ window.__last=p;
     const a=el('a',null,'Проверить этот UID'); a.href=rdUrl(p.uid); a.target='_blank'; a.rel='noopener'; w.append(a);
     root.append(w);
   } else if(!isOk(p.status)){
-    root.append(el('div','infobox','Рейтинг предварительный — по заявленному рангу ('+(p.claimed||'не указан')+'). Проверка по rivalsdata проходит каждый день в 00:00 МСК.'));
+    root.append(el('div','infobox','Рейтинг предварительный — по заявленному рангу ('+(p.claimed||'не указан')+'). Проверка по rivalsdata проходит каждый день в 12:00 МСК.'));
   } else if(p.status!=='Проверен'){
     root.append(el('div','infobox', p.status + '. Рейтинг пока считается по заявленному рангу.'));
   }
