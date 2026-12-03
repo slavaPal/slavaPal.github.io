@@ -1919,14 +1919,19 @@ renderEvent(CFG.event);
 let T=null, tPoll=null;
 const RL = r => { const k=String(r||''); return k.indexOf('Vanguard')===0?'V':k.indexOf('Duelist')===0?'D':k.indexOf('Strategist')===0?'S':'F'; };
 const ST_RU = {none:'Турнир не объявлен', reg:'Регистрация открыта', closed:'Регистрация закрыта', draft:'Идёт драфт', teams:'Команды собраны', bracket:'Идёт турнир', done:'Турнир завершён'};
-function loadT(cb){
+// пока человек что-то вводит в форме, автообновление не перерисовывает вкладку (иначе всё набранное стирается)
+var FORM_DIRTY={};
+['admin','bets','tour'].forEach(id=>{ const sec=document.getElementById(id); if(!sec) return; sec.addEventListener('input',()=>{ FORM_DIRTY[id]=Date.now(); }); sec.addEventListener('change',()=>{ FORM_DIRTY[id]=Date.now(); }); });
+function busyForm(id){ const sec=document.getElementById(id), a=document.activeElement; return (sec && a && sec.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || (FORM_DIRTY[id] && Date.now()-FORM_DIRTY[id] < 10*60000); }
+function loadT(cb, poll){
   google.script.run.withSuccessHandler(t=>{ T=t; if(t.event!==undefined) renderEvent(t.event);
-      if(CUR_TAB==='tour') renderTour(); if(CUR_TAB==='bracket') renderBracket(); if(CUR_TAB==='bets') renderBets(); if(CUR_TAB==='admin') renderAdmin(); cb&&cb(); schedulePoll(); })
+      const ok=id=>!poll || !busyForm(id);
+      if(CUR_TAB==='tour' && ok('tour')) renderTour(); if(CUR_TAB==='bracket') renderBracket(); if(CUR_TAB==='bets' && ok('bets')) renderBets(); if(CUR_TAB==='admin' && ok('admin')) renderAdmin(); cb&&cb(); schedulePoll(); })
     .withFailureHandler(e=>toast(e.message||String(e))).getTournament(TOKEN||'');
 }
 function schedulePoll(){ clearTimeout(tPoll); if(!T) return;
   const live = (CUR_TAB==='tour' && T.status==='draft') ? 4000 : (['tour','bracket','bets','admin'].includes(CUR_TAB) ? 20000 : 0);
-  if(live) tPoll=setTimeout(()=>{ if(!document.hidden) loadT(); else schedulePoll(); }, live); }
+  if(live) tPoll=setTimeout(()=>{ if(!document.hidden) loadT(null, true); else schedulePoll(); }, live); }
 function rtBadge(v){ const r=el('span','rt'); r.append(...ratingText(v,r)); paint(r,v); return r; }
 function pcard(p, extra){
   const c=el('div','pc'); const av=framed(avatarSvg(p.avatar,'sm'),p.look); if(av) c.append(av);
@@ -1946,6 +1951,7 @@ function teamsBoard(teams, turnIdx){
   return g;
 }
 function renderTour(){
+  FORM_DIRTY.tour=0;
   const b=$('#tourBody'); b.replaceChildren(); if(!T){ b.textContent='Загрузка…'; return; }
   const h=el('div','t-head'); h.append(el('h2','pc-name',T.name||'Турнир')); h.append(el('span','chipst'+(T.status==='done'?' done':T.status==='none'?' off':''),ST_RU[T.status]||T.status)); b.append(h);
   if(T.date) b.append(el('div','t-sub',T.date));
@@ -2055,6 +2061,7 @@ function renderTroph(){
 
 // --- прогнозы
 function renderBets(){
+  FORM_DIRTY.bets=0;
   const b=$('#betsBody'); b.replaceChildren(); if(!T){ b.textContent='Загрузка…'; return; }
   b.append(el('h2','pc-name','Прогнозы'));
   b.append(el('p','hint','Угадай победителя матча — получишь ставку ×'+betK()+'. Ставка от '+(CFG.betMin||10)+' до '+(CFG.betMax||200)+' монет, один прогноз на матч. На матчи своей команды ставить нельзя. Монеты только внутренние — их нельзя купить или вывести.'));
@@ -2092,6 +2099,7 @@ function inputEl(ph,val,type){ const i=el('input'); i.placeholder=ph; if(val!=nu
 function field(label,node){ const d=el('div'); d.append(el('label',null,label),node); return d; }
 function playerSelect(exclude){ const s=el('select'); s.add(new Option('Выберите игрока…','')); (ALL||[]).slice().sort((a,b)=>a.nick.localeCompare(b.nick,'ru')).forEach(p=>{ if(!exclude||!exclude.includes(p.uid)) s.add(new Option(p.nick+' · '+p.uid, p.uid)); }); return s; }
 function renderAdmin(){
+  FORM_DIRTY.admin=0;
   const b=$('#adminBody'); b.replaceChildren(); if(!T||!ADM){ b.textContent='Загрузка…'; return; }
   b.append(el('h2','pc-name','Панель организатора'));
   // турнир
