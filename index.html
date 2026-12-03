@@ -670,6 +670,23 @@
   .sbtn:disabled{opacity:.4;cursor:default}
   /* сетка */
   .tab-troph{color:#ffd84a!important}
+  .feed{margin:0 0 16px;padding:10px 14px;background:var(--panel);border:1px solid var(--line)}
+  .feed-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}.feed-h b{font:10px 'Press Start 2P',monospace;color:var(--acc2)}
+  .feed-more{margin-left:auto;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:12px var(--fb)}
+  .feed-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 16px}.feed-l.open{grid-template-columns:1fr}
+  .feed-it{display:flex;align-items:baseline;gap:8px;font-size:13px;min-width:0}.feed-it.lnk{cursor:pointer}.feed-it.lnk:hover .ft{color:var(--acc)}
+  .feed-it .fi{flex:none;width:18px;text-align:center}.feed-it .ft{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.feed-l.open .ft{white-space:normal}
+  .feed-it time{flex:none;margin-left:auto;color:var(--mut);font-size:11px;white-space:nowrap}
+  @media(max-width:800px){ .feed-l{grid-template-columns:1fr} }
+  .st-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+  .st-tile{padding:10px 12px;background:var(--field);border:1px solid var(--line);display:flex;flex-direction:column}.st-tile small{color:var(--mut);font-size:12px}.st-tile b{font:20px 'Press Start 2P',monospace;margin:6px 0 2px;color:#ffd84a}.st-tile span{color:var(--mut);font-size:11px}
+  .st-chart{width:100%;max-width:760px;height:auto;display:block}
+  .st-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:6px}
+  .st-bar{position:relative;display:flex;justify-content:space-between;padding:5px 8px;margin:3px 0;font-size:13px;background:var(--field);overflow:hidden}.st-bar i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--acc2) 30%,transparent);z-index:0}.st-bar span,.st-bar b{position:relative;z-index:1}
+  .st-top{display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:14px}.st-top .n{color:var(--mut);width:18px}.st-top a{color:var(--txt);font-weight:700;text-decoration:none}.st-top small{margin-left:auto;color:var(--mut)}
+  .tgbox{margin-top:14px;padding:12px 14px;background:var(--field);border:1px solid var(--line)}.tgbox:empty{display:none}
+  .tg-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.tg-on{color:var(--ok);font-size:13px}.tg-off{color:var(--mut);font-size:13px}
+  .tg-kinds{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}
   .msg-c.pend{opacity:.55}.msg-c.fail .mtx{color:var(--bad)}
   .mfail{font-size:12px;color:var(--bad);display:flex;gap:8px;align-items:center;margin-top:3px}.mfail button{background:none;border:1px solid currentColor;color:inherit;font:inherit;padding:1px 6px;cursor:pointer}
   .mre{display:block;max-width:100%;text-align:left;margin:2px 0 3px;padding:3px 8px;border:0;border-left:3px solid var(--acc2);background:color-mix(in srgb,var(--acc2) 10%,transparent);color:var(--mut);font:12px/1.35 var(--fb);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1260,6 +1277,7 @@
   <div class="anbar hidden" id="announceBar" role="status"></div>
   <div class="evbar hidden" id="eventBar" role="status"></div>
   <section class="wh hidden" id="weekHeroes" aria-label="Герои недели"></section>
+  <section class="feed hidden" id="feed" aria-label="Что нового"></section>
   <div class="tabs">
     <button class="tab on" data-t="list">Игроки и рейтинг</button>
     <button class="tab" data-t="shop">Магазин</button>
@@ -1448,6 +1466,7 @@ const isNF = s => String(s||'').indexOf('Не найден') === 0;
 
 let CUR_TAB='list';
 function show(t){
+  if(typeof statHit==='function') setTimeout(()=>statHit(t),0);
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
   ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','bets','admin'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
   CUR_TAB=t;
@@ -1756,7 +1775,7 @@ function refreshMe(cb){
       renderAcct(); cb&&cb(); refreshMe.tries=(refreshMe.tries||0)+1; if(refreshMe.tries<=3) setTimeout(()=>refreshMe(), 4000*refreshMe.tries); }).getMe(TOKEN);
 }
 function renderAcct(){ if((ME&&ME.uid||'')!==(window.__meR||'')){ window.__meR=ME&&ME.uid||''; try{ if(ALL&&ALL.length) render(); }catch(e){} }
-  const a=$('#acct'); a.replaceChildren(); if(typeof installBtn==='function'){ const ib=installBtn(); if(ib) a.append(ib); } $('#adminTab').classList.toggle('hidden', !(ME&&ME.isAdmin)); if(ME&&ME.event!==undefined) renderEvent(ME.event);
+  const a=$('#acct'); a.replaceChildren(); if(typeof installBtn==='function'){ const ib=installBtn(); if(ib) a.append(ib); } $('#adminTab').classList.toggle('hidden', !(ME&&(ME.isAdmin||ME.isMod))); if(ME&&ME.event!==undefined) renderEvent(ME.event);
   if(ME){ const b=el('button','coinpill'); b.type='button'; b.title='Монеты и магазин'; b.append(coinIcon(), el('b',null,String(ME.coins)), document.createTextNode(ME.nick)); b.onclick=()=>show('shop');
     if(ME.daily && !ME.daily.claimed){ const d=el('button','dailybtn'); d.type='button'; d.title='Ежедневный бонус: день '+ME.daily.next+' из 7';
       d.append(giftIcon(), el('span',null,'Бонус +'+ME.daily.reward)); d.onclick=()=>claimDaily(d); a.append(d); }
@@ -1849,6 +1868,19 @@ function renderWeekHeroes(w){
   box.classList.toggle('hidden', !n);
 }
 google.script.run.withSuccessHandler(renderWeekHeroes).getWeekHeroes();
+// ===================== ЛЕНТА «ЧТО НОВОГО» =====================
+var FEED=[], FEED_OPEN=false;
+const FEED_IC={new:'👋',rank:'⬆',duel:'⚔',dayrec:'🏁',heroes:'🏅',mini:'🕹',slot:'🎰',chest:'📦',mystery:'❓',level:'⭐',mvp:'⭐',tour:'🏆',champ:'🏆',mod:'🛡'};
+function ago(t){ const s=Math.max(1,Math.round((Date.now()-t)/1000)); if(s<60) return 'только что'; const m=Math.round(s/60); if(m<60) return m+' мин назад'; const h=Math.round(m/60); if(h<24) return h+' ч назад'; const d=Math.round(h/24); return d===1?'вчера':d+' дн назад'; }
+function renderFeed(){
+  const box=$('#feed'); box.replaceChildren(); if(!FEED.length){ box.classList.add('hidden'); return; } box.classList.remove('hidden');
+  const h=el('div','feed-h'); h.append(el('b',null,'Что нового')); const more=el('button','feed-more',FEED_OPEN?'свернуть':'вся лента'); more.type='button'; more.onclick=()=>{ FEED_OPEN=!FEED_OPEN; renderFeed(); }; if(FEED.length>3) h.append(more); box.append(h);
+  const l=el('div','feed-l'+(FEED_OPEN?' open':'')); FEED.slice(0,FEED_OPEN?20:3).forEach(e=>{ const it=el('div','feed-it'); const tx=String(e.x).replace(/^[^\p{L}\p{N}@«"(]+/u,'');
+    it.append(el('span','fi',FEED_IC[e.k]||'•'), el('span','ft',tx), el('time',null,ago(e.t))); if(e.u){ it.classList.add('lnk'); it.onclick=()=>openCard(e.u); } l.append(it); }); box.append(l);
+}
+function loadFeed(){ google.script.run.withSuccessHandler(f=>{ FEED=f||[]; renderFeed(); }).withFailureHandler(()=>{}).getFeed(); }
+loadFeed(); setInterval(()=>{ if(!document.hidden && CUR_TAB==='list') loadFeed(); }, 90000);
+setTimeout(()=>statHit('list'), 1500);
 
 // --- пришелец: пролетает по экрану, поймал — получил монеты (до 5 в день)
 const INV_ROWS=['...a....a...','....a..a....','..xxxxxxxx..','.xxxxxxxxxx.','xxx..xx..xxx','xxxxxxxxxxxx','.xx.xxxx.xx.','.x........x.','x.x......x.x'];
@@ -1968,7 +2000,7 @@ function renderTour(){
   }
   if(T.status==='draft' && T.draft){
     const ti=T.draft.turn, team=T.teams[ti]; const mine = ME && team && (team.captain===ME.uid);
-    const canPick = ME && (mine || ME.isAdmin);
+    const canPick = ME && (mine || ME.isAdmin || ME.isMod);
     const tb=el('div','turn'+(mine?' mine':'')); tb.append(el('b',null, mine?'Ваш ход! Выберите игрока':'Ход: '+(team?team.name:'—')), el('span','hint','Пик '+(T.draft.pos+1)+' из '+T.draft.total+' · порядок «змейкой» · страница обновляется сама'));
     b.append(tb); b.append(teamsBoard(T.teams, ti));
     b.append(el('div','sh-h','Свободные игроки ('+T.draft.free.length+')'));
@@ -2000,7 +2032,7 @@ function matchBox(m){
     const name=tn(ti); if(name==null) row.append(el('span','tbd','ждём соперника')); else { row.append(el('span',null,(ti>=0?'#'+(ti+1)+' ':'')+name)); if(ti>=0) row.append(el('span','av',String(T.teams[ti].avg))); }
     box.append(row); });
   if((m.pool.a||m.pool.b)) box.append(el('div','pl','Прогнозы: '+m.pool.a+' / '+m.pool.b+' монет ('+m.pool.n+')'));
-  if(ME && ME.isAdmin && m.a!=null && m.b!=null && m.a>=0 && m.b>=0){
+  if(ME && (ME.isAdmin||ME.isMod) && m.a!=null && m.b!=null && m.a>=0 && m.b>=0){
     const ad=el('div','adm');
     if(m.res){ const u=el('button','sbtn alt','Отменить результат'); u.type='button'; u.onclick=()=>adm('undoResult',{match:m.id}); ad.append(u); }
     else { ['a','b'].forEach(sd=>{ const w=el('button','sbtn','Победа: '+tn(m[sd])); w.type='button'; w.onclick=()=>adm('result',{match:m.id,side:sd}); ad.append(w); });
@@ -2088,13 +2120,60 @@ function renderBets(){
       const st=m.my.status==='won'?el('span','won','+'+m.my.payout+' ✓'):m.my.status==='lost'?el('span','lost','−'+m.my.stake):el('span',null,m.my.stake+' на «'+T.teams[m[m.my.side]].name+'»'); r.append(st); b.append(r); }); }
 }
 
+// ===================== TELEGRAM В КАРТОЧКЕ =====================
+var TGI=null, TG_POLL=null;
+function loadTg(){ google.script.run.withSuccessHandler(r=>{ TGI=r.tg; renderTg(); }).withFailureHandler(()=>{}).getMyCard(TOKEN); }
+function renderTg(){
+  const b=$('#tgBox'); if(!b||!TGI) return; b.replaceChildren();
+  if(!TGI.ready){ if(ME&&ME.isAdmin) b.append(el('p','hint','Telegram-бот ещё не подключён: добавьте TG_TOKEN в свойства скрипта и запустите setupTelegram.')); return; }
+  const h=el('div','tg-h'); h.append(el('b',null,'Уведомления в Telegram'), el('span',TGI.linked?'tg-on':'tg-off',TGI.linked?'● подключено':'○ не подключено')); b.append(h);
+  if(!TGI.linked){ b.append(el('p','hint','Бот @'+TGI.bot+' напишет, когда вас вызовут на дуэль, упомянут в чате, начнётся турнир или изменится рейтинг. А командой /pin можно получить новый PIN, если забыли.'));
+    const c=el('button','btn','Подключить Telegram'); c.type='button'; c.onclick=()=>{ c.disabled=true; google.script.run.withSuccessHandler(r=>{ window.open(r.url,'_blank','noopener'); c.textContent='Нажмите «Start» в Telegram…';
+        let n=0; clearInterval(TG_POLL); TG_POLL=setInterval(()=>{ if(++n>40){ clearInterval(TG_POLL); c.disabled=false; c.textContent='Подключить Telegram'; return; } google.script.run.withSuccessHandler(rr=>{ if(rr.tg&&rr.tg.linked){ clearInterval(TG_POLL); TGI=rr.tg; renderTg(); toast('Telegram подключён!'); } }).getMyCard(TOKEN); }, 4000); })
+      .withFailureHandler(e=>{ c.disabled=false; toast(e.message||String(e)); }).tgLinkCode(TOKEN); }; b.append(c); return; }
+  const g=el('div','tg-kinds'); Object.keys(TGI.kinds).forEach(k=>{ const l=el('label','chk'); const cb=el('input'); cb.type='checkbox'; cb.checked=!!TGI.prefs[k]; cb.onchange=()=>{ const p=Object.assign({},TGI.prefs,{[k]:cb.checked}); google.script.run.withSuccessHandler(r=>{ TGI=r; toast('Сохранено'); }).withFailureHandler(e=>toast(e.message)).tgSettings(TOKEN,p); }; l.append(cb,document.createTextNode(' '+TGI.kinds[k])); g.append(l); }); b.append(g);
+  const off=el('button','btn ghost','Отключить Telegram'); off.type='button'; off.onclick=()=>google.script.run.withSuccessHandler(r=>{ TGI=r; renderTg(); }).withFailureHandler(e=>toast(e.message)).tgUnlink(TOKEN); b.append(off);
+}
+
+// ===================== СТАТИСТИКА =====================
+var STATS=null;
+function loadStats(){ google.script.run.withSuccessHandler(d=>{ STATS=d; renderStats(); }).withFailureHandler(e=>{ const x=$('#statBody'); if(x) x.textContent='Ошибка: '+(e.message||e); }).adminStats(TOKEN); }
+const TAB_RU={list:'Игроки и рейтинг',shop:'Магазин',prog:'Прогресс',tour:'Турнир',bracket:'Сетка',troph:'Трофеи',bets:'Прогнозы',slot:'Автомат',games:'Мини-игры',card:'Карточки игроков',chat:'Чат',admin:'Организатор'};
+function renderStats(){
+  const b=$('#statBody'); if(!b||!STATS) return; b.replaceChildren(); const D=STATS, t=D.today;
+  const tiles=el('div','st-tiles'); [['Сегодня заходили',t.v,'устройств'],['Вошли в аккаунт',t.u,'игроков'],['Сейчас онлайн',D.online,'в чате'],['Новых игроков',t.newp,'сегодня'],['Мини-игр',t.games,'сегодня'],['Дуэлей',t.duels,'сегодня'],['Сообщений',t.chat,'в чате сегодня'],['Спинов',t.spins,'в автомате сегодня']]
+    .forEach(([l,v,u])=>{ const c=el('div','st-tile'); c.append(el('small',null,l), el('b',null,String(v||0)), el('span',null,u)); tiles.append(c); }); b.append(tiles);
+  const days=D.days.concat([t]).slice(-14);
+  b.append(el('div','sh-h','Посетители за 14 дней'));
+  const NS='http://www.w3.org/2000/svg', W=640, H=170, L=28, B=26, max=Math.max(5,...days.map(x=>x.v)); const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('class','st-chart'); svg.setAttribute('role','img'); svg.setAttribute('aria-label','Посетители по дням');
+  const mk=(tg,a,txt)=>{ const e=document.createElementNS(NS,tg); for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; svg.append(e); return e; };
+  [0,0.5,1].forEach(f=>{ const y=H-B-(H-B-10)*f; mk('line',{x1:L,x2:W,y1:y,y2:y,stroke:'var(--line)','stroke-width':1}); mk('text',{x:L-6,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mut)'},String(Math.round(max*f))); });
+  const bw=(W-L)/Math.max(days.length,1);
+  days.forEach((x,i)=>{ const h=(H-B-10)*x.v/max, xx=L+i*bw+bw*0.18, isT=i===days.length-1; const r=mk('rect',{x:xx,y:H-B-h,width:bw*0.64,height:Math.max(h,1),fill:isT?'#ffd84a':'#7b5cff'}); const tt=document.createElementNS(NS,'title'); tt.textContent=x.d+': '+x.v+' посетителей, вошли '+x.u; r.append(tt);
+    if(x.v) mk('text',{x:xx+bw*0.32,y:H-B-h-4,'text-anchor':'middle','font-size':10,fill:'var(--txt)'},String(x.v));
+    if(i%2===days.length%2||days.length<8) mk('text',{x:xx+bw*0.32,y:H-8,'text-anchor':'middle','font-size':10,fill:'var(--mut)'},x.d.slice(8)+'.'+x.d.slice(5,7)); });
+  b.append(svg);
+  const two=el('div','st-two');
+  const tb=el('div'); tb.append(el('div','sh-h','Популярные вкладки (7 дней)')); const tabs=Object.entries(D.tabs||{}).sort((a,b)=>b[1]-a[1]); const tmax=tabs.length?tabs[0][1]:1;
+  if(!tabs.length) tb.append(el('p','hint','Данные появятся, когда игроки начнут заходить на новую версию сайта.'));
+  tabs.forEach(([k,v])=>{ const r=el('div','st-bar'); const f=el('i'); f.style.width=Math.round(v/tmax*100)+'%'; r.append(el('span',null,TAB_RU[k]||k), el('b',null,String(v)), f); tb.append(r); });
+  const ab=el('div'); ab.append(el('div','sh-h','Самые активные (7 дней)')); if(!D.top.length) ab.append(el('p','hint','Пока нет данных.'));
+  D.top.forEach((p,i)=>{ const r=el('div','st-top'); const a=el('a',null,p.nick); a.href=cardUrl(p.uid); a.target='_top'; r.append(el('span','n',String(i+1)), a, el('small',null,p.n+' '+(p.n%10===1&&p.n%100!==11?'действие':[2,3,4].includes(p.n%10)&&![12,13,14].includes(p.n%100)?'действия':'действий'))); ab.append(r); });
+  two.append(tb,ab); b.append(two);
+  b.append(el('p','hint','Активность — это мини-игры, дуэли, сообщения в чате и спины автомата. «Заходили» считает устройства (без личных данных), «вошли» — игроков с входом по UID. Каждую ночь итоги дня сохраняются в лист «Статистика» таблицы.'));
+  const rb=el('button','sbtn alt','Обновить'); rb.type='button'; rb.onclick=()=>{ b.textContent='Загрузка…'; loadStats(); }; b.append(rb);
+}
+// отметка захода и открытых вкладок (случайный id браузера, без личных данных)
+function statVid(){ let v=''; try{ v=localStorage.getItem('cpr_vid')||''; if(!v){ v=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4); localStorage.setItem('cpr_vid',v); } }catch(e){ v='anon'+Math.random().toString(36).slice(2,8); } return v; }
+function statHit(tab){ const SS=window.__statSeen=window.__statSeen||{}; if(SS[tab]) return; SS[tab]=1; try{ google.script.run.withFailureHandler(()=>{}).statHit(statVid(), TOKEN||'', tab); }catch(e){} }
+
 // ===================== ОРГАНИЗАТОР =====================
 const BM_SRC="(async()=>{\n  const API=__API__, TK=__TK__;\n  if(!/rivalsdata\\.com$/.test(location.hostname)){ alert('Сначала откройте rivalsdata.com, потом нажмите закладку.'); return; }\n  if(window.__cprRun) return; window.__cprRun=1;\n  const box=document.createElement('div'); box.style.cssText='position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#0e0b1d;color:#efeaff;font:14px/1.5 system-ui,sans-serif;padding:14px 16px;border:3px solid #7b5cff;min-width:260px;box-shadow:0 8px 30px rgba(0,0,0,.5)';\n  const say=(t)=>{ box.innerHTML='<b style=\"color:#ffd84a\">Console Play RU<\/b><br>'+t; }; document.body.append(box); say('Готовлю список игроков…');\n  const api=async(fn,args)=>{ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})}); const d=await r.json(); if(!d.ok) throw new Error(d.error||'ошибка'); return d.result; };\n  try{\n    const uids=await api('adminUids',[TK]); let batch=[], done=0, upd=0, nf=0;\n    const flush=async()=>{ if(!batch.length) return; const r=await api('adminSaveStats',[TK,batch]); upd+=r.updated; nf+=r.failed.length; batch=[]; };\n    for(const u of uids){\n      let item={uid:u, html:''};\n      try{ const r=await fetch('/player/'+u); const h=await r.text(); const i=h.indexOf('player:$R');\n        if(i>=0){ const cs=(h.match(/currentSeason:\\d+/)||[''])[0]; const e=h.indexOf('dehydratedData',i); item.html=cs+','+h.slice(i, e>0?e:i+20000); } }catch(e){}\n      batch.push(item); done++; say('Собираю данные: '+done+' из '+uids.length+'<br><small style=\"color:#9b93c4\">не закрывайте вкладку<\/small>');\n      if(batch.length>=10) await flush();\n      await new Promise(r=>setTimeout(r,500));\n    }\n    await flush();\n    say('Готово! Обновлено: '+upd+(nf?'<br>Не найдены на rivalsdata: '+nf:'')+'<br><small style=\"color:#9b93c4\">Рейтинг на сайте уже новый.<\/small>');\n  }catch(e){ say('<span style=\"color:#ff6b8a\">Ошибка: '+String(e.message||e)+'<\/span><br><small>Если вход устарел — возьмите новую закладку в панели организатора.<\/small>'); }\n  window.__cprRun=0; setTimeout(()=>box.remove(),15000);\n})();\n";
 let ADM=null;
 function adm(action,payload){ google.script.run.withSuccessHandler(t=>{ T=t; toast('Готово'); if(CUR_TAB==='admin') renderAdmin(); if(CUR_TAB==='bracket') renderBracket(); if(CUR_TAB==='tour') renderTour(); })
   .withFailureHandler(e=>toast(e.message||String(e))).adminTournament(TOKEN,action,payload||{}); }
 function loadAdmin(){
-  if(!ME||!ME.isAdmin){ $('#adminBody').textContent='Только для организатора.'; return; }
+  if(!ME||!(ME.isAdmin||ME.isMod)){ $('#adminBody').textContent='Только для организатора и помощников.'; return; }
   google.script.run.withSuccessHandler(d=>{ ADM=d; if(!T) loadT(); else renderAdmin(); }).withFailureHandler(e=>toast(e.message)).adminData(TOKEN);
 }
 function inputEl(ph,val,type){ const i=el('input'); i.placeholder=ph; if(val!=null) i.value=val; if(type) i.type=type; return i; }
@@ -2103,7 +2182,8 @@ function playerSelect(exclude){ const s=el('select'); s.add(new Option('Выбе
 function renderAdmin(){
   FORM_DIRTY.admin=0;
   const b=$('#adminBody'); b.replaceChildren(); if(!T||!ADM){ b.textContent='Загрузка…'; return; }
-  b.append(el('h2','pc-name','Панель организатора'));
+  const ORG=!!ADM.isOrg; b.append(el('h2','pc-name',ORG?'Панель организатора':'Панель помощника'));
+  if(!ORG) b.append(el('p','hint','Вы помощник организатора: можете вести турнир (участники, команды, сетка, результаты), модерировать чат и обновлять рейтинг закладкой. Создание турнира, кубки, монеты и настройки — у организатора.'));
   // турнир
   let s=el('div','adm-sec'); s.append(el('h3',null,'Турнир: '+(T.name||'не создан')+' — '+(ST_RU[T.status]||T.status)));
   let r=el('div','adm-row'); const nm=inputEl('Название',T.status==='none'?'':T.name), dt=inputEl('Дата и время',T.date), sz=inputEl('Игроков в команде',T.teamSize||6,'number');
@@ -2116,7 +2196,7 @@ function renderAdmin(){
   const opts=()=>({name:nm.value,date:dt.value,teamSize:sz.value,format:fmt.value,mode:mode.value,third:thb.checked});
   cr.onclick=()=>{ if(T.status!=='none' && !arm){ arm=true; cr.textContent='Точно? Текущий турнир удалится'; return; } adm('create',opts()); };
   const ed=el('button','sbtn alt','Сохранить настройки'); ed.type='button'; ed.onclick=()=>adm('edit',opts());
-  r.append(cr); if(T.status!=='none') r.append(ed); s.append(r);
+  r.append(cr); if(T.status!=='none') r.append(ed); if(ORG) s.append(r);
   if(T.status!=='none'){
     r=el('div','adm-row');
     if(T.status==='reg'){ const c=el('button','sbtn alt','Закрыть регистрацию'); c.type='button'; c.onclick=()=>adm('status',{status:'closed'}); r.append(c); }
@@ -2151,7 +2231,7 @@ function renderAdmin(){
       r=el('div','adm-row'); const mb=el('button','sbtn','Создать сетку ('+((T.format==='single')?'single':'double')+' elimination)'); mb.type='button'; mb.onclick=()=>adm('makeBracket'); r.append(mb);
       const gb=el('button','sbtn alt','Вводить результаты → вкладка «Сетка»'); gb.type='button'; gb.onclick=()=>show('bracket'); r.append(gb); s.append(r);
     }
-    if(T.bracket && T.bracket.champion!=null){ r=el('div','adm-row'); const se=inputEl('Номер сезона','', 'number'); const aw=el('button','sbtn','Выдать кубки чемпионам и финалистам'); aw.type='button'; aw.onclick=()=>adm('awardChampions',{season:se.value}); r.append(field('Сезон',se),aw); s.append(r); }
+    if(ORG && T.bracket && T.bracket.champion!=null){ r=el('div','adm-row'); const se=inputEl('Номер сезона','', 'number'); const aw=el('button','sbtn','Выдать кубки чемпионам и финалистам'); aw.type='button'; aw.onclick=()=>adm('awardChampions',{season:se.value}); r.append(field('Сезон',se),aw); s.append(r); }
     if((T.teams||[]).length && ['bracket','done'].includes(T.status)){ r=el('div','adm-row'); const mo=el('button','sbtn'+(T.mvp&&T.mvp.open?' alt':''), T.mvp&&T.mvp.open?'Подвести итоги MVP ('+T.mvp.total+' голосов)':'Открыть голосование за MVP'); mo.type='button';
       mo.onclick=()=>adm(T.mvp&&T.mvp.open?'mvpClose':'mvpOpen',{}); r.append(mo); if(T.mvp&&T.mvp.counts&&T.mvp.open){ const ld=Object.entries(T.mvp.counts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u,c])=>{ const p=(ALL||[]).find(x=>x.uid===u); return (p?p.nick:u)+': '+c; }).join(', '); if(ld) r.append(el('span','hint','Сейчас лидируют: '+ld)); } s.append(r); }
   }
@@ -2167,6 +2247,16 @@ function renderAdmin(){
   if(!rq.length) s.append(el('p','hint','Запросов нет. Игрок может нажать «Обновить мой рейтинг» в своей карточке.'));
   else { const l=el('div','arch-list'); rq.forEach(q=>{ const it=el('div','arch-it'); it.append(el('span',null,q.nick+' · UID '+q.uid+' · просил '+new Date(q.t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+(q.verified?' · проверен '+new Date(q.verified).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''))); l.append(it); }); s.append(l); s.append(el('p','hint','Список очистится сам после обновления закладкой.')); }
   b.append(s);
+  if(!ORG) return;
+  // помощники
+  s=el('div','adm-sec'); s.append(el('h3',null,'Помощники организатора'));
+  s.append(el('p','hint','Помощник может вести турнир (участники, команды, сетка, результаты, MVP), модерировать чат и обновлять рейтинг своей закладкой. Не может: создавать и удалять турниры, выдавать кубки и монеты, менять события, объявления и трофеи.'));
+  const ml=el('div','arch-list'); (ADM.mods||[]).forEach(m=>{ const it=el('div','arch-it'); it.append(el('span',null,'🛡 '+m.nick+' · UID '+m.uid)); const x=el('button','sbtn alt','Снять'); x.type='button'; x.onclick=()=>google.script.run.withSuccessHandler(d=>{ ADM=d; renderAdmin(); toast('Помощник снят'); }).withFailureHandler(e=>toast(e.message)).adminMods(TOKEN,'remove',m.uid); it.append(x); ml.append(it); });
+  if(!(ADM.mods||[]).length) ml.append(el('p','hint','Помощников пока нет.')); s.append(ml);
+  r=el('div','adm-row'); const msel=playerSelect((ADM.mods||[]).map(m=>m.uid).concat([ME.uid])); const mad=el('button','sbtn','Сделать помощником'); mad.type='button'; mad.onclick=()=>{ if(!msel.value) return toast('Выберите игрока'); google.script.run.withSuccessHandler(d=>{ ADM=d; renderAdmin(); toast('Помощник назначен'); }).withFailureHandler(e=>toast(e.message)).adminMods(TOKEN,'add',msel.value); };
+  r.append(field('Игрок',msel),mad); s.append(r); b.append(s);
+  // статистика
+  s=el('div','adm-sec'); s.id='statSec'; s.append(el('h3',null,'Статистика сайта')); const sb=el('div'); sb.id='statBody'; sb.textContent='Загрузка…'; s.append(sb); b.append(s); loadStats();
   // трофеи: турниры до сайта
   s=el('div','adm-sec'); s.append(el('h3',null,'Трофеи: турниры до сайта'));
   s.append(el('p','hint','Добавьте турнир, который проводили раньше. Ники — через запятую. Если ник совпадает с игроком сайта, он станет ссылкой на его карточку; если нет — просто сохранится текстом.'));
@@ -2310,6 +2400,7 @@ function render(){
 
 // --- карточка игрока
 function openCard(uid){
+  statHit('card');
   $('#cardTab').classList.remove('hidden'); show('card');
   $('#pc').textContent='Загрузка…';
   google.script.run.withSuccessHandler(renderCard).withFailureHandler(e=>$('#pc').textContent='Ошибка: '+e.message).getCard(uid);
@@ -2377,7 +2468,7 @@ function renderCard(p){ window.__last=p;
   if(ME && String(ME.uid)===String(p.uid)){ const eb=el('button','btn ghost pc-edit','✎ Редактировать мою карточку'); eb.type='button'; eb.onclick=startCardEdit; root.append(eb);
     const rf=el('button','btn ghost pc-edit','⟳ Обновить мой рейтинг'); rf.type='button'; rf.onclick=()=>{ window.open(rdUrl(p.uid),'_blank','noopener'); rf.disabled=true;
       google.script.run.withSuccessHandler(r=>{ toast(r.already?'Запрос уже отправлен — рейтинг обновится при ближайшем обновлении':'Готово! На rivalsdata нажмите «Update Matches», а рейтинг здесь обновится при ближайшем обновлении организатора'); }).withFailureHandler(e=>{ rf.disabled=false; toast(e.message||String(e)); }).requestRefresh(TOKEN); };
-    root.append(rf); }
+    root.append(rf); const tgb=el('div','tgbox'); tgb.id='tgBox'; root.append(tgb); loadTg(); }
   else if(ME && p.uid){ const db=el('button','btn ghost pc-edit','⚔ Вызвать на дуэль'); db.type='button'; db.onclick=()=>{ DU.preset=p.nick; show('games'); }; root.append(db); }
 
   // награды
@@ -2564,7 +2655,7 @@ function chForm(){
   t.addEventListener('input',()=>{ if(t.value.trim() && Date.now()-CH.typT>3000){ CH.typT=Date.now(); google.script.run.withFailureHandler(()=>{}).chatTyping(TOKEN, CH.room); } }); t.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); go(); } });
   send.onclick=go; upd(); row.append(cnt,send); f.append(t,row); if(foc) t.focus();
 }
-$('#chatFab').onclick=()=>chOpen(true);
+$('#chatFab').onclick=()=>{ chOpen(true); statHit('chat'); };
 $('#chClose').onclick=()=>chOpen(false);
 document.querySelectorAll('.ch-rooms button').forEach(b=>b.onclick=()=>chRoom(b.dataset.room));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && CH.open && $('#loginModal').classList.contains('hidden')) chOpen(false); });
