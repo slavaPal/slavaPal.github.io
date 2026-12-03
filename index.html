@@ -692,6 +692,7 @@
   .msg-c .mav{grid-row:1 / span 3}
   .ch-reply .rq{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}.ch-reply b{color:var(--txt)}
   .ch-reply button{margin-left:auto;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer}
+  .bmk{cursor:grab;text-decoration:none;border:2px dashed #ffd84a!important}
   .arch-list{display:flex;flex-direction:column;gap:6px}
   .arch-it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--field);border:1px solid var(--line);font-size:14px}
   .tr-ic{width:34px;height:34px}
@@ -2088,6 +2089,7 @@ function renderBets(){
 }
 
 // ===================== ОРГАНИЗАТОР =====================
+const BM_SRC="(async()=>{\n  const API=__API__, TK=__TK__;\n  if(!/rivalsdata\\.com$/.test(location.hostname)){ alert('Сначала откройте rivalsdata.com, потом нажмите закладку.'); return; }\n  if(window.__cprRun) return; window.__cprRun=1;\n  const box=document.createElement('div'); box.style.cssText='position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#0e0b1d;color:#efeaff;font:14px/1.5 system-ui,sans-serif;padding:14px 16px;border:3px solid #7b5cff;min-width:260px;box-shadow:0 8px 30px rgba(0,0,0,.5)';\n  const say=(t)=>{ box.innerHTML='<b style=\"color:#ffd84a\">Console Play RU<\/b><br>'+t; }; document.body.append(box); say('Готовлю список игроков…');\n  const api=async(fn,args)=>{ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})}); const d=await r.json(); if(!d.ok) throw new Error(d.error||'ошибка'); return d.result; };\n  try{\n    const uids=await api('adminUids',[TK]); let batch=[], done=0, upd=0, nf=0;\n    const flush=async()=>{ if(!batch.length) return; const r=await api('adminSaveStats',[TK,batch]); upd+=r.updated; nf+=r.failed.length; batch=[]; };\n    for(const u of uids){\n      let item={uid:u, html:''};\n      try{ const r=await fetch('/player/'+u); const h=await r.text(); const i=h.indexOf('player:$R');\n        if(i>=0){ const cs=(h.match(/currentSeason:\\d+/)||[''])[0]; const e=h.indexOf('dehydratedData',i); item.html=cs+','+h.slice(i, e>0?e:i+20000); } }catch(e){}\n      batch.push(item); done++; say('Собираю данные: '+done+' из '+uids.length+'<br><small style=\"color:#9b93c4\">не закрывайте вкладку<\/small>');\n      if(batch.length>=10) await flush();\n      await new Promise(r=>setTimeout(r,500));\n    }\n    await flush();\n    say('Готово! Обновлено: '+upd+(nf?'<br>Не найдены на rivalsdata: '+nf:'')+'<br><small style=\"color:#9b93c4\">Рейтинг на сайте уже новый.<\/small>');\n  }catch(e){ say('<span style=\"color:#ff6b8a\">Ошибка: '+String(e.message||e)+'<\/span><br><small>Если вход устарел — возьмите новую закладку в панели организатора.<\/small>'); }\n  window.__cprRun=0; setTimeout(()=>box.remove(),15000);\n})();\n";
 let ADM=null;
 function adm(action,payload){ google.script.run.withSuccessHandler(t=>{ T=t; toast('Готово'); if(CUR_TAB==='admin') renderAdmin(); if(CUR_TAB==='bracket') renderBracket(); if(CUR_TAB==='tour') renderTour(); })
   .withFailureHandler(e=>toast(e.message||String(e))).adminTournament(TOKEN,action,payload||{}); }
@@ -2153,6 +2155,17 @@ function renderAdmin(){
     if((T.teams||[]).length && ['bracket','done'].includes(T.status)){ r=el('div','adm-row'); const mo=el('button','sbtn'+(T.mvp&&T.mvp.open?' alt':''), T.mvp&&T.mvp.open?'Подвести итоги MVP ('+T.mvp.total+' голосов)':'Открыть голосование за MVP'); mo.type='button';
       mo.onclick=()=>adm(T.mvp&&T.mvp.open?'mvpClose':'mvpOpen',{}); r.append(mo); if(T.mvp&&T.mvp.counts&&T.mvp.open){ const ld=Object.entries(T.mvp.counts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u,c])=>{ const p=(ALL||[]).find(x=>x.uid===u); return (p?p.nick:u)+': '+c; }).join(', '); if(ld) r.append(el('span','hint','Сейчас лидируют: '+ld)); } s.append(r); }
   }
+  b.append(s);
+  // обновление рейтинга: закладка
+  s=el('div','adm-sec'); s.append(el('h3',null,'Обновить рейтинг сейчас'));
+  s.append(el('p','hint','Перетащите кнопку ниже на панель закладок браузера (один раз). Чтобы обновить рейтинг всех игроков: откройте rivalsdata.com и нажмите эту закладку — внизу справа появится ход обновления, займёт около минуты. Закладка работает только для вас как организатора; через 90 дней её нужно взять заново.'));
+  r=el('div','adm-row'); const bmk=el('a','sbtn bmk','⟳ Обновить рейтинг CPR'); bmk.href='javascript:'+encodeURIComponent(BM_SRC.replace('__API__',JSON.stringify(window.API_URL||'')).replace('__TK__',JSON.stringify(TOKEN))); bmk.onclick=e=>{ e.preventDefault(); toast('Перетащите эту кнопку на панель закладок, а не нажимайте её здесь'); };
+  const cp=el('button','sbtn alt','Скопировать адрес закладки'); cp.type='button'; cp.onclick=()=>{ try{ navigator.clipboard.writeText(bmk.href); toast('Скопировано: создайте закладку и вставьте это в поле «Адрес»'); }catch(e){ toast('Не удалось скопировать'); } };
+  const op=el('a','sbtn alt','Открыть rivalsdata.com'); op.href='https://rivalsdata.com/'; op.target='_blank'; op.rel='noopener';
+  r.append(bmk,cp,op); s.append(r);
+  const rq=ADM.refreshReq||[]; s.append(el('div','sh-h','Игроки просят обновить рейтинг ('+rq.length+')'));
+  if(!rq.length) s.append(el('p','hint','Запросов нет. Игрок может нажать «Обновить мой рейтинг» в своей карточке.'));
+  else { const l=el('div','arch-list'); rq.forEach(q=>{ const it=el('div','arch-it'); it.append(el('span',null,q.nick+' · UID '+q.uid+' · просил '+new Date(q.t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+(q.verified?' · проверен '+new Date(q.verified).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''))); l.append(it); }); s.append(l); s.append(el('p','hint','Список очистится сам после обновления закладкой.')); }
   b.append(s);
   // трофеи: турниры до сайта
   s=el('div','adm-sec'); s.append(el('h3',null,'Трофеи: турниры до сайта'));
@@ -2361,7 +2374,10 @@ function renderCard(p){ window.__last=p;
   const tags=el('div','pc-tags'); if(p.platform) tags.append(el('span',null,'🎮 '+p.platform)); if(p.mic) tags.append(el('span',null,'🎙 '+p.mic)); if(p.playtime) tags.append(el('span',null,'🕒 '+p.playtime));
   if(tags.childNodes.length) root.append(tags);
   root.append(stats);
-  if(ME && String(ME.uid)===String(p.uid)){ const eb=el('button','btn ghost pc-edit','✎ Редактировать мою карточку'); eb.type='button'; eb.onclick=startCardEdit; root.append(eb); }
+  if(ME && String(ME.uid)===String(p.uid)){ const eb=el('button','btn ghost pc-edit','✎ Редактировать мою карточку'); eb.type='button'; eb.onclick=startCardEdit; root.append(eb);
+    const rf=el('button','btn ghost pc-edit','⟳ Обновить мой рейтинг'); rf.type='button'; rf.onclick=()=>{ window.open(rdUrl(p.uid),'_blank','noopener'); rf.disabled=true;
+      google.script.run.withSuccessHandler(r=>{ toast(r.already?'Запрос уже отправлен — рейтинг обновится при ближайшем обновлении':'Готово! На rivalsdata нажмите «Update Matches», а рейтинг здесь обновится при ближайшем обновлении организатора'); }).withFailureHandler(e=>{ rf.disabled=false; toast(e.message||String(e)); }).requestRefresh(TOKEN); };
+    root.append(rf); }
   else if(ME && p.uid){ const db=el('button','btn ghost pc-edit','⚔ Вызвать на дуэль'); db.type='button'; db.onclick=()=>{ DU.preset=p.nick; show('games'); }; root.append(db); }
 
   // награды
