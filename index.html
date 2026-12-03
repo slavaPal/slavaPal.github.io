@@ -668,6 +668,35 @@
   .sbtn.alt{background:transparent;color:var(--txt);border:1px solid var(--line)}
   .sbtn:disabled{opacity:.4;cursor:default}
   /* сетка */
+  .tab-troph{color:#ffd84a!important}
+  .arch-list{display:flex;flex-direction:column;gap:6px}
+  .arch-it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--field);border:1px solid var(--line);font-size:14px}
+  .tr-ic{width:34px;height:34px}
+  .t-head .tr-ic{margin-right:4px}
+  .tr-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+  .tr-pl{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;text-align:center;text-decoration:none;color:var(--txt);background:var(--field);border:1px solid var(--line)}
+  .tr-pl.p1{border-color:#ffd84a;box-shadow:0 0 18px -6px #ffd84a;order:2}.tr-pl.p2{border-color:#c9d1e6;order:1;margin-top:16px}.tr-pl.p3{border-color:#d08a4a;order:3;margin-top:24px}
+  .tr-place{position:absolute;top:6px;left:8px;font:12px 'Press Start 2P',monospace;color:var(--mut)}
+  .tr-pl.p1 .tr-place{color:#ffd84a}
+  .tr-pl small{color:var(--mut);font-size:12px}
+  .tr-cups{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.tr-cups .bi{width:20px;height:20px}
+  .tr-tbl td{padding:7px 10px}.tr-tbl td.n{width:1%;color:var(--mut)}
+  .tr-card{padding:16px;margin:10px 0;background:var(--field);border:1px solid var(--line)}
+  .tr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tr-top b{font:700 20px var(--fd)}
+  .tr-season{font:10px 'Press Start 2P',monospace;color:#03040a;background:#ffd84a;padding:4px 7px}
+  .tr-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+  .tr-place-box{padding:10px 12px;border-left:4px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:3px}
+  .tr-place-box small{color:var(--mut);font-size:12px}.tr-place-box b{font-size:16px}.tr-place-box span{font-size:13px;color:var(--mut)}
+  .tr-place-box.gold{border-color:#ffd84a}.tr-place-box.silver{border-color:#c9d1e6}.tr-place-box.bronze{border-color:#d08a4a}
+  .tr-mvp{font-size:14px;margin-bottom:6px}
+  .tr-det summary{cursor:pointer;color:var(--acc2);font-weight:700;margin:6px 0}
+  .tr-teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0}
+  .tr-team{display:flex;flex-direction:column;gap:2px;font-size:13px}.tr-team span{color:var(--mut)}
+  .tr-matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 16px;font-size:13px}
+  .tr-m{display:flex;gap:8px;align-items:baseline}.tr-m small{color:var(--mut);min-width:84px}.tr-m i{color:var(--mut);font-style:normal}.tr-m span{color:var(--mut)}
+  .tr-early{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+  .tr-ec{display:grid;grid-template-columns:24px 1fr;gap:2px 8px;padding:10px;background:var(--field);border:1px solid var(--line)}.tr-ec .bi{width:22px;height:22px;grid-row:span 2}.tr-ec span{color:var(--mut);font-size:13px}
+  @media(max-width:640px){ .tr-pod{grid-template-columns:1fr}.tr-pl.p2,.tr-pl.p3{margin-top:0}.tr-pl.p1{order:0} }
   .champ{padding:18px;margin-bottom:18px;text-align:center;background:linear-gradient(90deg,rgba(255,216,74,.2),rgba(255,216,74,.05));border:1px solid #ffd84a}
   .champ b{display:block;font:16px/1.6 'Press Start 2P',monospace;color:#ffd84a;margin-top:6px}
   .brsec{margin:6px 0 24px}
@@ -1213,6 +1242,7 @@
     <button class="tab" data-t="prog">Прогресс</button>
     <button class="tab" data-t="tour">Турнир</button>
     <button class="tab" data-t="bracket">Сетка</button>
+    <button class="tab tab-troph" data-t="troph">Трофеи</button>
     <button class="tab" data-t="bets">Прогнозы</button>
     <button class="tab t-slot" data-t="slot"><span>Автомат</span></button>
     <button class="tab" data-t="games">Мини-игры</button>
@@ -1319,6 +1349,7 @@
   <!-- Турнир / Сетка / Прогнозы / Организатор -->
   <section id="tour" class="card hidden"><div id="tourBody">Загрузка…</div></section>
   <section id="bracket" class="card hidden"><div id="brBody">Загрузка…</div></section>
+  <section id="troph" class="card hidden"><div id="trophBody">Загрузка…</div></section>
   <section id="bets" class="card hidden"><div id="betsBody">Загрузка…</div></section>
   <section id="admin" class="card hidden"><div id="adminBody">Загрузка…</div></section>
 
@@ -1394,7 +1425,7 @@ const isNF = s => String(s||'').indexOf('Не найден') === 0;
 let CUR_TAB='list';
 function show(t){
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
-  ['reg','list','card','shop','slot','games','prog','tour','bracket','bets','admin'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
+  ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','bets','admin'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
   CUR_TAB=t;
   if(t==='list') load();
   if(t==='shop') renderShop();
@@ -1403,6 +1434,7 @@ function show(t){
   if(t==='prog') renderProg();
   if(t==='tour'||t==='bracket'||t==='bets') loadT();
   if(t==='admin') loadAdmin();
+  if(t==='troph') loadTroph();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
 
@@ -1894,6 +1926,7 @@ function renderTour(){
   const b=$('#tourBody'); b.replaceChildren(); if(!T){ b.textContent='Загрузка…'; return; }
   const h=el('div','t-head'); h.append(el('h2','pc-name',T.name||'Турнир')); h.append(el('span','chipst'+(T.status==='done'?' done':T.status==='none'?' off':''),ST_RU[T.status]||T.status)); b.append(h);
   if(T.date) b.append(el('div','t-sub',T.date));
+  if(T.status!=='none') b.append(el('div','t-sub',(T.format==='single'?'Single elimination':'Double elimination')+' · '+(T.mode==='random'?'случайные команды с автобалансом':'капитаны и драфт')+' · по '+(T.teamSize||6)+' в команде'));
   if(T.status==='none'){ b.append(el('p','hint','Следующий турнир ещё не объявлен. Как только организатор откроет регистрацию, здесь появится кнопка «Участвовать».')); return; }
   // запись
   if(T.status==='reg'){
@@ -1948,15 +1981,53 @@ function matchBox(m){
 }
 function renderBracket(){
   const b=$('#brBody'); b.replaceChildren(); if(!T){ b.textContent='Загрузка…'; return; }
-  const h=el('div','t-head'); h.append(el('h2','pc-name','Сетка: '+(T.name||'турнир'))); h.append(el('span','chipst'+(T.status==='done'?' done':''),'Double elimination')); b.append(h);
-  if(!T.bracket){ b.append(el('p','hint','Сетка появится, когда организатор соберёт команды. В формате double elimination команда выбывает только после двух поражений: проиграв в верхней сетке, она переходит в нижнюю.')); return; }
-  if(T.bracket.champion!=null){ const c=el('div','champ'); c.append(el('span','hint','🏆 Чемпион турнира'), el('b',null,tn(T.bracket.champion))); b.append(c); }
+  const SGL=((T.bracket&&T.bracket.format)||T.format)==='single';
+  const h=el('div','t-head'); h.append(el('h2','pc-name','Сетка: '+(T.name||'турнир'))); h.append(el('span','chipst'+(T.status==='done'?' done':''),SGL?'Single elimination':'Double elimination')); b.append(h);
+  if(!T.bracket){ b.append(el('p','hint', SGL ? 'Сетка появится, когда организатор соберёт команды. В формате single elimination проигравшая команда сразу выбывает, победители идут дальше до финала.' : 'Сетка появится, когда организатор соберёт команды. В формате double elimination команда выбывает только после двух поражений: проиграв в верхней сетке, она переходит в нижнюю.')); return; }
+  if(T.bracket.champion!=null){ const c=el('div','champ'); c.append(el('span','hint','🏆 Чемпион турнира'), el('b',null,tn(T.bracket.champion))); if(T.bracket.runnerUp!=null&&T.bracket.runnerUp>=0) c.append(el('span','hint','🥈 '+tn(T.bracket.runnerUp)+(T.bracket.third!=null?'  ·  🥉 '+tn(T.bracket.third):''))); b.append(c); }
   const M=T.bracket.matches, sec=(title, list, lbl)=>{ if(!list.length) return; const s=el('div','brsec'); s.append(el('h3',null,title)); const row=el('div','brrow');
     const rounds=[...new Set(list.map(m=>m.r))].sort((x,y)=>x-y); rounds.forEach(r=>{ const col=el('div','brcol'); col.append(el('small',null,lbl(r,rounds.length))); list.filter(m=>m.r===r).forEach(m=>col.append(matchBox(m))); row.append(col); });
     s.append(row); b.append(s); };
+  if(SGL){ const RN=(r,n)=>r===n?'Финал':r===n-1?'Полуфинал':r===n-2?'Четвертьфинал':'Раунд '+r; sec('Сетка', M.filter(m=>m.br==='W'), RN); sec('Матч за 3 место', M.filter(m=>m.br==='B3'), ()=>''); return; }
   sec('Верхняя сетка', M.filter(m=>m.br==='W'), (r,n)=>r===n?'Финал верхней':'Раунд '+r);
   sec('Нижняя сетка', M.filter(m=>m.br==='L'), (r,n)=>r===n?'Финал нижней':'Раунд '+r);
   sec('Гранд-финал', M.filter(m=>m.br==='GF'||(m.br==='GF2'&&m.active)), ()=> '');
+}
+
+// ===================== ТРОФЕИ =====================
+var TROPH=null; var TROPH_TITLE='Трофеи';
+try{ const tb=document.querySelector('.tab-troph'); if(tb) tb.textContent=TROPH_TITLE; }catch(e){}
+function loadTroph(){ $('#trophBody').textContent='Загрузка…'; google.script.run.withSuccessHandler(d=>{ TROPH=d; renderTroph(); }).withFailureHandler(e=>{ $('#trophBody').textContent='Ошибка: '+(e.message||e); }).getTrophies(); }
+function renderTroph(){
+  const b=$('#trophBody'), D=TROPH; b.replaceChildren(); if(!D){ b.textContent='Загрузка…'; return; }
+  const h=el('div','t-head'); const ic=badgeIcon('cup'); ic.setAttribute('class','bi tr-ic'); h.append(ic, el('h2','pc-name',TROPH_TITLE)); b.append(h);
+  b.append(el('p','hint','Все прошедшие турниры Console Play RU и игроки с кубками. Турнир попадает сюда сам, как только в сетке определился чемпион.'));
+  // кубки игроков
+  if(D.board.length){
+    b.append(el('div','sh-h','Больше всего кубков'));
+    const pod=el('div','tr-pod'); D.board.slice(0,3).forEach((p,i)=>{ const c=el('a','tr-pl p'+(i+1)); c.href=cardUrl(p.uid); c.target='_top';
+      const av=framed(avatarSvg(p.avatar,'md'),p.look)||el('span','avph'); const cups=el('div','tr-cups'); for(let k=0;k<Math.min(p.cups.length,6);k++){ const ci=badgeIcon('cup'); ci.setAttribute('class','bi'); cups.append(ci); } if(!p.cups.length) cups.append(el('small',null,'пока без кубка'));
+      c.append(el('span','tr-place',String(i+1)), av, el('b',nickCls(p.look),p.nick), cups, el('small',null,(p.cups.length?'Сезоны '+p.cups.join(', '):'')+(p.finals?' · финалов '+p.finals:'')+(p.mvp?' · MVP ×'+p.mvp:''))); pod.append(c); });
+    b.append(pod);
+    if(D.board.length>3){ const tb=el('table','tr-tbl'); const tbd=el('tbody'); D.board.slice(3).forEach((p,i)=>{ const tr=el('tr'); const a=el('a',nickCls(p.look),p.nick); a.href=cardUrl(p.uid); a.target='_top'; const nt=el('td'); nt.append(a);
+        tr.append(el('td','n',String(i+4)), nt, el('td',null,p.cups.length?'🏆 '+p.cups.length:''), el('td',null,p.finals?'финалов '+p.finals:''), el('td',null,p.mvp?'MVP ×'+p.mvp:'')); tbd.append(tr); }); tb.append(tbd); b.append(tb); }
+  }
+  // турниры
+  b.append(el('div','sh-h','Турниры ('+D.tournaments.length+')'));
+  if(!D.tournaments.length) b.append(el('p','hint','Здесь появятся турниры, когда завершится первый турнир на сайте.'));
+  D.tournaments.forEach(t=>{ const c=el('div','tr-card'); const tn2=i=>i!=null&&i>=0&&t.teams[i]?t.teams[i].name:'—';
+    const top=el('div','tr-top'); top.append(el('b',null,t.name||'Турнир')); if(t.season) top.append(el('span','tr-season','Сезон '+t.season)); c.append(top);
+    c.append(el('div','t-sub',[t.date, t.format==='single'?'Single elimination':t.format==='double'?'Double elimination':'', t.mode==='random'?'случайные команды':t.mode==='draft'?'драфт капитанов':'', t.manual?'до сайта':t.teams.length+' команд'].filter(Boolean).join(' · ')));
+    const pl=el('div','tr-places'); const place=(cls,lbl,i)=>{ if(i==null||i<0||!t.teams[i]) return; const d=el('div','tr-place-box '+cls); d.append(el('small',null,lbl), el('b',null,t.teams[i].name), el('span',null,t.teams[i].members.map(m=>m.nick).join(', '))); pl.append(d); };
+    place('gold','🏆 Чемпион',t.champion); place('silver','🥈 2 место',t.runnerUp); place('bronze','🥉 3 место',t.third); c.append(pl);
+    if(t.mvp&&t.mvp.length) c.append(el('div','tr-mvp','⭐ MVP: '+t.mvp.map(m=>m.nick).join(', ')));
+    const det=el('details','tr-det'); det.append(el('summary',null,t.matches.length?'Составы и результаты матчей':'Составы'));
+    const tg=el('div','tr-teams'); t.teams.forEach(tm=>{ const d=el('div','tr-team'); d.append(el('b',null,tm.name+(tm.avg?' · '+tm.avg:'')), el('span',null,tm.members.map(m=>m.nick).join(', '))); tg.append(d); }); det.append(tg);
+    const ml=el('div','tr-matches'); const BR={W:t.format==='single'?'':'Верхняя',L:'Нижняя',GF:'Гранд-финал',GF2:'Гранд-финал (2)',B3:'За 3 место'};
+    t.matches.filter(m=>m.w!=null&&!m.auto).forEach(m=>{ const r=el('div','tr-m'); const wa=m.w===m.a; r.append(el('small',null,m.id+(BR[m.br]?' · '+BR[m.br]:'')), el(wa?'b':'span',null,tn2(m.a)), el('i',null,'vs'), el(wa?'span':'b',null,tn2(m.b))); ml.append(r); }); det.append(ml);
+    c.append(det); b.append(c); });
+  // ранние сезоны
+  if(D.early.length){ b.append(el('div','sh-h','Ранние сезоны')); const g=el('div','tr-early'); D.early.forEach(e=>{ const d=el('div','tr-ec'); const ci=badgeIcon('cup'); ci.setAttribute('class','bi'); d.append(ci, el('b',null,'Сезон '+e.season), el('span',null,e.champions.join(', '))); g.append(d); }); b.append(g); }
 }
 
 // --- прогнозы
@@ -2003,10 +2074,15 @@ function renderAdmin(){
   // турнир
   let s=el('div','adm-sec'); s.append(el('h3',null,'Турнир: '+(T.name||'не создан')+' — '+(ST_RU[T.status]||T.status)));
   let r=el('div','adm-row'); const nm=inputEl('Название',T.status==='none'?'':T.name), dt=inputEl('Дата и время',T.date), sz=inputEl('Игроков в команде',T.teamSize||6,'number');
-  r.append(field('Название',nm),field('Дата/время',dt),field('Размер команды',sz));
+  const fmt=el('select'); [['double','Double elimination (до двух поражений)'],['single','Single elimination (одно поражение — вылет)']].forEach(([v,t])=>fmt.add(new Option(t,v))); fmt.value=T.format||'double'; fmt.disabled=!!T.bracket;
+  const mode=el('select'); [['draft','Капитаны и драфт'],['random','Случайные команды с автобалансом']].forEach(([v,t])=>mode.add(new Option(t,v))); mode.value=T.mode||'draft';
+  const th=el('label','chk'); const thb=el('input'); thb.type='checkbox'; thb.checked=T.third!==false; thb.disabled=!!T.bracket; th.append(thb, document.createTextNode(' матч за 3 место'));
+  const syncTh=()=>{ th.style.display=fmt.value==='single'?'':'none'; }; fmt.onchange=syncTh; syncTh();
+  r.append(field('Название',nm),field('Дата/время',dt),field('Размер команды',sz),field('Формат сетки',fmt),field('Как собирать команды',mode),th);
   const cr=el('button','sbtn','Создать новый турнир'); cr.type='button'; let arm=false;
-  cr.onclick=()=>{ if(T.status!=='none' && !arm){ arm=true; cr.textContent='Точно? Текущий турнир удалится'; return; } adm('create',{name:nm.value,date:dt.value,teamSize:sz.value}); };
-  const ed=el('button','sbtn alt','Сохранить название/дату'); ed.type='button'; ed.onclick=()=>adm('edit',{name:nm.value,date:dt.value,teamSize:sz.value});
+  const opts=()=>({name:nm.value,date:dt.value,teamSize:sz.value,format:fmt.value,mode:mode.value,third:thb.checked});
+  cr.onclick=()=>{ if(T.status!=='none' && !arm){ arm=true; cr.textContent='Точно? Текущий турнир удалится'; return; } adm('create',opts()); };
+  const ed=el('button','sbtn alt','Сохранить настройки'); ed.type='button'; ed.onclick=()=>adm('edit',opts());
   r.append(cr); if(T.status!=='none') r.append(ed); s.append(r);
   if(T.status!=='none'){
     r=el('div','adm-row');
@@ -2015,31 +2091,57 @@ function renderAdmin(){
     const ps=playerSelect(T.participants.map(p=>p.uid)); const ad=el('button','sbtn alt','Добавить в участники'); ad.type='button'; ad.onclick=()=>ps.value&&adm('addPlayer',{uid:ps.value});
     r.append(field('Добавить игрока вручную',ps),ad); s.append(r);
     // участники + капитаны
-    s.append(el('div','hint','Участники: отметьте капитанов галочкой (порядок отметки = порядок выбора в драфте), × — убрать из турнира.'));
+    const RND=(T.mode==='random');
+    s.append(el('div','hint', RND ? 'Режим «Случайные команды»: капитаны не нужны. Нажмите «Собрать случайные команды» — сайт перемешает участников и выровняет команды по рейтингу и ролям. Не нравится расклад — «Перемешать ещё раз». × — убрать из турнира.' : 'Участники: отметьте капитанов галочкой (порядок отметки = порядок выбора в драфте), × — убрать из турнира.'));
     let caps=(T.captains||[]).slice();
     const g=el('div','plist wide');
-    T.participants.slice().sort((x,y)=>(y.rating||0)-(x.rating||0)).forEach(p=>g.append(pcard(p, c=>{ const lb=el('label'); const cb=el('input'); cb.type='checkbox'; cb.checked=caps.includes(p.uid);
+    T.participants.slice().sort((x,y)=>(y.rating||0)-(x.rating||0)).forEach(p=>g.append(pcard(p, c=>{ if(RND){ const x=el('button','x','×'); x.type='button'; x.title='Убрать из турнира'; x.onclick=()=>adm('removePlayer',{uid:p.uid}); c.append(x); return; } const lb=el('label'); const cb=el('input'); cb.type='checkbox'; cb.checked=caps.includes(p.uid);
         cb.onchange=()=>{ caps = cb.checked ? caps.concat(p.uid) : caps.filter(u=>u!==p.uid); capInfo.textContent='Капитаны ('+caps.length+'): '+caps.map(u=>(T.participants.find(x=>x.uid===u)||{}).nick).join(' → '); };
         lb.append(cb,document.createTextNode('капитан')); c.append(lb); const x=el('button','x','×'); x.type='button'; x.title='Убрать из турнира'; x.onclick=()=>adm('removePlayer',{uid:p.uid}); c.append(x); })));
     s.append(g);
-    const capInfo=el('p','hint','Капитаны ('+caps.length+'): '+caps.map(u=>(T.participants.find(x=>x.uid===u)||{}).nick).join(' → ')); s.append(capInfo);
+    const capInfo=el('p','hint','Капитаны ('+caps.length+'): '+caps.map(u=>(T.participants.find(x=>x.uid===u)||{}).nick).join(' → ')); if(!RND) s.append(capInfo);
     r=el('div','adm-row');
     const sc=el('button','sbtn alt','Сохранить капитанов'); sc.type='button'; sc.onclick=()=>adm('setCaptains',{uids:caps});
     const sd=el('button','sbtn','Начать драфт'); sd.type='button'; sd.onclick=()=>google.script.run.withSuccessHandler(()=>adm('startDraft')).withFailureHandler(e=>toast(e.message)).adminTournament(TOKEN,'setCaptains',{uids:caps});
     const up=el('button','sbtn alt','Отменить последний пик'); up.type='button'; up.onclick=()=>adm('undoPick');
     const tc=inputEl('Команд',Math.max(2,Math.floor(T.participants.length/(T.teamSize||6))),'number'); tc.style.minWidth='90px';
     const ab=el('button','sbtn','Автобаланс'); ab.type='button'; ab.onclick=()=>google.script.run.withSuccessHandler(()=>adm('autobalance',{teams:tc.value})).withFailureHandler(e=>toast(e.message)).adminTournament(TOKEN,'setCaptains',{uids:caps});
-    r.append(sc,sd,up,field('Команд для автобаланса',tc),ab); s.append(r);
+    if(RND){ const rb=el('button','sbtn',(T.teams&&T.teams.length&&!T.bracket)?'Перемешать ещё раз':'Собрать случайные команды'); rb.type='button'; rb.disabled=!!T.bracket; rb.onclick=()=>adm('randomTeams',{teams:tc.value});
+      const per=el('span','hint',''); const upd=()=>{ const n=Math.max(2,+tc.value||2); per.textContent='≈ '+Math.floor(T.participants.length/n)+' в команде, в запасе '+Math.max(0,T.participants.length-n*(T.teamSize||6)); }; tc.oninput=upd; upd();
+      r.append(field('Сколько команд',tc),rb,per); if(T.bracket) r.append(el('span','hint','Сетка уже создана — чтобы перемешать, создайте турнир заново.')); }
+    else r.append(sc,sd,up,field('Команд для автобаланса',tc),ab);
+    s.append(r);
+    if(T.bench && T.bench.length) s.append(el('p','hint','В запасе (не попали в команды): '+T.bench.map(p=>p.nick).join(', ')));
     if(T.teams && T.teams.length){
       s.append(el('div','hint','Команды: можно переименовать. «Создать сетку» посеет команды по среднему рейтингу.'));
       r=el('div','adm-row'); T.teams.forEach((t,i)=>{ const inp=inputEl('Название',t.name); const sv=el('button','sbtn alt','OK'); sv.type='button'; sv.onclick=()=>adm('renameTeam',{idx:i,name:inp.value}); const w=el('div'); w.append(inp,sv); r.append(w); }); s.append(r);
-      r=el('div','adm-row'); const mb=el('button','sbtn','Создать сетку (double elimination)'); mb.type='button'; mb.onclick=()=>adm('makeBracket'); r.append(mb);
+      r=el('div','adm-row'); const mb=el('button','sbtn','Создать сетку ('+((T.format==='single')?'single':'double')+' elimination)'); mb.type='button'; mb.onclick=()=>adm('makeBracket'); r.append(mb);
       const gb=el('button','sbtn alt','Вводить результаты → вкладка «Сетка»'); gb.type='button'; gb.onclick=()=>show('bracket'); r.append(gb); s.append(r);
     }
     if(T.bracket && T.bracket.champion!=null){ r=el('div','adm-row'); const se=inputEl('Номер сезона','', 'number'); const aw=el('button','sbtn','Выдать кубки чемпионам и финалистам'); aw.type='button'; aw.onclick=()=>adm('awardChampions',{season:se.value}); r.append(field('Сезон',se),aw); s.append(r); }
     if((T.teams||[]).length && ['bracket','done'].includes(T.status)){ r=el('div','adm-row'); const mo=el('button','sbtn'+(T.mvp&&T.mvp.open?' alt':''), T.mvp&&T.mvp.open?'Подвести итоги MVP ('+T.mvp.total+' голосов)':'Открыть голосование за MVP'); mo.type='button';
       mo.onclick=()=>adm(T.mvp&&T.mvp.open?'mvpClose':'mvpOpen',{}); r.append(mo); if(T.mvp&&T.mvp.counts&&T.mvp.open){ const ld=Object.entries(T.mvp.counts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u,c])=>{ const p=(ALL||[]).find(x=>x.uid===u); return (p?p.nick:u)+': '+c; }).join(', '); if(ld) r.append(el('span','hint','Сейчас лидируют: '+ld)); } s.append(r); }
   }
+  b.append(s);
+  // трофеи: турниры до сайта
+  s=el('div','adm-sec'); s.append(el('h3',null,'Трофеи: турниры до сайта'));
+  s.append(el('p','hint','Добавьте турнир, который проводили раньше. Ники — через запятую. Если ник совпадает с игроком сайта, он станет ссылкой на его карточку; если нет — просто сохранится текстом.'));
+  r=el('div','adm-row'); const os=inputEl('Например, 5','', 'number'), on=inputEl('Кубок сезона 5',''), od=inputEl('Март 2025',''); const of=el('select'); [['','не указывать'],['double','Double elimination'],['single','Single elimination']].forEach(([v,t])=>of.add(new Option(t,v)));
+  r.append(field('Сезон *',os),field('Название',on),field('Когда',od),field('Формат',of)); s.append(r);
+  const trow=(lbl,ph)=>{ const rr=el('div','adm-row'); const n=inputEl('Название команды',''); const m=inputEl(ph,''); const mf=field(lbl,m); mf.style.flex='1 1 360px'; rr.append(field('Команда',n),mf); s.append(rr); return [n,m]; };
+  const [c1n,c1]=trow('🏆 Чемпионы — ники *','Divan, Stacy, PAKISTANAS…'), [c2n,c2]=trow('🥈 2 место — ники','необязательно'), [c3n,c3]=trow('🥉 3 место — ники','необязательно');
+  r=el('div','adm-row'); const om=inputEl('Ник MVP',''); const aw=el('label','chk'); const awb=el('input'); awb.type='checkbox'; awb.checked=true; aw.append(awb,document.createTextNode(' выдать кубки «Чемпион сезона» и «Финалист сезона» игрокам сайта'));
+  const oa=el('button','sbtn','Добавить в трофеи'); oa.type='button';
+  oa.onclick=()=>{ if(!os.value||!c1.value.trim()) return toast('Укажите сезон и ники чемпионов'); oa.disabled=true;
+    google.script.run.withSuccessHandler(d=>{ TROPH=d; toast('Турнир добавлен в трофеи'); renderAdmin(); }).withFailureHandler(e=>{ oa.disabled=false; toast(e.message||String(e)); })
+      .adminArchive(TOKEN,'add',{season:os.value,name:on.value,date:od.value,format:of.value,champName:c1n.value,champ:c1.value,secondName:c2n.value,second:c2.value,thirdName:c3n.value,third:c3.value,mvp:om.value,award:awb.checked}); };
+  r.append(field('MVP',om),aw,oa); s.append(r);
+  const al=el('div','arch-list'); s.append(el('div','sh-h','Записи в трофеях')); s.append(al);
+  const fillArch=d=>{ al.replaceChildren(); if(!d.tournaments.length){ al.append(el('p','hint','Пока пусто.')); return; }
+    d.tournaments.forEach(t=>{ const it=el('div','arch-it'); it.append(el('span',null,(t.season?'Сезон '+t.season+' · ':'')+(t.name||'Турнир')+(t.manual?' (до сайта)':'')+' — 🏆 '+((t.teams[t.champion]||{}).name||'—')));
+      const x=el('button','sbtn alt','Удалить'); x.type='button'; let armd=false; x.onclick=()=>{ if(!armd){ armd=true; x.textContent='Точно удалить?'; return; } google.script.run.withSuccessHandler(dd=>{ TROPH=dd; fillArch(dd); toast('Удалено'); }).withFailureHandler(e=>toast(e.message)).adminArchive(TOKEN,'delete',{id:t.id}); };
+      it.append(x); al.append(it); }); };
+  if(TROPH) fillArch(TROPH); else { al.textContent='Загрузка…'; google.script.run.withSuccessHandler(d=>{ TROPH=d; fillArch(d); }).withFailureHandler(e=>al.textContent=e.message).getTrophies(); }
   b.append(s);
   // события
   s=el('div','adm-sec'); s.append(el('h3',null,'События'));
@@ -2102,9 +2204,11 @@ function tgLink(v){
 
 // --- медали топ-3 (по рейтингу среди проверенных, без учёта сортировки)
 const MEDAL={1:['#ffd84a','#b8860b','#fff3b0'],2:['#dfe6f2','#7d8aa0','#ffffff'],3:['#e08a4a','#8a4b1f','#ffd0a8']};
+// при равном рейтинге выше тот, у кого больше RS в сезоне, затем пик RS, винрейт, матчи
+function tieBreak(a,b){ return (num(b.rs)||0)-(num(a.rs)||0) || (num(b.peak)||0)-(num(a.peak)||0) || (num(b.wr)||0)-(num(a.wr)||0) || (num(b.games)||0)-(num(a.games)||0); }
 function places(){
   const v=ALL.filter(p=>p.status==='Проверен' && num(p.rating)!=null)
-    .sort((a,b)=>num(b.rating)-num(a.rating) || (num(b.peak)||0)-(num(a.peak)||0));
+    .sort((a,b)=>num(b.rating)-num(a.rating) || tieBreak(a,b));
   const m={}; v.slice(0,3).forEach((p,i)=>m[p.uid]=i+1); return m;
 }
 function medal(n,big){
@@ -2135,7 +2239,7 @@ function render(){
     if(nk){ x=num(x); y=num(y); }
     const nx = x===''||x==null, ny = y===''||y==null;
     if(nx&&ny) return 0; if(nx) return 1; if(ny) return -1;
-    return (nk ? x-y : String(x).localeCompare(String(y),'ru'))*sortDir; });
+    return ((nk ? x-y : String(x).localeCompare(String(y),'ru'))*sortDir) || (sortK==='rating' ? tieBreak(a,b) : 0); });
   const tb=$('#tb'); tb.replaceChildren();
   const pl=places();
   rows.forEach((p,i)=>{
@@ -2143,7 +2247,7 @@ function render(){
     const td=(v,cls)=>{ const c=el('td',cls); if(v instanceof Node) c.append(v); else c.textContent = v==null?'':v; tr.append(c); return c; };
     td(i+1);
     const r=el('span','rt'+glowCls(p.look)); r.append(...ratingText(p.rating,r)); paint(r,p.rating); r.style.animationDelay=''; const w=el('span','rtcell'); const n=pl[p.uid];
-    if(n){ r.classList.add('m'+n); w.append(medal(n)); } else w.append(el('span','nomedal'));
+    if(n){ r.classList.add('m'+n); const md=medal(n); const same=ALL.filter(x=>x!==p&&x.status==='Проверен'&&num(x.rating)===num(p.rating)).length; if(same){ const tt=document.createElementNS('http://www.w3.org/2000/svg','title'); tt.textContent=n+' место. При равном рейтинге выше тот, у кого больше RS в сезоне'; md.append(tt); } w.append(md); } else w.append(el('span','nomedal'));
     const rw=el('span','rtw'); rw.append(r); if(p.d7) { const dl=el('span','d7 '+(p.d7>0?'up':'down'),(p.d7>0?'▲':'▼')+Math.abs(p.d7)); dl.title='Изменение рейтинга за неделю'; rw.append(dl); } w.append(rw); r.style.setProperty('--d', (-(i*0.37)%2.6)+'s'); td(w);
     const nc=el('div','nickcell'); const dz=framed(avatarSvg(p.avatar,'sm'),p.look); nc.append(dz||el('span','avph'));
     const nick=el('div'); const a=el('a',nickCls(p.look),p.nick); a.href=cardUrl(p.uid); a.target='_top'; nick.append(a); if(p.level>1) nick.append(lvlChip(p.level));
