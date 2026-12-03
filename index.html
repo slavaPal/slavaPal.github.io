@@ -465,13 +465,17 @@
   body[data-theme=neonarcade] .modal-box{border:0;box-shadow:var(--pxv)}
   .modal-box h3{margin:0 0 6px;font:14px/1.5 'Press Start 2P',monospace}
   /* герои недели */
-  .wh{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:4px 0 22px}
-  .whc{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);color:var(--txt);text-decoration:none}
+  .wh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 18px}
+  @media(max-width:900px){ .wh{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media(max-width:520px){ .whc{gap:7px;padding:7px 8px} .whc .ic{display:none} .whc>svg.ic:first-child{display:block;width:18px;height:18px} .whc b{font-size:13px} .whc span{font-size:11px} .whc small{font-size:7px} }
+  .whc{display:flex;align-items:center;gap:10px;padding:8px 12px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);text-decoration:none}
   body[data-theme=neonarcade] .whc{border:0;box-shadow:0 -3px 0 0 var(--line),0 3px 0 0 var(--line),-3px 0 0 0 var(--line),3px 0 0 0 var(--line);margin:3px}
-  .whc .ic{width:40px;height:40px;flex:none}
-  .whc small{display:block;font:10px/1.6 'Press Start 2P',monospace;color:var(--acc2)}
-  .whc b{display:block;font-size:16px}
-  .whc span{display:block;color:var(--mut);font-size:13px}
+  .whc .ic{width:22px;height:22px;flex:none;margin-left:auto}
+  .whc>div{min-width:0}
+  .whc>svg.ic:first-child{margin-left:0}
+  .whc small{display:block;font:8px/1.7 'Press Start 2P',monospace;color:var(--acc2);white-space:nowrap}
+  .whc b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .whc span{display:block;color:var(--mut);font-size:12px;line-height:1.3}
   /* косметика */
   .ttl{font:9px/1.6 'Press Start 2P',monospace;color:#ffd84a;margin-top:2px}
   .ttl.ttl-lg{font-size:11px;margin:4px 0}
@@ -921,6 +925,34 @@
   .g-pay span{font:9px/1.6 'Press Start 2P',monospace;padding:4px 6px;background:#03040a;color:var(--mut)}
   .g-pay span b{color:#ffd84a;font-weight:400}
   .g-rec{font-size:13px;color:var(--mut)}
+  .ex-only{display:none} #reg.editing .ex-only{display:block} @media(min-width:700px){ #reg.editing .ex-about{grid-column:span 2} }
+  #reg.editing .reg-only,#reg.editing #editBox,#reg.editing #refWrap{display:none}
+  .edit-head h2{margin:0 0 4px}
+  .pc-about{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--ac,var(--acc));background:var(--field);font-size:15px;line-height:1.5}
+  .pc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pc-tags span{padding:5px 10px;background:var(--field);border:1px solid var(--line);font-size:13px}
+  .pc-edit{margin-top:12px}
+  .g-day{font-size:13px;color:var(--mut);padding:8px 10px;border:1px dashed #45e88f;display:grid;gap:3px}
+  .g-day b{color:#45e88f} .g-day i{font-style:normal;color:var(--txt)}
+  .duels{margin-top:28px}
+  .duels h2{margin:0 0 6px}
+  .du-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:12px}
+  .du-box{padding:16px;background:var(--field);box-shadow:0 -4px 0 0 var(--line),0 4px 0 0 var(--line),-4px 0 0 0 var(--line),4px 0 0 0 var(--line);margin:4px;display:flex;flex-direction:column;gap:10px}
+  .du-box h3{margin:0;font:12px/1.6 'Press Start 2P',monospace;color:var(--title,var(--txt))}
+  .du-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .du-form label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+  .du-form .wide{grid-column:1/-1}
+  .du-form input,.du-form select{width:100%}
+  .du-stakes{display:flex;gap:6px;flex-wrap:wrap}
+  .du-stakes button{padding:6px 10px;background:transparent;border:1px solid var(--line);color:var(--txt);cursor:pointer;font:inherit;font-size:13px}
+  .du-stakes button[aria-pressed=true]{border-color:#ffd84a;color:#ffd84a}
+  .du-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);font-size:14px}
+  .du-item .vs{flex:1;min-width:150px}
+  .du-item small{display:block;color:var(--mut);font-size:12px}
+  .du-item .btn{margin:0;padding:7px 12px;font-size:13px}
+  .du-item.won{border-color:#45e88f} .du-item.lost{border-color:#ff4f7a}
+  .du-score{font:12px 'Press Start 2P',monospace}
+  .du-empty{color:var(--mut);font-size:14px}
   .g-rec ol{margin:4px 0 0;padding-left:20px}
   .g-rec li b{color:var(--txt)}
   .g-card .spin.free{background:#45e88f;color:#03140a;box-shadow:inset -5px -5px 0 0 #1f9e5a,0 0 14px rgba(69,232,143,.5)}
@@ -1087,6 +1119,7 @@
       </div>
       <div class="hint" id="eMsg">Анкета загрузится в форму ниже — поменяйте что нужно и нажмите «Сохранить».</div>
     </details>
+    <div class="edit-head hidden" id="editHead"><h2 class="pc-name">Моя карточка</h2><p class="hint">Меняйте что хотите и нажмите «Сохранить карточку». UID и PIN здесь не меняются.</p></div>
     <form id="f" autocomplete="off">
       <div class="grid">
         <div><label>Никнейм *</label><input name="nick" maxlength="40" required></div>
@@ -1097,10 +1130,14 @@
         <div><label>Дополнительная роль</label><select name="role2" id="role2"></select></div>
         <div><label>Текущий ранг (по вашим словам)</label><select name="rank" id="rank"></select>
           <div class="hint">Нужен для предварительного рейтинга, пока не прошла проверка</div></div>
-        <div><label>PIN-код *</label><input name="pin" id="pin" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" required autocomplete="new-password">
+        <div class="reg-only"><label>PIN-код *</label><input name="pin" id="pin" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" required autocomplete="new-password">
           <div class="hint">4–6 цифр. Запомните: без PIN анкету не изменить</div></div>
         <div><label>Telegram</label><input name="telegram" maxlength="60" placeholder="@username — для связи с капитаном"></div>
         <div><label>Комментарий</label><input name="comment" maxlength="300" placeholder="время игры, пожелания…"></div>
+        <div class="ex-only ex-about"><label for="about">О себе</label><input name="about" id="about" maxlength="160" placeholder="пара слов: как играете, что ищете"></div>
+        <div class="ex-only"><label for="playtime">Когда играю</label><input name="playtime" id="playtime" maxlength="40" placeholder="например: будни после 20:00"></div>
+        <div class="ex-only"><label for="platform">Платформа</label><select name="platform" id="platform"><option value="">— не указывать —</option><option>PlayStation</option><option>Xbox</option><option>ПК</option><option>Несколько</option></select></div>
+        <div class="ex-only"><label for="mic">Микрофон</label><select name="mic" id="mic"><option value="">— не указывать —</option><option>Есть, играю с голосом</option><option>Есть, но редко</option><option>Без микрофона</option></select></div>
         <div id="refWrap"><label for="ref">Кто вас пригласил</label><input name="ref" id="ref" maxlength="40" placeholder="ник или UID друга">
           <div class="hint" id="refHint">Когда вас проверят, другу придёт 50 монет, а вам 25</div></div>
       </div>
@@ -1137,7 +1174,7 @@
         <input type="hidden" name="avatar" id="avatar"><input type="hidden" name="color" id="color">
       </div>
       <button class="main" id="btn" type="submit">Зарегистрироваться</button>
-      <div class="hint">Ошиблись в UID — зарегистрируйтесь ещё раз с тем же ником, правильным UID и тем же PIN.</div>
+      <div class="hint reg-only">Ошиблись в UID — зарегистрируйтесь ещё раз с тем же ником, правильным UID и тем же PIN.</div>
     </form>
     <div id="msg" class="msg"></div>
   </section>
@@ -1281,6 +1318,10 @@ $('#uid').addEventListener('input', e=>{
 $('#f').addEventListener('submit', e=>{
   e.preventDefault();
   const data = Object.fromEntries(new FormData(e.target).entries());
+  if(CARD_EDIT){ $('#btn').disabled=true; $('#btn').textContent='Сохраняем…';
+    google.script.run.withSuccessHandler(p=>{ $('#btn').disabled=false; endCardEdit(); toast('Карточка сохранена'); try{ localStorage.removeItem('cpr_players'); }catch(x){} openCard(p.uid); })
+      .withFailureHandler(err=>{ $('#btn').disabled=false; $('#btn').textContent='Сохранить карточку'; showMsg('err',[document.createTextNode(err.message||String(err))]); }).updateMyCard(TOKEN, data);
+    return; }
   $('#btn').disabled = true; $('#btn').textContent = 'Сохраняем…';
   google.script.run
     .withSuccessHandler(p=>{
@@ -1405,6 +1446,9 @@ function avSync(){ const str=av.join(''); $('#avatar').value = /[1-9a-d]/.test(s
 
 // --- значки наград (пиксельные 8×8)
 const BI = {
+  duel:  ['#ff4f7a',['0,0,2,1','0,1,3,1','1,2,3,1','2,3,4,1','6,0,2,1','5,1,3,1','4,2,3,1','1,5,2,1','5,5,2,1','0,6,2,2','6,6,2,2']],
+  ball:  ['#b98cff',['2,0,4,1','1,1,6,1','0,2,8,3','1,5,6,1','2,6,4,1','1,7,6,1']],
+  rec:   ['#45e88f',['1,0,1,8','2,0,5,1','2,1,6,1','2,2,5,1','2,3,4,1','0,7,4,1']],
   cup:   ['#ffd84a',['1,0,6,1','0,1,8,1','0,2,1,2','7,2,1,2','1,1,6,4','2,5,4,1','3,6,2,1','2,7,4,1']],
   star:  ['#ffe14a',['3,0,2,2','0,2,8,2','1,4,6,1','1,5,2,2','5,5,2,2','0,7,2,1','6,7,2,1']],
   cap:   ['#00e5ff',['0,1,8,6','2,2,4,1','2,3,1,2','2,5,4,1']],
@@ -1446,6 +1490,21 @@ $('#eLoad').onclick=()=>{
     f.scrollIntoView({behavior:'smooth'});
   }).withFailureHandler(e=>m.textContent=e.message||String(e)).getMyProfile(uid,pin);
 };
+
+// --- «Редактировать карточку» (по входу, без PIN)
+var CARD_EDIT=false;
+function startCardEdit(){
+  if(!TOKEN) return openLogin();
+  google.script.run.withSuccessHandler(p=>{
+    CARD_EDIT=true; show('reg'); $('#reg').classList.add('editing'); $('#editHead').classList.remove('hidden'); $('#msg').replaceChildren();
+    const f=$('#f'); f.nick.value=p.nick; f.uid.value=p.uid; f.uid.readOnly=true; f.role.value=p.role; f.role2.value=p.role2||''; f.rank.value=p.rank||''; f.telegram.value=p.telegram||''; f.comment.value=p.comment||'';
+    f.pin.required=false; f.pin.value=''; f.about.value=p.about||''; f.playtime.value=p.playtime||''; f.platform.value=p.platform||''; f.mic.value=p.mic||'';
+    picked=String(p.mains||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,MAXM); $('#mains').value=picked.join(', '); renderPicked(); renderHeroes();
+    setAvatar(p.avatar); setColor(p.color); $('#btn').textContent='Сохранить карточку';
+    $('#reg').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+  }).withFailureHandler(e=>toast(e.message||String(e))).getMyCard(TOKEN);
+}
+function endCardEdit(){ CARD_EDIT=false; const f=$('#f'); $('#reg').classList.remove('editing'); $('#editHead').classList.add('hidden'); f.uid.readOnly=false; f.pin.required=true; $('#btn').textContent='Зарегистрироваться'; }
 
 // --- косметика (рамка аватара, огонёк, цвет ника, титул)
 const SHOP = CFG.shop || [], SHOPBY = Object.fromEntries(SHOP.map(i=>[i.id,i]));
@@ -1606,12 +1665,12 @@ function toast(text, btnText, btnFn){
 }
 
 // --- герои недели
-const WH_IC={rise:'rise', grind:'star', sniper:'sight'}, WH_T={rise:'Рост недели', grind:'Работяга недели', sniper:'Снайпер недели'};
+const WH_IC={rise:'rise', grind:'star', sniper:'sight', duel:'duel', rec:'rec', prophet:'ball'}, WH_T={rise:'Рост недели', grind:'Работяга недели', sniper:'Снайпер недели', duel:'Дуэлянт недели', rec:'Рекордсмен недели', prophet:'Пророк недели'};
 function renderWeekHeroes(w){
   const box=$('#weekHeroes'); box.replaceChildren(); let n=0;
-  ['rise','grind','sniper'].forEach(k=>{ const h=w&&w[k]; if(!h) return; n++;
+  ['rise','grind','sniper','duel','rec','prophet'].forEach(k=>{ const h=w&&w[k]; if(!h) return; n++;
     const a=el('a','whc'); a.href=cardUrl(h.uid); a.target='_top';
-    const ic=badgeIcon(WH_IC[k]); ic.setAttribute('class','bi ic'); const av=avatarSvg(h.avatar,'md');
+    const ic=badgeIcon(WH_IC[k]); ic.setAttribute('class','bi ic'); const av=avatarSvg(h.avatar,'sm');
     const t=el('div'); t.append(el('small',null,WH_T[k]), el('b',nickCls(h.look),h.nick), el('span',null,h.label));
     a.append(av?framed(av,h.look):ic, t); if(av) a.append(ic); box.append(a); });
   if(n){ const note=el('div','wh-note'); note.append(coinIcon(), document.createTextNode(' Герои недели получают по '+(CFG.weekHeroCoins||100)+' монет в ночь на понедельник')); box.append(note); }
@@ -2044,7 +2103,12 @@ function renderCard(p){ window.__last=p;
     stat('Telegram', tgLink(p.telegram)),
     stat('Проверено', p.verified)
   );
+  if(p.about) root.append(el('div','pc-about',p.about));
+  const tags=el('div','pc-tags'); if(p.platform) tags.append(el('span',null,'🎮 '+p.platform)); if(p.mic) tags.append(el('span',null,'🎙 '+p.mic)); if(p.playtime) tags.append(el('span',null,'🕒 '+p.playtime));
+  if(tags.childNodes.length) root.append(tags);
   root.append(stats);
+  if(ME && String(ME.uid)===String(p.uid)){ const eb=el('button','btn ghost pc-edit','✎ Редактировать мою карточку'); eb.type='button'; eb.onclick=startCardEdit; root.append(eb); }
+  else if(ME && p.uid){ const db=el('button','btn ghost pc-edit','⚔ Вызвать на дуэль'); db.type='button'; db.onclick=()=>{ DU.preset=p.nick; show('games'); }; root.append(db); }
 
   // награды
   if(p.badges && p.badges.length){
@@ -2207,7 +2271,7 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) chTick()
 setTimeout(()=>{ let o=''; try{ o=localStorage.getItem('cpr_chat_open'); }catch(e){} if(o && matchMedia('(min-width:1260px)').matches) chOpen(true); else chTick(); }, 1200);
 
 // ===================== МОНЕТЫ: бонус, приглашения, как заработать =====================
-$('#heroReg').onclick=()=>{ show('reg'); const f=$('#reg'); f.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); setTimeout(()=>{ const n=document.querySelector('#f [name=nick]'); if(n) n.focus({preventScroll:true}); },400); };
+$('#heroReg').onclick=()=>{ if(CARD_EDIT) endCardEdit(); show('reg'); const f=$('#reg'); f.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); setTimeout(()=>{ const n=document.querySelector('#f [name=nick]'); if(n) n.focus({preventScroll:true}); },400); };
 function giftIcon(){ const NS='http://www.w3.org/2000/svg', s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox','0 0 10 10'); s.setAttribute('shape-rendering','crispEdges'); s.setAttribute('aria-hidden','true');
   [['0,3,10,2','#ff2e63'],['1,5,8,5','#ff2e63'],['4,3,2,7','#ffd84a'],['2,1,2,2','#ffd84a'],['6,1,2,2','#ffd84a'],['4,2,2,1','#ffd84a']].forEach(([r,f])=>{ const [x,y,w,hh]=r.split(',').map(Number), e=document.createElementNS(NS,'rect'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('width',w); e.setAttribute('height',hh); e.setAttribute('fill',f); s.append(e); });
   return s; }
@@ -2551,11 +2615,80 @@ function renderGames(){
   ['tir','pairs','stop'].forEach(k=>{ const G=I.games[k], c=el('div','g-card'); const ic=el('div','ic'); ic.append(gIcon(k)); c.append(ic, el('h3',null,G.name), el('p',null,G_DESC[k]));
     const pay=el('div','g-pay'); G.pay.forEach(([s,v])=>{ const sp=el('span'); sp.append(document.createTextNode((G.better==='high'?s+'+':'≤'+s)+' → '), el('b',null,String(v))); pay.append(sp); }); c.append(pay);
     const rec=(I.records||{})[k]||[]; const rc=el('div','g-rec'); rc.append(el('span',null,'Рекорды недели:')); if(!rec.length) rc.append(el('div',null,'пока пусто — станьте первым!')); else { const ol=el('ol'); rec.forEach(x=>{ const li=el('li'); li.append(el('b',null,x.nick), document.createTextNode(' — '+x.score+' '+G_UNIT[k])); ol.append(li); }); rc.append(ol); } c.append(rc);
+    const D=I.day||{}, td=(D.today||{})[k], yd=(D.yesterday||[]).find(x=>x.g===k);
+    const dy=el('div','g-day'); const l1=el('div'); l1.append(el('b',null,'Рекорд дня: '), td? el('i',null,td.nick+' — '+td.score+' '+G_UNIT[k]) : document.createTextNode('ещё никто не играл'));
+    dy.append(l1, el('div',null,'Чей рекорд продержится до полуночи — +'+(D.coins||30)+' монет и значок «Рекордсмен дня»'));
+    if(yd){ const l2=el('div'); l2.append('Вчера: ', el('i',null,yd.nick+' ('+yd.score+')')); dy.append(l2); }
+    c.append(dy);
     const bt=el('button','spin'); bt.type='button';
     const fr=(I.plays||0)<(I.freePerDay||0);
     if(!ME){ bt.textContent='Войти'; bt.onclick=openLogin; } else { bt.textContent=fr?'Играть бесплатно':'Играть · '+I.cost; if(fr) bt.classList.add('free'); bt.disabled=(!fr&&ME.coins<I.cost)||(I.plays||0)>=I.playsPerDay; bt.onclick=()=>gStart(k); }
     c.append(bt); g.append(c); });
   b.append(g);
+  const ds=el('div','duels'); ds.id='duels'; b.append(ds); loadDuels();
+}
+
+// ===================== ДУЭЛИ =====================
+var DU={data:null,preset:'',stake:20,game:'stop'};
+const DU_ST={play1:'вы ещё не сыграли свой раунд',wait:'ждём соперника',play2:'соперник играет'};
+function loadDuels(){ google.script.run.withSuccessHandler(d=>{ DU.data=d; renderDuels(); }).withFailureHandler(e=>{ const x=$('#duels'); if(x) x.textContent='Дуэли: '+(e.message||e); }).getDuels(TOKEN||''); }
+function duScore(k,v){ return v==null?'—':v+' '+G_UNIT[k]; }
+function renderDuels(){
+  const box=$('#duels'); if(!box) return; box.replaceChildren(); const D=DU.data||{incoming:[],outgoing:[],recent:[],limits:{}}, L=D.limits||{};
+  box.append(el('h2','pc-name','Дуэли'));
+  box.append(el('p','hint','Вызовите игрока на мини-игру со ставкой от '+(L.min||10)+' до '+(L.max||100)+' монет. Вы играете сразу, соперник — когда примет вызов (ваш счёт он не увидит). Победитель забирает обе ставки, при ничьей ставки возвращаются. Если за '+(L.waitHours||24)+' ч вызов не примут, ставка вернётся.'));
+  const grid=el('div','du-grid');
+  // форма вызова
+  const fb=el('div','du-box'); fb.append(el('h3',null,'Бросить вызов'));
+  if(!ME){ const b=el('button','btn ghost','Войти, чтобы вызывать'); b.type='button'; b.onclick=openLogin; fb.append(b); }
+  else {
+    const fm=el('div','du-form');
+    const w1=el('div','wide'); const lb=el('label',null,'Соперник (ник или UID)'); lb.htmlFor='duOpp'; w1.append(lb); const inp=el('input'); inp.id='duOpp'; inp.setAttribute('list','duList'); inp.maxLength=40; inp.value=DU.preset||''; inp.placeholder='начните вводить ник';
+    const dl=el('datalist'); dl.id='duList'; (ALL||[]).filter(p=>String(p.uid)!==String(ME.uid)).forEach(p=>{ const o=el('option'); o.value=p.nick; dl.append(o); }); w1.append(inp,dl);
+    const w2=el('div','wide'); const lg=el('label',null,'Игра'); lg.htmlFor='duGame'; w2.append(lg); const sel=el('select'); sel.id='duGame'; ['stop','tir','pairs'].forEach(k=>{ const o=el('option',null,GS.info.games[k].name); o.value=k; sel.append(o); }); sel.value=DU.game; sel.onchange=()=>DU.game=sel.value; w2.append(sel);
+    const w3=el('div','wide'); w3.append(el('label',null,'Ставка')); const st=el('div','du-stakes'); [10,20,50,100].forEach(v=>{ const bb=el('button',null,String(v)); bb.type='button'; bb.setAttribute('aria-pressed',DU.stake===v); bb.onclick=()=>{ DU.stake=v; st.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===bb)); }; st.append(bb); }); w3.append(st);
+    fm.append(w1,w2,w3); fb.append(fm);
+    const go=el('button','spin','Вызвать и сыграть'); go.type='button'; go.onclick=()=>duCreate(inp.value.trim());
+    fb.append(go);
+    if(D.todayLeft!=null) fb.append(el('div','hint','Вызовов на сегодня осталось: '+Math.max(0,D.todayLeft)+'. Открытых — не больше '+(L.open||3)+'.'));
+  }
+  grid.append(fb);
+  // входящие и мои вызовы
+  const ib=el('div','du-box'); ib.append(el('h3',null,'Вас вызвали'));
+  if(!D.incoming.length) ib.append(el('div','du-empty', ME?'Пока никто. Вызовите кого-нибудь сами!':'Войдите, чтобы видеть вызовы.'));
+  D.incoming.forEach(d=>{ const it=el('div','du-item'); const v=el('div','vs'); v.append(el('b',null,d.an), document.createTextNode(' · '+d.gname)); v.append(el('small',null,'ставка '+d.stake+', победитель забирает '+d.stake*2)); it.append(v);
+    const a=el('button','btn','Принять'); a.type='button'; a.onclick=()=>duAccept(d); it.append(a);
+    if(d.st==='wait'){ const n=el('button','btn ghost','Отклонить'); n.type='button'; n.onclick=()=>duDecline(d.id); it.append(n); } else a.textContent='Доиграть';
+    ib.append(it); });
+  if(D.outgoing.length){ ib.append(el('h3',null,'Мои вызовы')); D.outgoing.forEach(d=>{ const it=el('div','du-item'); const v=el('div','vs'); v.append(document.createTextNode('→ '), el('b',null,d.bn), document.createTextNode(' · '+d.gname)); v.append(el('small',null,'ставка '+d.stake+', ваш счёт '+duScore(d.g,d.s1)+', '+DU_ST[d.st])); it.append(v);
+    if(d.st==='wait'){ const c=el('button','btn ghost','Отменить'); c.type='button'; c.onclick=()=>duDecline(d.id); it.append(c); } ib.append(it); }); }
+  grid.append(ib);
+  // результаты
+  const rb=el('div','du-box'); rb.append(el('h3',null,'Последние дуэли'));
+  if(!D.recent.length) rb.append(el('div','du-empty','Дуэлей ещё не было — станьте первым!'));
+  D.recent.forEach(d=>{ const me=ME&&String(ME.uid); const it=el('div','du-item'+(me&&d.mine?(d.win===me?' won':d.win?' lost':''):''));
+    const v=el('div','vs'); v.append(el(d.win===d.a?'b':'span',null,d.an), document.createTextNode(' vs '), el(d.win===d.b?'b':'span',null,d.bn)); v.append(el('small',null,d.gname+' · '+(d.win?'забрал '+d.stake*2:'ничья'))); it.append(v, el('span','du-score',(d.s1==null?'—':d.s1)+' : '+(d.s2==null?'—':d.s2))); rb.append(it); });
+  grid.append(rb);
+  box.append(grid);
+}
+function duCreate(opp){ if(!opp){ toast('Укажите соперника'); return; }
+  google.script.run.withSuccessHandler(r=>{ DU.preset=''; if(ME){ ME.coins=r.coins; renderAcct(); } duPlay(r, 1); }).withFailureHandler(e=>toast(e.message||String(e))).createDuel(TOKEN, opp, DU.game, DU.stake); }
+function duAccept(d){ google.script.run.withSuccessHandler(r=>{ if(ME&&r.coins!=null){ ME.coins=r.coins; renderAcct(); } duPlay(r, 2); }).withFailureHandler(e=>toast(e.message||String(e))).acceptDuel(TOKEN, d.id); }
+function duDecline(id){ google.script.run.withSuccessHandler(d=>{ DU.data=d; renderDuels(); if(ME) refreshMe(); }).withFailureHandler(e=>toast(e.message||String(e))).declineDuel(TOKEN, id); }
+function duPlay(r, slot){ const iv=$('#inv'); if(iv) iv.classList.add('hidden'); GS.duel={id:r.duel.id, slot}; GS.sid=r.sid; GS.game=r.duel.g; GS.playing=true;
+  toast('Дуэль с '+(slot===1?r.duel.bn:r.duel.an)+', ставка '+r.duel.stake); gRun(r.duel.g); }
+function duFinish(score){
+  GS.playing=false; const k=GS.game; GS.duel=null;
+  const b=$('#gamesBody'); b.replaceChildren(); const box=el('div','gres'); box.append(el('h2','pc-name','Дуэль · '+GS.info.games[k].name), el('p',null,'Считаем…')); b.append(box);
+  google.script.run.withSuccessHandler(r=>{ if(ME){ ME.coins=r.coins; renderAcct(); } const d=r.duel; box.replaceChildren(el('h2','pc-name','Дуэль · '+d.gname));
+      box.append(el('p',null, r.score==null?'Раунд не засчитан — это худший результат.':'Ваш результат: '+duScore(k,r.score)));
+      if(d.st==='wait'){ box.append(el('div','big2','Вызов отправлен'), el('p',null, d.bn+' увидит вызов на вкладке «Мини-игры». Ваш счёт он узнает только после своего раунда. Итог появится в чате.')); }
+      else { const me=String(ME.uid), won=d.win===me, tie=!d.win;
+        box.append(el('p',null, d.an+': '+duScore(k,d.s1)+'  ·  '+d.bn+': '+duScore(k,d.s2)));
+        box.append(el('div','big2'+(won||tie?'':' zero'), won?'Победа! +'+d.stake*2+' монет':tie?'Ничья — ставка вернулась':'Поражение'));
+        if(won) playFx('fx-confetti', box); }
+      const back=el('button','btn ghost','К играм и дуэлям'); back.type='button'; back.onclick=()=>loadGames(); box.append(back); back.focus(); })
+    .withFailureHandler(e=>{ box.replaceChildren(el('p',null,e.message||String(e))); const back=el('button','btn ghost','К играм'); back.type='button'; back.onclick=()=>loadGames(); box.append(back); }).finishDuelGame(TOKEN, GS.sid, score);
 }
 
 // злой парень для тира FunPayZenara: два кадра — хмурится и орёт
@@ -2573,6 +2706,7 @@ function gShell(k){
 }
 function gCountdown(stage, cb){ const c=el('div','count3','3'); stage.append(c); let n=3; const t=setInterval(()=>{ n--; if(n<=0){ clearInterval(t); c.remove(); cb(); } else c.textContent=String(n); }, reduceMotion?300:650); }
 function gFinish(score){
+  if(GS.duel) return duFinish(score);
   GS.playing=false; const k=GS.game;
   const b=$('#gamesBody'); b.replaceChildren(); const box=el('div','gres'); box.append(el('h2','pc-name',GS.info.games[k].name), el('p',null,'Считаем…')); b.append(box);
   google.script.run.withSuccessHandler(r=>{ GS.info.plays=r.plays; GS.info.won=r.won; if(ME){ ME.coins=r.coins; renderAcct(); }
