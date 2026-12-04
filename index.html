@@ -480,6 +480,9 @@
   .nickcell{display:flex;align-items:center;gap:10px}
   .bdgs{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}
   .bi{width:16px;height:16px;image-rendering:pixelated;flex:none}
+  .bi-star .tw{animation:tw 1.8s steps(1) infinite;opacity:0}
+  @keyframes tw{0%{opacity:0}35%{opacity:1}55%{opacity:.35}70%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.bi-star .tw{animation:none;opacity:.8}}
   .bdg-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
   .bdg{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--field);border:1px solid var(--line);border-radius:var(--rs)}
   .bdg .bi{width:32px;height:32px}
@@ -1734,12 +1737,34 @@ const BI = {
   clock: ['#c9b6ff',['0,0,8,1','1,1,6,1','2,2,4,1','3,3,2,2','2,5,4,1','1,6,6,1','0,7,8,1']],
   vet:   ['#ffd84a',['0,0,8,1','0,1,1,4','7,1,1,4','1,5,1,1','6,5,1,1','2,6,1,1','5,6,1,1','3,7,2,1','3,1,2,1','2,2,4,1','3,3,2,1','2,4,1,1','5,4,1,1']]
 };
+// звезда MVP: пиксельная пятиконечная звезда 11×11 с мерцающими искрами по краям
+function starIcon(){
+  const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 11 11'); svg.setAttribute('class','bi bi-star'); svg.setAttribute('shape-rendering','crispEdges'); svg.setAttribute('aria-hidden','true');
+  const px=(x,y,w,h,f,c)=>{ const e=document.createElementNS(NS,'rect'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('width',w); e.setAttribute('height',h); e.setAttribute('fill',f); if(c) e.setAttribute('class',c); svg.append(e); return e; };
+  [[5,0,1,1],[4,1,3,2],[0,3,11,1],[1,4,9,1],[2,5,7,1],[3,6,5,1],[2,7,7,1],[2,8,3,1],[6,8,3,1],[1,9,2,1],[8,9,2,1],[1,10,1,1],[9,10,1,1]].forEach(r=>px(...r,'#ffd84a'));
+  [[5,1,1,2],[4,3,2,1],[4,4,1,1]].forEach(r=>px(...r,'#fff6c2'));        // блик
+  [[1,1],[9,0],[10,6],[0,7]].forEach(([x,y],i)=>{ const s=px(x,y,1,1,'#ffffff','tw'); s.style.animationDelay=(i*0.45)+'s'; });   // искры
+  return svg;
+}
+// медаль финалиста: серебряная звезда на ленте, тоже с искрами
+function medalIcon(){
+  const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 11 11'); svg.setAttribute('class','bi bi-star'); svg.setAttribute('shape-rendering','crispEdges'); svg.setAttribute('aria-hidden','true');
+  const px=(x,y,w,h,f,c)=>{ const e=document.createElementNS(NS,'rect'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('width',w); e.setAttribute('height',h); e.setAttribute('fill',f); if(c) e.setAttribute('class',c); svg.append(e); return e; };
+  [[2,0],[3,1],[4,2]].forEach(([x,y])=>px(x,y,1,1,'#3b6bff')); [[8,0],[7,1],[6,2]].forEach(([x,y])=>px(x,y,1,1,'#ff3b30'));
+  [[5,3,1,1],[4,4,3,1],[1,5,9,1],[2,6,7,1],[3,7,5,1],[2,8,3,1],[6,8,3,1],[2,9,2,1],[7,9,2,1]].forEach(r=>px(...r,'#cfd9ef'));
+  [[5,4,1,2],[4,5,1,1]].forEach(r=>px(...r,'#ffffff'));
+  [[1,3],[9,4],[10,8],[0,9]].forEach(([x,y],i)=>{ const s=px(x,y,1,1,'#ffffff','tw'); s.style.animationDelay=(0.2+i*0.45)+'s'; });
+  return svg;
+}
 // цвета кубков чемпионов по сезонам 1–10 (дальше — снова по кругу)
 const SEASON_COL = ['#ffd84a','#ff8a00','#ff3b30','#ff4fd8','#9b5cff','#3b6bff','#00e5ff','#45e88f','#c6ff3d','#ffffff'];
 function badgeIcon(k, season){
+  const mini=k==='mcup'; if(mini) k='cup';   // маленький кубок отдельного турнира
   const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'), d=BI[k]||BI.ribbon;
-  svg.setAttribute('viewBox','0 0 8 8'); svg.setAttribute('class','bi'); svg.setAttribute('shape-rendering','crispEdges'); svg.setAttribute('aria-hidden','true');
-  const fill = (k==='cup' && season) ? SEASON_COL[(season-1)%10] : d[0];
+  if(k==='star') return starIcon();
+  if(k==='medal') return medalIcon();
+  svg.setAttribute('viewBox', mini?'-1.7 -3.4 11.4 11.4':'0 0 8 8'); svg.setAttribute('class','bi'); svg.setAttribute('shape-rendering','crispEdges'); svg.setAttribute('aria-hidden','true');
+  const fill = mini ? '#b9c6e4' : (k==='cup' && season) ? SEASON_COL[(season-1)%10] : d[0];
   d[1].forEach(r=>{ const [x,y,w,h]=r.split(',').map(Number), e=document.createElementNS(NS,'rect'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('width',w); e.setAttribute('height',h); e.setAttribute('fill',fill); svg.append(e); });
   if(k==='cup' && season){ const t=document.createElementNS(NS,'text'); t.setAttribute('x','4'); t.setAttribute('y', season>9?'4.3':'4.6'); t.setAttribute('text-anchor','middle');
     t.setAttribute('font-size', season>9?'2.6':'3.6'); t.setAttribute('font-family',"'Press Start 2P',monospace"); t.setAttribute('fill','#06070d'); t.textContent=season; svg.append(t); }
@@ -2497,7 +2522,11 @@ function renderAdmin(){
       r=el('div','adm-row'); const mb=el('button','sbtn','Создать сетку ('+((T.format==='single')?'single':'double')+' elimination)'); mb.type='button'; mb.onclick=()=>adm('makeBracket'); r.append(mb);
       const gb=el('button','sbtn alt','Вводить результаты → вкладка «Сетка»'); gb.type='button'; gb.onclick=()=>show('bracket'); r.append(gb); s.append(r);
     }
-    if(ORG && T.bracket && T.bracket.champion!=null){ r=el('div','adm-row'); const se=inputEl('Номер сезона','', 'number'); const aw=el('button','sbtn','Выдать кубки чемпионам и финалистам'); aw.type='button'; aw.onclick=()=>adm('awardChampions',{season:se.value}); r.append(field('Сезон',se),aw); s.append(r); }
+    if(ORG && T.bracket && T.bracket.champion!=null){ r=el('div','adm-row'); const num=(String(T.name||'').match(/(\d{1,2})\s*$/)||String(T.name||'').match(/(\d{1,2})/)||[])[1];
+      const kd=el('select'); [['tour','Маленький кубок турнира «'+T.name+'»'+(num?' (с числом '+num+')':'')],['season','Большой кубок сезона']].forEach(([v,t])=>{ const o=el('option',null,t); o.value=v; kd.append(o); }); kd.value=num?'tour':'season';
+      const se=inputEl('Номер сезона','', 'number'); const sf=field('Сезон',se); const sync=()=>{ sf.style.display=kd.value==='season'?'':'none'; }; kd.onchange=sync; sync();
+      const aw=el('button','sbtn','Выдать кубки чемпионам и финалистам'); aw.type='button'; aw.onclick=()=>adm('awardChampions',{kind:kd.value,season:se.value});
+      r.append(field('Какой кубок',kd),sf,aw); s.append(r); s.append(el('p','hint','Маленький кубок — серебристый, с числом из названия турнира: «Чемпион '+T.name+'». Он не считается кубком сезона в «Трофеях». Монеты за турнир начисляются в обоих случаях.')); }
     if((T.teams||[]).length && ['bracket','done'].includes(T.status)){ r=el('div','adm-row'); const mo=el('button','sbtn'+(T.mvp&&T.mvp.open?' alt':''), T.mvp&&T.mvp.open?'Подвести итоги MVP ('+T.mvp.total+' голосов)':'Открыть голосование за MVP'); mo.type='button';
       mo.onclick=()=>adm(T.mvp&&T.mvp.open?'mvpClose':'mvpOpen',{}); r.append(mo); if(T.mvp&&T.mvp.counts&&T.mvp.open){ const ld=Object.entries(T.mvp.counts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u,c])=>{ const p=(ALL||[]).find(x=>x.uid===u); return (p?p.nick:u)+': '+c; }).join(', '); if(ld) r.append(el('span','hint','Сейчас лидируют: '+ld)); } s.append(r); }
   }
@@ -2565,7 +2594,23 @@ function renderAdmin(){
   s=el('div','adm-sec'); s.append(el('h3',null,'Монеты'));
   r=el('div','adm-row'); const pc=playerSelect(); const am=inputEl('например 100 или -50','', 'number'); const gv=el('button','sbtn','Начислить'); gv.type='button';
   gv.onclick=()=>google.script.run.withSuccessHandler(v=>toast('Готово, теперь у игрока '+v+' монет')).withFailureHandler(e=>toast(e.message)).adminCoins(TOKEN,pc.value,am.value);
-  r.append(field('Игрок',pc),field('Сколько (минус — списать)',am),gv); s.append(r); b.append(s);
+  r.append(field('Игрок',pc),field('Сколько (минус — списать)',am),gv); s.append(r);
+  // монеты всем участникам турнира сразу
+  { const nT=(T&&T.teams||[]).reduce((a,t)=>a+t.members.length,0), nB=(T&&T.bench||[]).length, nA=(T&&T.participants||[]).length, BK=window.BULK=(window.BULK||{target:'teams',amount:'',reason:'',armed:0});
+    s.append(el('h4',null,'Всем участникам турнира'+(T&&T.name?' «'+T.name+'»':'')));
+    r=el('div','adm-row'); const tg=el('select'); [['teams','Игрокам команд в сетке',nT],['all','Всем участникам (команды + запас)',nA],['bench','Только запасным',nB]].forEach(([v,n,c])=>{ const o=el('option',null,n+' — '+c); o.value=v; o.disabled=!c; if(v===BK.target) o.selected=true; tg.append(o); });
+    const ba=inputEl('например 100',BK.amount,'number'), rs=inputEl('например: за отличную игру',BK.reason);
+    tg.onchange=()=>{ BK.target=tg.value; BK.armed=0; }; ba.oninput=()=>{ BK.amount=ba.value; BK.armed=0; }; rs.oninput=()=>{ BK.reason=rs.value; };
+    const cntOf=()=>BK.target==='teams'?nT:BK.target==='bench'?nB:nA;
+    const bb=el('button','sbtn',BK.armed>Date.now()?'Точно? +'+Math.round(+BK.amount)+' × '+cntOf()+' — нажми ещё раз':'Начислить всем'); bb.type='button';
+    bb.onclick=()=>{ BK.target=tg.value; BK.amount=ba.value; BK.reason=rs.value; const n=Math.round(+BK.amount); if(!(n>=1)){ toast('Укажите, сколько монет'); ba.focus(); return; }
+      if(!(BK.armed>Date.now())){ BK.armed=Date.now()+5000; bb.textContent='Точно? +'+n+' × '+cntOf()+' — нажми ещё раз'; setTimeout(()=>{ if(bb.isConnected&&!(BK.armed>Date.now())) bb.textContent='Начислить всем'; },5100); return; }
+      BK.armed=0; bb.disabled=true; bb.textContent='Начисляю…';
+      google.script.run.withSuccessHandler(r2=>{ BK.amount=''; BK.reason=''; toast('Начислено +'+r2.amount+' — '+r2.count+' игрокам'); if(CUR_TAB==='admin') renderAdmin(); }).withFailureHandler(e=>{ bb.disabled=false; bb.textContent='Начислить всем'; toast(e.message); }).adminCoinsBulk(TOKEN,BK.target,n,BK.reason); };
+    const rf=field('Причина',rs); rf.style.flex='1 1 260px';
+    r.append(field('Кому',tg),field('Сколько каждому',ba),rf,bb); s.append(r);
+    s.append(el('p','hint','Монеты придут каждому сразу, в чат турнира уйдёт сообщение, а у кого подключён Telegram — уведомление.')); }
+  b.append(s);
   // проблемы
   s=el('div','adm-sec'); s.append(el('h3',null,'Требуют внимания'));
   const pr=(title,list,fmt)=>{ const d=el('div','prob'); d.append(el('b',null,title+' — '+list.length)); if(!list.length) d.append(el('span',null,'всё в порядке')); list.forEach(x=>d.append(el('span',null,fmt?fmt(x):x.nick+' ('+x.uid+')'+(x.tg?' '+x.tg:'')))); s.append(d); };
@@ -2958,10 +3003,10 @@ function earnPanel(){
   card('Новый ранг в игре','+'+ru.div+' за ступень, +'+ru.tier+' за лигу','Поднялись выше своего лучшего ранга, например Diamond II → Diamond I, — монеты придут ночью. За новую лигу (Diamond → Grandmaster) ещё +'+ru.tier+'.');
   card('Герои недели','+'+(CFG.weekHeroCoins||100),'Рост недели, Работяга и Снайпер получают монеты в ночь на понедельник.');
   card('Достижения','10–100 разово','Заполните профиль, наберите рейтинг 50/70/90, сыграйте 3/5/10 турниров.',c=>{ const b=el('button','btn ghost go','Мои достижения'); b.type='button'; b.onclick=()=>show('prog'); c.append(b); });
-  const tc=CFG.tourCoins||{play:40,final:80,champion:150};
-  card('Турнир','+'+tc.play+' / +'+tc.final+' / +'+tc.champion,'Каждому игроку команд за участие, больше — финалистам и чемпионам.');
+  const tc=CFG.tourCoins||{play:100,third:175,final:250,champion:500};
+  card('Турнир','+'+tc.play+' … +'+tc.champion,'Каждому игроку команд: за участие +'+tc.play+(tc.third?', третье место +'+tc.third:'')+', финалистам +'+tc.final+', чемпионам +'+tc.champion+'.');
   card('Прогнозы','×'+betK()+' ставки','Угадайте победителя матча на вкладке «Прогнозы».');
-  card('MVP турнира','+'+(CFG.mvpCoins||100),'После турнира игроки голосуют за лучшего — победитель получает монеты и награду в карточку.');
+  card('MVP турнира','+'+(CFG.mvpCoins||200),'После турнира игроки голосуют за лучшего — победитель получает монеты и награду в карточку.');
   const rc=CFG.refCoins||[50,25];
   card('Пригласи друга','+'+rc[0]+' вам, +'+rc[1]+' другу','Друг указывает ваш ник при регистрации. Монеты придут, когда его UID проверят и он задаст PIN.',c=>{
     if(!ME) return; const link=CFG.url+'?ref='+encodeURIComponent(ME.nick); const row=el('div','copyrow'); const i=el('input'); i.readOnly=true; i.value=link; i.setAttribute('aria-label','Ваша ссылка-приглашение');
