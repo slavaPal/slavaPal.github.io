@@ -1227,6 +1227,71 @@
   .adm-row .chk input{flex:none!important;min-width:0!important;max-width:18px;width:18px!important;height:18px;margin:0!important;padding:0;box-shadow:none!important;accent-color:#9b5cff}
   /* кнопка «установить приложение» */
   .instbtn{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--field);color:var(--txt);border:0;cursor:pointer;font:700 13px var(--fb);box-shadow:0 -3px 0 0 var(--line),0 3px 0 0 var(--line),-3px 0 0 0 var(--line),3px 0 0 0 var(--line);margin:3px}
+  /* ---------- ГАЙДЫ ---------- */
+  #guides{--g-hot:var(--hot,var(--acc));--g-frame:var(--frame,var(--acc2));--g-cool:var(--cool,var(--acc2));--g-pxv:var(--pxv,0 0 0 1px var(--line));--g-pxp:var(--pxp,0 0 0 2px var(--acc))}
+  .gd-sub{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .gd-sub .tab.org{margin-left:auto}
+  .gd-h2{font:700 20px/1.4 var(--fd);margin:0;color:var(--title,var(--txt))}
+  body[data-theme=neonarcade] .gd-h2{font-size:15px;text-shadow:2px 2px 0 var(--hot)}
+  .gd-h3{font:700 17px var(--fb);margin:14px 0 6px}
+  .gd-hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+  .gd-filters{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .gd-f{font:700 13px var(--fb);padding:6px 12px;background:var(--field);color:var(--mut);border:0;cursor:pointer;box-shadow:0 0 0 2px var(--line);border-radius:var(--rs)}
+  .gd-f.on{color:var(--btntxt);background:var(--g-frame);box-shadow:none}
+  .gd-heroes{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+  .gd-hero{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:var(--field);border:0;color:var(--txt);font:600 14px var(--fb);cursor:pointer;box-shadow:0 0 0 2px var(--line);margin:2px;border-radius:var(--rs)}
+  .gd-hero:hover{box-shadow:0 0 0 2px var(--g-frame)}
+  .gd-hero.on{box-shadow:var(--g-pxp)}
+  .gd-hero.nov{opacity:.5}
+  .gd-hero i{width:26px;height:26px;display:grid;place-items:center;font:700 12px var(--fb);font-style:normal;color:#fff;border-radius:calc(var(--rs) / 2)}
+  .gd-hero .c{color:var(--mut);font-size:12px}
+  .rV{background:#3d6bff}.rD{background:#e8364a}.rS{background:#12a36e}.rF{background:linear-gradient(135deg,#e8364a,#3d6bff,#12a36e)}
+  .gd-search{max-width:320px;margin-top:12px}
+  .gd-tip{margin-top:12px;background:var(--infobg);border-left:4px solid var(--g-cool);padding:10px 14px;font-size:14px}
+  .gd-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:18px}
+  .gd-v{background:var(--field);border:0;padding:0;text-align:left;cursor:pointer;color:var(--txt);box-shadow:var(--g-pxv);margin:4px;display:block;width:calc(100% - 8px);border-radius:var(--r);overflow:hidden;font:inherit}
+  .gd-v:hover{box-shadow:var(--g-pxp)}
+  .gd-th{aspect-ratio:16/9;position:relative;display:grid;place-items:center;background:#000}
+  .gd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .gd-th iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .gd-th b{position:relative;width:56px;height:40px;background:#e8202a;display:grid;place-items:center;border-radius:10px}
+  body[data-theme=neonarcade] .gd-th b{border-radius:0;background:var(--hot);box-shadow:0 0 12px var(--hotg)}
+  .gd-th b:after{content:'';border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+  .gd-th em{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.82);font:700 12px var(--fb);font-style:normal;padding:2px 6px;color:#fff}
+  .gd-th s{position:absolute;left:8px;top:8px;text-decoration:none;background:var(--g-frame);color:#03040a;font:800 11px var(--fb);padding:3px 7px}
+  .gd-th s.old{background:#5a6488;color:#fff}
+  .gd-lang{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.82);font:800 11px var(--fb);padding:3px 6px;color:#fff}
+  .gd-vi{padding:11px 12px}.gd-vi b{font:700 15px/1.3 var(--fb);display:block}.gd-vi small{color:var(--mut);font-size:12px;display:block;margin-top:5px}
+  .gd-vi .yt{font-size:12px;margin-top:6px;display:inline-block}
+  .gd-empty{color:var(--mut);padding:24px;text-align:center;border:2px dashed var(--line);margin-top:16px}
+  .gd-more{margin-top:14px}
+  .gd-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .gd-ok{font:700 12px var(--fb);color:var(--ok)}
+  .gd-tl{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .gd-row{display:flex;align-items:stretch;background:var(--field);box-shadow:0 0 0 2px var(--line);min-height:58px;border-radius:var(--rs);overflow:hidden}
+  .gd-row.drop{box-shadow:var(--g-pxp)}
+  .gd-tier{width:66px;display:grid;place-items:center;font:800 24px var(--fd);color:#0a0814;flex:none}
+  body[data-theme=neonarcade] .gd-tier{font-size:18px}
+  .gd-cells{display:flex;flex-wrap:wrap;gap:8px;padding:10px;flex:1;align-content:center}
+  .tS{background:#ff3b30}.tA{background:#ff9f1a}.tB{background:#ffe14d}.tC{background:#5dff9c}.tD{background:#8aa0d6}.tF{background:#5a6488}
+  .gd-chg{font-size:11px;font-weight:800}.gd-chg.up{color:var(--ok)}.gd-chg.dn{color:var(--bad)}
+  .gd-edit .gd-hero{cursor:grab}
+  .gd-pad{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;margin-top:16px}
+  @media(max-width:760px){.gd-pad{grid-template-columns:1fr}}
+  .gd-set{background:var(--field);box-shadow:var(--g-pxv);margin:4px;padding:14px;border-radius:var(--r)}
+  .gd-set p{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:0;padding:8px 0;border-bottom:2px dashed var(--line)}.gd-set p:last-child{border:0}
+  .gd-set p b{font:800 14px var(--fb);color:var(--g-cool)}
+  .gd-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:center;margin-top:8px}
+  @media(max-width:760px){.gd-form{grid-template-columns:1fr}}
+  .gd-form .btn,.gd-sec .btn{margin:4px}
+  .gd-sec{background:var(--field);box-shadow:var(--g-pxv);margin:22px 4px 4px;padding:16px;border-radius:var(--r)}
+  .gd-q{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:2px dashed var(--line);font-size:14px;flex-wrap:wrap}
+  .gd-q:last-child{border:0}.gd-q .mini{width:96px;aspect-ratio:16/9;flex:none;object-fit:cover;background:#000}.gd-q .qt{flex:1;min-width:180px}
+  .gd-q select{width:auto;max-width:190px;padding:7px 8px}
+  .gd-q .btn{margin:0;padding:8px 12px;font-size:13px}
+  .gd-keep{display:flex;gap:8px;align-items:center;margin:10px 0 4px;font-size:14px;color:var(--mut)}
+  .gd-keep input{width:auto;margin:0;box-shadow:none!important}
+  .gd-padrow{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-top:8px}
 </style>
 <style id="intro-css">
 #intro{position:fixed;inset:0;z-index:100000;background:#06050d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;cursor:pointer;overflow:hidden}
@@ -1288,6 +1353,7 @@
     <button class="tab" data-t="bets">Прогнозы</button>
     <button class="tab t-slot" data-t="slot"><span>Автомат</span></button>
     <button class="tab" data-t="games">Мини-игры</button>
+    <button class="tab" data-t="guides">Гайды</button>
     <button class="tab hidden" data-t="card" id="cardTab">Карточка игрока</button>
     <div class="acct" id="acct"></div>
   </div>
@@ -1392,6 +1458,7 @@
   <section id="tour" class="card hidden"><div id="tourBody">Загрузка…</div></section>
   <section id="bracket" class="card hidden"><div id="brBody">Загрузка…</div></section>
   <section id="troph" class="card hidden"><div id="trophBody">Загрузка…</div></section>
+  <section id="guides" class="card hidden"><div class="gd-sub" id="gdSub"></div><div id="gdBody">Загрузка…</div></section>
   <section id="bets" class="card hidden"><div id="betsBody">Загрузка…</div></section>
   <section id="admin" class="card hidden"><div id="adminBody">Загрузка…</div></section>
 
@@ -1468,7 +1535,7 @@ let CUR_TAB='list';
 function show(t){
   if(typeof statHit==='function') setTimeout(()=>statHit(t),0);
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
-  ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','bets','admin'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
+  ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','guides','bets','admin'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
   CUR_TAB=t;
   if(t==='list') load();
   if(t==='shop') renderShop();
@@ -1478,6 +1545,7 @@ function show(t){
   if(t==='tour'||t==='bracket'||t==='bets') loadT();
   if(t==='admin') loadAdmin();
   if(t==='troph') loadTroph();
+  if(t==='guides') loadGuides();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
 
@@ -1870,7 +1938,7 @@ function renderWeekHeroes(w){
 google.script.run.withSuccessHandler(renderWeekHeroes).getWeekHeroes();
 // ===================== ЛЕНТА «ЧТО НОВОГО» =====================
 var FEED=[], FEED_OPEN=false;
-const FEED_IC={new:'👋',rank:'⬆',duel:'⚔',dayrec:'🏁',heroes:'🏅',mini:'🕹',slot:'🎰',chest:'📦',mystery:'❓',level:'⭐',mvp:'⭐',tour:'🏆',champ:'🏆',mod:'🛡'};
+const FEED_IC={new:'👋',rank:'⬆',duel:'⚔',dayrec:'🏁',heroes:'🏅',mini:'🕹',slot:'🎰',chest:'📦',mystery:'❓',level:'⭐',mvp:'⭐',tour:'🏆',champ:'🏆',mod:'🛡',guide:'🎬'};
 function ago(t){ const s=Math.max(1,Math.round((Date.now()-t)/1000)); if(s<60) return 'только что'; const m=Math.round(s/60); if(m<60) return m+' мин назад'; const h=Math.round(m/60); if(h<24) return h+' ч назад'; const d=Math.round(h/24); return d===1?'вчера':d+' дн назад'; }
 function renderFeed(){
   const box=$('#feed'); box.replaceChildren(); if(!FEED.length){ box.classList.add('hidden'); return; } box.classList.remove('hidden');
@@ -2135,10 +2203,155 @@ function renderTg(){
   const off=el('button','btn ghost','Отключить Telegram'); off.type='button'; off.onclick=()=>google.script.run.withSuccessHandler(r=>{ TGI=r; renderTg(); }).withFailureHandler(e=>toast(e.message)).tgUnlink(TOKEN); b.append(off);
 }
 
+// ===================== ГАЙДЫ =====================
+var GD=null, GDA=null, GDS={tab:'hero',hero:'',role:'all',q:'',old:false,pick:null,tierEdit:null,padEdit:null};
+const GD_ROLE={V:'Авангард',D:'Дуэлянт',S:'Стратег',F:'Универсал'}, GD_ORDER='SABCDF', GD_OLD_DAYS=180, GD_NEW_DAYS=14;
+function loadGuides(){ if(!GD) $('#gdBody').textContent='Загрузка…';
+  google.script.run.withSuccessHandler(d=>{ GD=d; if(!GDS.hero){ const w=d.videos.find(v=>v.sec==='hero'); GDS.hero=w?w.hero:d.heroes[0][0]; } renderGuides(); }).withFailureHandler(e=>{ $('#gdBody').textContent='Ошибка: '+(e.message||e); }).getGuides();
+  if(ME&&(ME.isAdmin||ME.isMod)) gdLoadAdmin(); }
+function gdLoadAdmin(cb){ google.script.run.withSuccessHandler(d=>{ GDA=d; if(cb) cb(); else if(GDS.tab==='org') renderGuides(); }).withFailureHandler(()=>{}).adminGuides(TOKEN,'data'); }
+const gdH=id=>(GD&&GD.heroes.find(h=>h[0]===id))||[id,id,'F',''];
+const gdDays=v=>{ const d=v.pub?Date.parse(v.pub):v.added; return d?Math.floor((Date.now()-d)/86400000):9999; };
+function gdAgo(v){ const n=gdDays(v); if(n>=9999) return ''; if(n<1) return 'сегодня'; if(n<7) return n+' дн. назад'; if(n<30) return Math.floor(n/7)+' нед. назад'; if(n<365) return Math.floor(n/30)+' мес. назад'; return 'больше года назад'; }
+const gdDur=s=>{ if(!s) return ''; const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=String(s%60).padStart(2,'0'); return h? h+':'+String(m).padStart(2,'0')+':'+x : m+':'+x; };
+const gdWr=id=>{ const w=GD&&GD.tier.wr&&GD.tier.wr[id]; return w? String(w).replace('.',',')+'%':''; };
+function gdChip(id,extra){ const h=gdH(id), b=el('button','gd-hero'); b.type='button'; b.append(el('i','r'+h[2],h[1][0]),document.createTextNode(h[1])); if(extra) b.append(extra); return b; }
+function gdCard(v){
+  const b=el('button','gd-v'); b.type='button'; b.title='Смотреть: '+v.t;
+  const th=el('div','gd-th'), im=el('img'); im.alt=''; im.loading='lazy'; im.src='https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg'; th.append(im);
+  const n=gdDays(v); if(n<=GD_NEW_DAYS) th.append(el('s',null,'Новое')); else if(n>GD_OLD_DAYS&&n<9999) th.append(el('s','old','Давно'));
+  th.append(el('b')); if(v.lang) th.append(el('span','gd-lang',v.lang)); if(v.dur) th.append(el('em',null,gdDur(v.dur)));
+  const vi=el('div','gd-vi'); vi.append(el('b',null,v.t), el('small',null,[v.ch||'YouTube',gdAgo(v)].filter(Boolean).join(' · ')));
+  const yt=el('a','yt','Открыть на YouTube ↗'); yt.href='https://www.youtube.com/watch?v='+v.id; yt.target='_blank'; yt.rel='noopener'; yt.onclick=e=>e.stopPropagation(); vi.append(yt);
+  b.append(th,vi);
+  b.onclick=()=>{ if(th.querySelector('iframe')) return; const f=el('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=v.t; th.replaceChildren(f); };
+  return b;
+}
+function gdList(p,list,emptyText){
+  if(!list.length){ p.append(el('div','gd-empty',emptyText)); return; }
+  const fresh=list.filter(v=>gdDays(v)<=GD_OLD_DAYS), old=list.filter(v=>gdDays(v)>GD_OLD_DAYS);
+  const show=GDS.old||!fresh.length? list : fresh; const g=el('div','gd-vids'); show.forEach(v=>g.append(gdCard(v))); p.append(g);
+  if(fresh.length&&old.length&&!GDS.old){ const m=el('button','btn ghost gd-more','Показать старые видео ('+old.length+')'); m.type='button'; m.onclick=()=>{ GDS.old=true; renderGuides(); }; p.append(m); }
+}
+function renderGuides(){
+  const sub=$('#gdSub'), b=$('#gdBody'); if(!sub||!b) return; if(!GD){ b.textContent='Загрузка…'; return; }
+  const isMod=!!(ME&&(ME.isAdmin||ME.isMod)); if(GDS.tab==='org'&&!isMod) GDS.tab='hero';
+  sub.replaceChildren(); [['hero','Персонажи'],['tier','Тир-лист'],['pad','Геймпад']].concat(isMod?[['org','⚙ Режим организатора']]:[]).forEach(([k,n])=>{
+    const t=el('button','tab'+(k==='org'?' org':'')+(GDS.tab===k?' on':''),n); t.type='button'; t.onclick=()=>{ GDS.tab=k; GDS.pick=null; if(k==='org'&&!GDA) gdLoadAdmin(); renderGuides(); }; sub.append(t); });
+  b.replaceChildren(); ({hero:gdHero,tier:gdTier,pad:gdPad,org:gdOrg})[GDS.tab](b);
+}
+function gdHero(p){
+  p.append(el('h2','gd-h2','Гайды по персонажам'), el('p','gd-hint','Все '+GD.heroes.length+' героев. Видео проверены организатором, свежие сверху. Яркие — герои, у которых есть видео.'));
+  const f=el('div','gd-filters'); [['all','Все'],['V','Авангард'],['D','Дуэлянт'],['S','Стратег'],['F','Универсал']].forEach(([k,n])=>{ const x=el('button','gd-f'+(GDS.role===k?' on':''),n); x.type='button'; x.onclick=()=>{ GDS.role=k; renderGuides(); }; f.append(x); }); p.append(f);
+  const sq=el('input','gd-search'); sq.placeholder='Поиск героя…'; sq.value=GDS.q; sq.setAttribute('aria-label','Поиск героя');
+  sq.oninput=()=>{ GDS.q=sq.value; const k=sq.selectionStart; renderGuides(); const n=$('.gd-search'); if(n){ n.focus(); n.setSelectionRange(k,k); } }; p.append(sq);
+  const hs=el('div','gd-heroes'), q=GDS.q.toLowerCase().trim();
+  GD.heroes.filter(h=>(GDS.role==='all'||h[2]===GDS.role)&&(!q||h[1].toLowerCase().includes(q)||String(h[3]).toLowerCase().includes(q))).forEach(h=>{
+    const n=GD.videos.filter(v=>v.sec==='hero'&&v.hero===h[0]).length, c=gdChip(h[0],n?el('span','c','· '+n):null);
+    if(!n) c.classList.add('nov'); if(GDS.hero===h[0]) c.classList.add('on'); c.onclick=()=>{ GDS.hero=h[0]; GDS.old=false; renderGuides(); }; hs.append(c); });
+  p.append(hs);
+  const h=gdH(GDS.hero); p.append(el('h3','gd-h3',h[1]+' — '+GD_ROLE[h[2]]));
+  const tier=GD_ORDER.split('').find(k=>(GD.tier.tiers[k]||[]).includes(GDS.hero)); if(tier) p.append(el('p','gd-hint','В тир-листе: '+tier+'-тир'+(gdWr(GDS.hero)?' · '+gdWr(GDS.hero)+' побед':'')));
+  if(GD.tips[GDS.hero]) p.append(el('div','gd-tip','💡 Совет организатора: '+GD.tips[GDS.hero]));
+  gdList(p, GD.videos.filter(v=>v.sec==='hero'&&v.hero===GDS.hero), 'По этому герою видео пока нет. Автопоиск раз в неделю ищет свежие гайды — после проверки организатором они появятся здесь.');
+}
+function gdTier(p,edit){
+  const T=edit? GDS.tierEdit : GD.tier.tiers, prev=GD.tier.prev, d=GD.tier.date? GD.tier.date.split('-').reverse().join('.') : '';
+  const m=el('div','gd-meta'), l=el('div'); l.append(el('h2','gd-h2','Тир-лист'), el('p','gd-hint', edit? 'Перетащи героя в другой ряд или нажми на героя, а потом на нужный ряд. Потом — «Сохранить тир-лист».'
+    : 'Обновлено '+d+(GD.tier.src?' · '+GD.tier.src:'')+(prev?' · ▲▼ — изменения с прошлой версии':'')+' · нажми на героя, чтобы открыть его гайды'));
+  m.append(l); if(!edit) m.append(el('span','gd-ok','● актуально')); p.append(m);
+  const tl=el('div','gd-tl'+(edit?' gd-edit':''));
+  GD_ORDER.split('').forEach(k=>{ const r=el('div','gd-row'); r.append(el('div','gd-tier t'+k,k)); const c=el('div','gd-cells');
+    (T[k]||[]).forEach(id=>{ let ar=null; const pk=prev&&GD_ORDER.split('').find(z=>(prev[z]||[]).includes(id));
+      if(pk&&pk!==k){ const up=GD_ORDER.indexOf(k)<GD_ORDER.indexOf(pk); ar=el('span','gd-chg '+(up?'up':'dn'),up?'▲':'▼'); }
+      const ch=gdChip(id, ar||(gdWr(id)?el('span','c',gdWr(id)):null));
+      if(edit){ ch.draggable=true; ch.ondragstart=e=>e.dataTransfer.setData('text',id); if(GDS.pick===id) ch.classList.add('on');
+        ch.onclick=e=>{ e.stopPropagation(); if(GDS.pick&&GDS.pick!==id){ gdMove(GDS.pick,k); return; } GDS.pick=GDS.pick===id?null:id; renderGuides(); }; }
+      else ch.onclick=()=>{ GDS.tab='hero'; GDS.hero=id; GDS.role='all'; GDS.q=''; renderGuides(); };
+      c.append(ch); });
+    if(edit){ r.style.cursor='pointer'; r.onclick=()=>{ if(GDS.pick) gdMove(GDS.pick,k); }; r.ondragover=e=>{ e.preventDefault(); r.classList.add('drop'); }; r.ondragleave=()=>r.classList.remove('drop');
+      r.ondrop=e=>{ e.preventDefault(); r.classList.remove('drop'); const id=e.dataTransfer.getData('text'); if(id) gdMove(id,k); }; }
+    r.append(c); tl.append(r); });
+  p.append(tl); if(edit) return;
+  gdList(p, GD.videos.filter(v=>v.sec==='tier'), 'Видео про мету появятся после ближайшего автопоиска.');
+}
+function gdMove(id,k){ const T=GDS.tierEdit; for(const z in T) T[z]=T[z].filter(x=>x!==id); (T[k]=T[k]||[]).push(id); GDS.pick=null; renderGuides(); }
+function gdPad(p){
+  p.append(el('h2','gd-h2','Настройки геймпада'), el('p','gd-hint',GD.pad.note||'Рекомендуемая база от организатора и видео с разборами'));
+  const w=el('div','gd-pad'), s=el('div','gd-set');
+  if(GD.pad.rows.length) GD.pad.rows.forEach(([a,v])=>{ const r=el('p'); r.append(el('span',null,a),el('b',null,v)); s.append(r); });
+  else s.append(el('p','gd-hint','Организатор скоро добавит свои настройки.'));
+  const vv=el('div'); gdList(vv, GD.videos.filter(v=>v.sec==='pad'), 'Видео появятся после ближайшего автопоиска.'); const g=vv.querySelector('.gd-vids'); if(g){ g.style.marginTop=0; g.style.gridTemplateColumns='1fr'; }
+  w.append(s,vv); p.append(w);
+}
+function gdHeroSelect(val){ const s=el('select'); s.setAttribute('aria-label','Герой'); GD.heroes.forEach(h=>{ const o=el('option',null,h[1]); o.value=h[0]; if(h[0]===val) o.selected=true; s.append(o); }); return s; }
+function gdSecSelect(val){ const s=el('select'); s.setAttribute('aria-label','Раздел'); [['hero','Персонажи'],['tier','Тир-лист'],['pad','Геймпад']].forEach(([k,n])=>{ const o=el('option',null,n); o.value=k; if(k===val) o.selected=true; s.append(o); }); return s; }
+function gdAct(action,args,okMsg,btn){ if(btn) btn.disabled=true;
+  google.script.run.withSuccessHandler(r=>{ if(okMsg) toast(okMsg); google.script.run.withSuccessHandler(d=>{ GD=d; gdLoadAdmin(); }).getGuides(); })
+    .withFailureHandler(e=>{ if(btn) btn.disabled=false; toast(e.message||String(e)); }).adminGuides(TOKEN,action,args); }
+function gdOrg(p){
+  p.append(el('h2','gd-h2','Организатор → Гайды'));
+  if(!GDA){ p.append(el('p','gd-hint','Загрузка…')); return; }
+  const isOrg=GDA.isOrg;
+  // добавить видео
+  const a=el('div','gd-sec'); a.append(el('h3','gd-h3','Добавить видео'));
+  const f=el('div','gd-form'), url=el('input'); url.placeholder='Ссылка на видео YouTube'; url.setAttribute('aria-label','Ссылка на видео');
+  const sec=gdSecSelect('hero'), hero=gdHeroSelect(GDS.hero); sec.onchange=()=>hero.disabled=sec.value!=='hero';
+  const add=el('button','btn','Добавить'); add.type='button'; add.onclick=()=>{ if(!url.value.trim()){ url.focus(); return; } gdAct('add',{url:url.value.trim(),sec:sec.value,hero:hero.value},'Видео добавлено в гайды',add); };
+  f.append(url,sec,hero,add); a.append(f, el('p','gd-hint','Название, канал, длительность и дата подтянутся сами.')); p.append(a);
+  // очередь автопоиска
+  const q=el('div','gd-sec'); q.append(el('h3','gd-h3','Найдено автопоиском — на проверку'+(GDA.queue.length?' ('+GDA.queue.length+')':'')));
+  q.append(el('p','gd-hint', GDA.hasKey? 'Раз в неделю (по понедельникам) скрипт ищет на YouTube видео не старше 45 дней, в первую очередь англоязычные. Последний поиск: '+(GDA.last||'ещё не было')+'. Отклонённое больше не предлагается.'
+    : 'Автопоиск выключен: нужен ключ YouTube (YT_KEY в свойствах скрипта) и один запуск setupGuides. Пока видео можно добавлять ссылкой.'));
+  if(isOrg&&GDA.hasKey){ const sb=el('button','btn ghost','Искать сейчас'); sb.type='button'; sb.onclick=()=>{ sb.disabled=true; sb.textContent='Ищу… (до минуты)';
+      google.script.run.withSuccessHandler(r=>{ GDA=r.data; toast(r.found? 'Найдено: '+r.found : 'Новых видео не нашлось'); renderGuides(); }).withFailureHandler(e=>{ toast(e.message||String(e)); sb.disabled=false; sb.textContent='Искать сейчас'; }).adminGuides(TOKEN,'search'); };
+    q.append(sb); }
+  if(!GDA.queue.length) q.append(el('p','gd-hint','Очередь пуста.'));
+  GDA.queue.forEach(x=>{ const r=el('div','gd-q'), im=el('img','mini'); im.alt=''; im.loading='lazy'; im.src='https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg';
+    const t=el('div','qt'), lk=el('a',null,x.t); lk.href='https://www.youtube.com/watch?v='+x.id; lk.target='_blank'; lk.rel='noopener';
+    t.append(lk, el('div','gd-hint',[x.ch,x.lang,gdDur(x.dur),x.views?Number(x.views).toLocaleString('ru-RU')+' просм.':'',gdAgo(x)].filter(Boolean).join(' · ')));
+    const s2=gdSecSelect(x.sec), h2=gdHeroSelect(x.hero); h2.disabled=x.sec!=='hero'; s2.onchange=()=>h2.disabled=s2.value!=='hero';
+    const ok=el('button','btn','Одобрить'), no=el('button','btn ghost','Отклонить'); ok.type=no.type='button';
+    ok.onclick=()=>gdAct('approve',{id:x.id,sec:s2.value,hero:h2.value},'Опубликовано',ok); no.onclick=()=>gdAct('reject',{id:x.id},'Отклонено',no);
+    r.append(im,t,s2,h2,ok,no); q.append(r); });
+  p.append(q);
+  // опубликованные — убрать
+  const pub=el('div','gd-sec'); const det=el('details'); det.append(el('summary',null,'Опубликованные видео ('+GD.videos.length+') — убрать устаревшее'));
+  GD.videos.forEach(v=>{ const r=el('div','gd-q'); const t=el('div','qt'); const lk=el('a',null,v.t); lk.href='https://www.youtube.com/watch?v='+v.id; lk.target='_blank'; lk.rel='noopener';
+    t.append(lk, el('div','gd-hint',[v.sec==='hero'?gdH(v.hero)[1]:v.sec==='tier'?'Тир-лист':'Геймпад', gdAgo(v)].filter(Boolean).join(' · ')));
+    const del=el('button','btn ghost','Убрать'); del.type='button'; del.onclick=()=>gdAct('delete',{id:v.id},'Убрано',del); r.append(t,del); det.append(r); });
+  pub.append(det); p.append(pub);
+  if(!isOrg){ p.append(el('p','gd-hint','Тир-лист, настройки геймпада и советы меняет организатор.')); return; }
+  // тир-лист
+  if(!GDS.tierEdit) GDS.tierEdit=JSON.parse(JSON.stringify(GD.tier.tiers));
+  const te=el('div','gd-sec'); gdTier(te,true);
+  const src=el('input'); src.value=GD.tier.src||''; src.placeholder='Источник (необязательно)'; src.setAttribute('aria-label','Источник тир-листа'); src.style.marginTop='12px';
+  const keep=el('label','gd-keep'), kc=el('input'); kc.type='checkbox'; kc.checked=true; keep.append(kc, document.createTextNode(' оставить проценты побед из источника'));
+  const sv=el('button','btn','Сохранить тир-лист'); sv.type='button';
+  sv.onclick=()=>{ sv.disabled=true; google.script.run.withSuccessHandler(d=>{ GD=d; GDS.tierEdit=null; toast('Тир-лист сохранён'); renderGuides(); }).withFailureHandler(e=>{ sv.disabled=false; toast(e.message||String(e)); }).adminGuideSettings(TOKEN,'tier',{tiers:GDS.tierEdit,src:src.value,keepWr:kc.checked}); };
+  const rs=el('button','btn ghost','Сбросить изменения'); rs.type='button'; rs.onclick=()=>{ GDS.tierEdit=null; renderGuides(); };
+  te.append(src, keep, sv, rs); p.append(te);
+  // геймпад
+  if(!GDS.padEdit) GDS.padEdit={note:GD.pad.note||'',rows:GD.pad.rows.map(r=>r.slice())};
+  const pe=el('div','gd-sec'); pe.append(el('h3','gd-h3','Настройки геймпада'));
+  const note=el('input'); note.value=GDS.padEdit.note; note.placeholder='Короткая подпись (например: «база для PS5, дальше подстройте под себя»)'; note.setAttribute('aria-label','Подпись'); note.oninput=()=>GDS.padEdit.note=note.value; pe.append(note);
+  GDS.padEdit.rows.forEach((row,i)=>{ const r=el('div','gd-padrow'), a1=el('input'), a2=el('input'); a1.value=row[0]; a2.value=row[1]; a1.placeholder='Настройка'; a2.placeholder='Значение'; a1.setAttribute('aria-label','Настройка'); a2.setAttribute('aria-label','Значение');
+    a1.oninput=()=>row[0]=a1.value; a2.oninput=()=>row[1]=a2.value; const x=el('button','btn ghost','✕'); x.type='button'; x.setAttribute('aria-label','Удалить строку'); x.onclick=()=>{ GDS.padEdit.rows.splice(i,1); renderGuides(); }; r.append(a1,a2,x); pe.append(r); });
+  const ar=el('button','btn ghost','+ строка'); ar.type='button'; ar.onclick=()=>{ GDS.padEdit.rows.push(['','']); renderGuides(); };
+  const ps=el('button','btn','Сохранить настройки'); ps.type='button'; ps.onclick=()=>{ ps.disabled=true; google.script.run.withSuccessHandler(d=>{ GD=d; GDS.padEdit=null; toast('Настройки сохранены'); renderGuides(); }).withFailureHandler(e=>{ ps.disabled=false; toast(e.message||String(e)); }).adminGuideSettings(TOKEN,'pad',GDS.padEdit); };
+  pe.append(ar, ps); p.append(pe);
+  // советы
+  const tp=el('div','gd-sec'); tp.append(el('h3','gd-h3','Совет по герою'));
+  const th=gdHeroSelect(GDS.hero), tx=el('textarea'); tx.rows=2; tx.maxLength=300; tx.placeholder='Короткий совет — покажется над видео героя. Пусто — убрать совет.'; tx.setAttribute('aria-label','Совет'); tx.value=GD.tips[th.value]||'';
+  th.onchange=()=>tx.value=GD.tips[th.value]||'';
+  const ts=el('button','btn','Сохранить совет'); ts.type='button'; ts.onclick=()=>{ ts.disabled=true; google.script.run.withSuccessHandler(d=>{ GD=d; toast('Совет сохранён'); ts.disabled=false; }).withFailureHandler(e=>{ ts.disabled=false; toast(e.message||String(e)); }).adminGuideSettings(TOKEN,'tip',{hero:th.value,text:tx.value}); };
+  tp.append(th, tx, ts); p.append(tp);
+}
+
 // ===================== СТАТИСТИКА =====================
 var STATS=null;
 function loadStats(){ google.script.run.withSuccessHandler(d=>{ STATS=d; renderStats(); }).withFailureHandler(e=>{ const x=$('#statBody'); if(x) x.textContent='Ошибка: '+(e.message||e); }).adminStats(TOKEN); }
-const TAB_RU={list:'Игроки и рейтинг',shop:'Магазин',prog:'Прогресс',tour:'Турнир',bracket:'Сетка',troph:'Трофеи',bets:'Прогнозы',slot:'Автомат',games:'Мини-игры',card:'Карточки игроков',chat:'Чат',admin:'Организатор'};
+const TAB_RU={list:'Игроки и рейтинг',shop:'Магазин',prog:'Прогресс',tour:'Турнир',bracket:'Сетка',troph:'Трофеи',guides:'Гайды',bets:'Прогнозы',slot:'Автомат',games:'Мини-игры',card:'Карточки игроков',chat:'Чат',admin:'Организатор'};
 function renderStats(){
   const b=$('#statBody'); if(!b||!STATS) return; b.replaceChildren(); const D=STATS, t=D.today;
   const tiles=el('div','st-tiles'); [['Сегодня заходили',t.v,'устройств'],['Вошли в аккаунт',t.u,'игроков'],['Сейчас онлайн',D.online,'в чате'],['Новых игроков',t.newp,'сегодня'],['Мини-игр',t.games,'сегодня'],['Дуэлей',t.duels,'сегодня'],['Сообщений',t.chat,'в чате сегодня'],['Спинов',t.spins,'в автомате сегодня']]
