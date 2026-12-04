@@ -1291,6 +1291,21 @@
   .gd-q .btn{margin:0;padding:8px 12px;font-size:13px}
   .gd-keep{display:flex;gap:8px;align-items:center;margin:10px 0 4px;font-size:14px;color:var(--mut)}
   .gd-keep input{width:auto;margin:0;box-shadow:none!important}
+  .tm-box{margin:14px 0}.tm-box h4{margin:0 0 4px;font-size:16px}
+  .tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+  .tm-card{background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:4px}
+  .tm-bench{border-style:dashed}
+  .tm-h{display:flex;gap:6px;align-items:center}.tm-h input{flex:1;min-width:0}
+  .tm-meta{font-size:12px;color:var(--mut);margin:2px 0 4px}
+  .tm-m{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;padding:7px 9px;background:transparent;border:1px solid transparent;border-radius:var(--rs);color:var(--txt);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+  div.tm-m{cursor:default}
+  button.tm-m:hover{border-color:var(--line)}
+  .tm-m.sel{border-color:var(--acc);background:var(--infobg)}
+  .tm-n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tm-r{color:var(--mut);font-size:12px;white-space:nowrap}
+  .tm-mv{margin-top:6px}
+  .gd-bulk{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+  .gd-gh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 2px;padding-top:12px;border-top:2px solid var(--line)}
+  .gd-gh b{font-size:16px}.gd-gh .btn{margin:0 0 0 auto;padding:7px 12px;font-size:13px}
   .gd-padrow{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-top:8px}
 </style>
 <style id="intro-css">
@@ -2075,7 +2090,9 @@ function renderTour(){
     const f=el('div','plist wide'); T.draft.free.sort((x,y)=>(y.rating||0)-(x.rating||0)).forEach(p=>f.append(pcard(p, c=>{ if(canPick){ const bt=el('button','sbtn','Взять'); bt.type='button'; bt.onclick=()=>tCall('draftPick',[TOKEN,p.uid]); c.append(bt); } })));
     b.append(f); return;
   }
+  if(T.teamsHidden && T.status==='teams') b.append(el('div','hint','👥 Команды уже собираются — организатор покажет составы, как только всё проверит.'));
   if(['teams','bracket','done'].includes(T.status) && T.teams.length){
+    if(!T.teamsPublished) b.append(el('div','hint','Видно только организатору и помощникам: команды ещё не опубликованы.'));
     b.append(el('div','sh-h','Команды')); b.append(teamsBoard(T.teams,-1));
     if(T.status!=='teams'){ const go=el('button','btn ghost','Открыть сетку турнира'); go.type='button'; go.onclick=()=>show('bracket'); b.append(go); }
   }
@@ -2307,13 +2324,23 @@ function gdOrg(p){
       google.script.run.withSuccessHandler(r=>{ GDA=r.data; toast(r.found? 'Найдено: '+r.found : 'Новых видео не нашлось'); renderGuides(); }).withFailureHandler(e=>{ toast(e.message||String(e)); sb.disabled=false; sb.textContent='Искать сейчас'; }).adminGuides(TOKEN,'search'); };
     q.append(sb); }
   if(!GDA.queue.length) q.append(el('p','gd-hint','Очередь пуста.'));
-  GDA.queue.forEach(x=>{ const r=el('div','gd-q'), im=el('img','mini'); im.alt=''; im.loading='lazy'; im.src='https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg';
+  const gdBulk=(label,ids,cls)=>{ const b2=el('button',cls||'btn',label); b2.type='button'; let armed=false;
+    b2.onclick=()=>{ if(!armed){ armed=true; b2.textContent='Точно? Опубликовать '+ids.length+' — нажми ещё раз'; setTimeout(()=>{ if(armed&&b2.isConnected){ armed=false; b2.textContent=label; } },4000); return; }
+      b2.disabled=true; b2.textContent='Публикую…'; gdAct('approveMany',{ids},'Опубликовано: '+ids.length,b2); }; return b2; };
+  const groups={}; GDA.queue.forEach(x=>{ const k=x.sec==='hero'?x.hero:x.sec; (groups[k]=groups[k]||[]).push(x); });
+  const order=Object.keys(groups).sort((a,b)=>{ const na=a==='tier'?'0':a==='pad'?'1':'2'+gdH(a)[1], nb=b==='tier'?'0':b==='pad'?'1':'2'+gdH(b)[1]; return na.localeCompare(nb,'ru'); });
+  if(GDA.queue.length){ const best=order.map(k=>groups[k].slice().sort((a,b)=>(b.views||0)-(a.views||0))[0].id);
+    const bar=el('div','gd-bulk'); bar.append(gdBulk('Одобрить лучшее по каждому герою ('+best.length+')',best), gdBulk('Одобрить всё ('+GDA.queue.length+')',GDA.queue.map(x=>x.id),'btn ghost'));
+    q.append(bar, el('p','gd-hint','«Лучшее» — самое просматриваемое видео в каждой группе. Остальное останется в очереди.')); }
+  order.forEach(k=>{ const list=groups[k].slice().sort((a,b)=>(b.views||0)-(a.views||0)), gh=el('div','gd-gh'); gh.append(el('b',null,k==='tier'?'Тир-лист':k==='pad'?'Геймпад':gdH(k)[1]+' · '+GD_ROLE[gdH(k)[2]]), el('span','gd-hint',list.length+' видео'));
+    if(list.length>1) gh.append(gdBulk('Одобрить все '+list.length,list.map(x=>x.id),'btn ghost')); q.append(gh);
+  list.forEach(x=>{ const r=el('div','gd-q'), im=el('img','mini'); im.alt=''; im.loading='lazy'; im.src='https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg';
     const t=el('div','qt'), lk=el('a',null,x.t); lk.href='https://www.youtube.com/watch?v='+x.id; lk.target='_blank'; lk.rel='noopener';
     t.append(lk, el('div','gd-hint',[x.ch,x.lang,gdDur(x.dur),x.views?Number(x.views).toLocaleString('ru-RU')+' просм.':'',gdAgo(x)].filter(Boolean).join(' · ')));
     const s2=gdSecSelect(x.sec), h2=gdHeroSelect(x.hero); h2.disabled=x.sec!=='hero'; s2.onchange=()=>h2.disabled=s2.value!=='hero';
     const ok=el('button','btn','Одобрить'), no=el('button','btn ghost','Отклонить'); ok.type=no.type='button';
     ok.onclick=()=>gdAct('approve',{id:x.id,sec:s2.value,hero:h2.value},'Опубликовано',ok); no.onclick=()=>gdAct('reject',{id:x.id},'Отклонено',no);
-    r.append(im,t,s2,h2,ok,no); q.append(r); });
+    r.append(im,t,s2,h2,ok,no); q.append(r); }); });
   p.append(q);
   // опубликованные — убрать
   const pub=el('div','gd-sec'); const det=el('details'); det.append(el('summary',null,'Опубликованные видео ('+GD.videos.length+') — убрать устаревшее'));
@@ -2392,6 +2419,30 @@ function loadAdmin(){
 function inputEl(ph,val,type){ const i=el('input'); i.placeholder=ph; if(val!=null) i.value=val; if(type) i.type=type; return i; }
 function field(label,node){ const d=el('div'); d.append(el('label',null,label),node); return d; }
 function playerSelect(exclude){ const s=el('select'); s.add(new Option('Выберите игрока…','')); (ALL||[]).slice().sort((a,b)=>a.nick.localeCompare(b.nick,'ru')).forEach(p=>{ if(!exclude||!exclude.includes(p.uid)) s.add(new Option(p.nick+' · '+p.uid, p.uid)); }); return s; }
+// составы команд перед сеткой: смотреть, менять местами, переводить в запас
+var TM_SEL=null;
+function tmEditor(T){
+  const box=el('div','tm-box'), sz=T.teamSize||6, edit=!T.bracket;
+  box.append(el('h4',null,'Составы команд'+(edit?'':' (сетка создана — составы закреплены)')));
+  if(edit) box.append(el('p','hint', TM_SEL ? 'Выбран '+((T.teams.flatMap(t=>t.members).concat(T.bench||[]).find(m=>m.uid===TM_SEL)||{}).nick||'')+'. Нажми на игрока из другой команды или запаса — они поменяются местами. Или «Перевести сюда» у команды, где есть место. Нажми на него ещё раз, чтобы отменить.'
+    : 'Нажми на игрока, потом на игрока из другой команды или запаса — они поменяются местами. «Создать сетку» посеет команды по среднему рейтингу.'));
+  const grid=el('div','tm-grid');
+  const row=m=>{ const d=el(edit?'button':'div','tm-m'+(TM_SEL===m.uid?' sel':'')); if(edit) d.type='button';
+    d.append(el('span','tm-n',m.nick), el('span','tm-r',((ROLE_SHORT(m.role)||[])[1]?ROLE_SHORT(m.role)[1]+' · ':'')+(m.rating==null?'—':m.rating)));
+    if(edit) d.onclick=()=>{ if(!TM_SEL){ TM_SEL=m.uid; renderAdmin(); return; } if(TM_SEL===m.uid){ TM_SEL=null; renderAdmin(); return; } const a=TM_SEL; TM_SEL=null; adm('swapMembers',{a,b:m.uid}); };
+    return d; };
+  T.teams.forEach((t,i)=>{ const c=el('div','tm-card'), hd=el('div','tm-h');
+    if(edit){ const inp=inputEl('Название',t.name); inp.setAttribute('aria-label','Название команды'); const sv=el('button','sbtn alt','OK'); sv.type='button'; sv.onclick=()=>adm('renameTeam',{idx:i,name:inp.value}); hd.append(inp,sv); }
+    else hd.append(el('b',null,t.name));
+    c.append(hd, el('div','tm-meta',t.members.length+'/'+sz+' · средний рейтинг '+t.avg+(t.members.length<sz?' · не хватает '+(sz-t.members.length):'')));
+    t.members.forEach(m=>c.append(row(m)));
+    if(edit&&TM_SEL&&t.members.length<sz&&!t.members.some(m=>m.uid===TM_SEL)){ const mv=el('button','sbtn alt tm-mv','Перевести сюда'); mv.type='button'; mv.onclick=()=>{ const u=TM_SEL; TM_SEL=null; adm('moveMember',{uid:u,to:i}); }; c.append(mv); }
+    grid.append(c); });
+  const bc=el('div','tm-card tm-bench'); bc.append(el('div','tm-h',''), el('div','tm-meta','')); bc.firstChild.append(el('b',null,'Запас')); bc.children[1].textContent=(n=>n+' '+(n%10===1&&n%100!==11?'игрок':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'игрока':'игроков'))((T.bench||[]).length)+' · не попали в команды';
+  (T.bench||[]).forEach(m=>bc.append(row(m)));
+  if(edit&&TM_SEL&&!(T.bench||[]).some(m=>m.uid===TM_SEL)){ const mv=el('button','sbtn alt tm-mv','Перевести в запас'); mv.type='button'; mv.onclick=()=>{ const u=TM_SEL; TM_SEL=null; adm('moveMember',{uid:u,to:'bench'}); }; bc.append(mv); }
+  grid.append(bc); box.append(grid); return box;
+}
 function renderAdmin(){
   FORM_DIRTY.admin=0;
   const b=$('#adminBody'); b.replaceChildren(); if(!T||!ADM){ b.textContent='Загрузка…'; return; }
@@ -2433,14 +2484,16 @@ function renderAdmin(){
     const tc=inputEl('Команд',Math.max(2,Math.floor(T.participants.length/(T.teamSize||6))),'number'); tc.style.minWidth='90px';
     const ab=el('button','sbtn','Автобаланс'); ab.type='button'; ab.onclick=()=>google.script.run.withSuccessHandler(()=>adm('autobalance',{teams:tc.value})).withFailureHandler(e=>toast(e.message)).adminTournament(TOKEN,'setCaptains',{uids:caps});
     if(RND){ const rb=el('button','sbtn',(T.teams&&T.teams.length&&!T.bracket)?'Перемешать ещё раз':'Собрать случайные команды'); rb.type='button'; rb.disabled=!!T.bracket; rb.onclick=()=>adm('randomTeams',{teams:tc.value});
-      const per=el('span','hint',''); const upd=()=>{ const n=Math.max(2,+tc.value||2); per.textContent='≈ '+Math.floor(T.participants.length/n)+' в команде, в запасе '+Math.max(0,T.participants.length-n*(T.teamSize||6)); }; tc.oninput=upd; upd();
+      const per=el('span','hint',''); const upd=()=>{ const n=Math.max(2,+tc.value||2), sz=T.teamSize||6, N=T.participants.length, full=n*sz; per.textContent = N>=full ? n+' '+(n<5?'команды':'команд')+' по '+sz+', в запасе '+(N-full) : 'Не хватает '+(full-N)+' до '+n+' полных команд по '+sz+' — часть команд будет меньше. Лучше '+Math.max(2,Math.floor(N/sz))+' '+(Math.floor(N/sz)<5?'команды':'команд'); }; tc.oninput=upd; upd();
       r.append(field('Сколько команд',tc),rb,per); if(T.bracket) r.append(el('span','hint','Сетка уже создана — чтобы перемешать, создайте турнир заново.')); }
     else r.append(sc,sd,up,field('Команд для автобаланса',tc),ab);
     s.append(r);
-    if(T.bench && T.bench.length) s.append(el('p','hint','В запасе (не попали в команды): '+T.bench.map(p=>p.nick).join(', ')));
     if(T.teams && T.teams.length){
-      s.append(el('div','hint','Команды: можно переименовать. «Создать сетку» посеет команды по среднему рейтингу.'));
-      r=el('div','adm-row'); T.teams.forEach((t,i)=>{ const inp=inputEl('Название',t.name); const sv=el('button','sbtn alt','OK'); sv.type='button'; sv.onclick=()=>adm('renameTeam',{idx:i,name:inp.value}); const w=el('div'); w.append(inp,sv); r.append(w); }); s.append(r);
+      s.append(tmEditor(T));
+      if(!T.bracket){ r=el('div','adm-row');
+        if(!T.teamsPublished){ const pb=el('button','sbtn','✓ Подтвердить и опубликовать команды'); pb.type='button'; pb.onclick=()=>adm('publishTeams',{on:true}); r.append(pb, el('span','hint','Пока не подтвердишь, участники не видят составы на вкладке «Турнир», а сообщения в чат и Telegram не отправляются.')); }
+        else { r.append(el('span','hint','✓ Команды опубликованы — участники их видят. Изменения составов сразу видны всем.')); const hb=el('button','sbtn alt','Скрыть команды'); hb.type='button'; hb.onclick=()=>adm('publishTeams',{on:false}); r.append(hb); }
+        s.append(r); }
       r=el('div','adm-row'); const mb=el('button','sbtn','Создать сетку ('+((T.format==='single')?'single':'double')+' elimination)'); mb.type='button'; mb.onclick=()=>adm('makeBracket'); r.append(mb);
       const gb=el('button','sbtn alt','Вводить результаты → вкладка «Сетка»'); gb.type='button'; gb.onclick=()=>show('bracket'); r.append(gb); s.append(r);
     }
