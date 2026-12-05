@@ -1458,6 +1458,11 @@
     .pks-inf{min-width:70px;max-width:84px;padding:2px 5px}.pks-inf b{font-size:11px;max-width:76px}.pks-cards .bjc{width:26px;height:36px}.pks-cards{height:36px}
     .pks.pks-me .pks-cards .bjc{width:44px;height:62px}.pkt-board{gap:3px}.pkt-board .bjc,.pkt-slot{width:42px;height:60px}.pkt-mid{width:86%}
     .pkb{min-width:0;flex:1;padding:14px 10px}.pk-raise{width:100%}.pk-raise input{flex:1;min-width:140px}}
+  .cas-hist{margin:14px 0;padding:14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto}
+  .cas-hist h3{margin:0 0 10px;font-size:16px}.cas-hist table{width:100%;border-collapse:collapse;font-size:13px}
+  .cas-hist th,.cas-hist td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.cas-hist th{color:var(--mut);font-weight:600}
+  .cas-hist td.pos{color:#45e88f;font-weight:700}.cas-hist td.neg{color:#ff6b8a}
+  .bj-act .spin.dbl{background:#b0700a}
   /* CasiNight: зал, темы, фон, мобильная версия */
   .cas-theme{border:0;cursor:pointer;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,#ff4fd8,#7a2cff);color:#fff;font:700 13px var(--fb);box-shadow:0 0 14px rgba(255,79,216,.45);animation:thp 2.4s ease-in-out infinite}
   @keyframes thp{50%{box-shadow:0 0 22px rgba(255,79,216,.8)}}
@@ -3500,9 +3505,9 @@ function renderSlot(){
     const sp=el('button','spin','Крутить'); sp.type='button'; sp.disabled=SL.busy || S.spinsLeft<=0 || ME.coins<SL.bet; sp.onclick=()=>doSpin(false); row.append(sp);
   }
   cab.append(row);
-  if(ME){ const ai=el('button','allin'+(SL.armed>Date.now()?' armed':''), SL.armed>Date.now()?'Точно? Ставлю все '+ME.coins+' — нажми ещё раз':'💀 Поставить бибку'); ai.type='button'; ai.disabled=SL.busy||S.spinsLeft<=0||ME.coins<10||casInfo().allInLeft===0; if(casInfo().allInLeft===0) ai.textContent='💀 Бибка уже была сегодня';
+  if(ME){ const ai=el('button','allin'+(SL.armed>Date.now()?' armed':''), SL.armed>Date.now()?'Точно? Ставлю '+Math.min(ME.coins,500)+' — нажми ещё раз':'💀 Поставить бибку'); ai.type='button'; ai.disabled=SL.busy||S.spinsLeft<=0||ME.coins<10||casInfo().allInLeft===0; if(casInfo().allInLeft===0) ai.textContent='💀 Бибка уже была сегодня';
     ai.onclick=()=>{ if(!(SL.armed>Date.now())){ SL.armed=Date.now()+5000; renderSlot(); setTimeout(()=>{ if(!(SL.armed>Date.now())&&CUR_TAB==='slot'&&CAS.sub==='slots') renderSlot(); },5100); return; } SL.armed=0; doSpin(false,true); };
-    const ar=el('div','spin-row'); ar.append(ai); cab.append(ar, el('p','allin-note','«Бибка» — ставка всеми монетами ('+ME.coins+'), один раз в день. Шанс выиграть заметно меньше обычного, а выигрыш — не больше ×25 и не больше дневного лимита CasiNight. Только для смелых.')); }
+    const ar=el('div','spin-row'); ar.append(ai); cab.append(ar, el('p','allin-note','«Бибка» — ставка всеми монетами, но не больше 500 (сейчас '+Math.min(ME.coins,500)+'), один раз в день. Шанс выиграть заметно меньше обычного, а выигрыш — не больше ×25 и не больше дневного лимита CasiNight. Только для смелых.')); }
   if(ME){ const m=el('div','slot-meta'); const c=el('span'); c.append('Монеты: '); const cb=el('b',null,String(ME.coins)); c.append(cb); SL.coinsEl=cb; m.append(c, el('span',null,'Спинов на сегодня: '+S.spinsLeft)); cab.append(m); }
   wrap.append(cab);
   // таблица выплат
@@ -3579,7 +3584,7 @@ function casDone(r,game){ ME.coins=r.coins; const L=Object.assign({},casInfo().l
   const m=$('#casNav .cas-meta'); if(m){ const bs=m.querySelectorAll('b'); if(bs[0]) casCount(bs[0], ME.coins); if(bs[1]) bs[1].textContent=(ME.casino.net>0?'+':'')+ME.casino.net+' / '+ME.casino.netCap; }
   if(r.ach&&r.ach.length) r.ach.forEach((a,i)=>setTimeout(()=>{ toast('🏅 Достижение: '+a.t+' · +'+a.coins); playFx('fx-confetti',$('#slot')); }, 1200+i*1500));
   if(r.themed) { const th=casInfo().theme; if(th) setTimeout(()=>toast(th.icon+' Бонус дня «'+th.name+'»: +'+Math.round((th.boost-1)*100)+'% к выигрышу'),600); }
-  if(r.capped) toast('Дневной максимум выигрыша в CasiNight — '+casInfo().netCap+' монет. Выигрыш урезан до лимита'); }
+  if(ME.casino.net>=ME.casino.netCap) setTimeout(()=>toast('Ты выиграл за сегодня +'+ME.casino.net+' — это дневной максимум. Выигрыш твой полностью, новые ставки — завтра'),1500); }
 function casLogin(p){ const g=el('button','spin','Войти, чтобы играть'); g.type='button'; g.onclick=openLogin; p.append(g); }
 
 // ---------- скачки ----------
@@ -3675,15 +3680,15 @@ function bjCard(c, cls, delay){
   const corner=()=>{ const k=el('span','cn'); k.append(el('b',null,r), el('i',null,s)); return k; };
   const mid=el('span','md'); if(/[JQK]/.test(r)){ mid.classList.add('court'); mid.innerHTML=CP_LOGO; mid.append(el('em',null,r)); } else if(r==='A'){ mid.textContent=s; mid.classList.add('ace'); } else mid.textContent=s;
   const c2=corner(); c2.classList.add('rot'); f.append(corner(), mid, c2); inner.append(f, back); wrap.append(inner); wrap.setAttribute('aria-label',r+s); return wrap; }
-function bjRes(v){ if(!v||!v.done) return ''; return {win:'Победа! +'+v.win, blackjack:'БЛЭКДЖЕК! +'+v.win, push:'Ничья — вернулась половина ставки', lose:'Дилер выиграл', bust:'Перебор — больше 21'}[v.result]||''; }
+function bjRes(v){ if(!v||!v.done) return ''; return {win:'Победа! +'+v.win, blackjack:'БЛЭКДЖЕК! +'+v.win, push:'Ничья — ставка вернулась', lose:'Дилер выиграл', bust:'Перебор — больше 21'}[v.result]||''; }
 function renderBj(){
   const p=$('#casBody'); p.replaceChildren(); const I=casInfo();
-  p.append(el('h2','pc-name','Блэкджек'), el('p','hint','Набери больше дилера, но не больше 21. Картинки — 10, туз — 1 или 11. Победа — ×'+I.bjWin+' (ставка + столько же), блэкджек с раздачи — ×'+String(I.bjBlackjack).replace('.',',')+', ничья — половина ставки назад. Дилер добирает до 17, и на «мягких» 17 тоже.'));
+  p.append(el('h2','pc-name','Блэкджек'), el('p','hint','Набери больше дилера, но не больше 21. Картинки — 10, туз — 1 или 11. Победа — ×'+I.bjWin+' (ставка + столько же), блэкджек с раздачи — ×'+String(I.bjBlackjack).replace('.',',')+' (3 к 2), ничья — ставка возвращается. Дилер добирает до 17 и останавливается. На первых двух картах можно удвоить ставку и взять ровно одну карту.'));
   if(!ME){ casLogin(p); return; }
   if(CAS.bjLoaded!==ME.uid){ CAS.bjLoaded=ME.uid; google.script.run.withSuccessHandler(v=>{ CAS.bj=v; CAS.bjSeen={p:v?v.player.length:0,d:v?v.dealer.length:0,hid:!!(v&&!v.done)}; if(CAS.sub==='bj') renderBj(); }).withFailureHandler(()=>{}).playBlackjack(TOKEN,'state'); }
   const v=CAS.bj, seen=CAS.bjSeen||{p:0,d:0,hid:false}, t=el('div','bj'+(v&&v.done?' res-'+v.result:''));
   const wm=el('div','bj-wm'); wm.innerHTML=CP_LOGO; t.append(wm);
-  const arc=el('div','bj-arc','BLACKJACK ×'+String(I.bjBlackjack).replace('.',',')+' · ДИЛЕР ДОБИРАЕТ ДО 17'); t.append(arc);
+  const arc=el('div','bj-arc','BLACKJACK ×'+String(I.bjBlackjack).replace('.',',')+' · ДИЛЕР СТОИТ НА 17'); t.append(arc);
   const shoe=el('div','bj-shoe'); for(let i=0;i<3;i++){ const b=el('div','bjc-back'); b.innerHTML=CP_LOGO; shoe.append(b); } t.append(shoe);
   let dly=0; const next=()=>{ const d=dly; dly+=260; return d; };
   const dl=el('div','bj-row'), dlab=el('div','bj-lbl'); dlab.append('Дилер'); if(v&&v.dv!=null) dlab.append(' · ', el('b',null,String(v.dv))); dl.append(dlab);
@@ -3695,7 +3700,9 @@ function renderBj(){
   t.append(dl,pl);
   if(v){ const ch=el('div','bj-chips'); const n=Math.min(6,Math.max(1,Math.round(v.bet/20))); for(let i=0;i<n;i++){ const c=el('i'); c.style.bottom=(i*4)+'px'; ch.append(c); } ch.append(el('span',null,String(v.bet))); t.append(ch); }
   const out=el('div','cas-out bj-out'+(v&&v.done?(v.win>v.bet?' win':v.win>0?'':' lose'):''), CAS.bjOut||bjRes(v)); out.setAttribute('aria-live','polite'); if(v&&v.done) out.style.animationDelay=(dly+150)+'ms'; t.append(out);
-  if(v&&!v.done){ const act=el('div','bj-act'), hb=el('button','spin','Ещё карту'), sb=el('button','spin free','Хватит'); hb.type=sb.type='button'; hb.disabled=sb.disabled=CAS.bjBusy; hb.onclick=()=>bjDo('hit'); sb.onclick=()=>bjDo('stand'); act.append(hb,sb); t.append(act); }
+  if(v&&!v.done){ const act=el('div','bj-act'), hb=el('button','spin','Ещё карту'), sb=el('button','spin free','Хватит'); hb.type=sb.type='button'; hb.disabled=sb.disabled=CAS.bjBusy; hb.onclick=()=>bjDo('hit'); sb.onclick=()=>bjDo('stand'); act.append(hb,sb);
+    if(v.player.length===2){ const db=el('button','spin dbl','Удвоить · +'+v.bet); db.type='button'; db.disabled=CAS.bjBusy||ME.coins<v.bet; db.title='Ставка удваивается, ты получаешь ровно одну карту'; db.onclick=()=>bjDo('double'); act.append(db); }
+    t.append(act); }
   p.append(t);
   CAS.bjSeen={p:v?v.player.length:0, d:v?v.dealer.length:0, hid:!!(v&&!v.done)};
   if(!v||v.done){ p.append(casChips(CAS.bjBet,x=>{ CAS.bjBet=x; CAS.bjSeen=CAS.bjSeen; renderBj(); }, CAS.bjBusy)); const row=el('div','spin-row'), d=el('button','spin','Раздать · '+CAS.bjBet); d.type='button'; d.disabled=CAS.bjBusy||ME.coins<CAS.bjBet||I.left.bj<=0; d.onclick=()=>bjDo('deal'); row.append(d); p.append(row); }
@@ -3703,7 +3710,7 @@ function renderBj(){
   return dly;
 }
 function bjDo(a){ if(CAS.bjBusy) return; CAS.bjBusy=true; CAS.bjOut=''; if(a==='deal'){ CAS.bj=null; CAS.bjSeen={p:0,d:0,hid:false}; } renderBj();
-  google.script.run.withSuccessHandler(v=>{ CAS.bjBusy=false; CAS.bj=v; if(v&&v.coins!=null) casDone(v,'bj'); const dl=renderBj()||0;
+  google.script.run.withSuccessHandler(v=>{ CAS.bjBusy=false; if(v&&v.gone){ v=CAS.bj&&CAS.bj.done?CAS.bj:null; } CAS.bj=v; if(v&&v.coins!=null) casDone(v,'bj'); const dl=renderBj()||0;
     if(v&&v.done&&v.win>v.bet) setTimeout(()=>{ const o=$('#casBody .bj-out'); if(o){ const rc=o.getBoundingClientRect(); floatText(rc.left+rc.width/2,rc.top,'+'+v.win); } if(v.result==='blackjack') playFx('fx-confetti',$('#slot')); }, reduceMotion?0:dl+200); })
     .withFailureHandler(e=>{ CAS.bjBusy=false; CAS.bjOut=e.message||String(e); renderBj(); }).playBlackjack(TOKEN,a,a==='deal'?CAS.bjBet:0); }
 
@@ -3817,7 +3824,7 @@ function pkDo(a,amt){ if(PKV.busy||!PKV.t) return; PKV.busy=true; renderPoker();
 
 function renderRoul(){
   const p=$('#casBody'); p.replaceChildren(); const I=casInfo();
-  p.append(el('h2','pc-name','Рулетка'), el('p','hint','Консольная рулетка на 39 полей: фиолетовые — PlayStation, чёрные — Xbox. Поля Nintendo 0, Sega 00 и Atari 000 — ретро-консоли казино: если шарик падает туда, ставки на цвета и половины проигрывают. Ставь на консоль, на половину или на точное число.'));
+  p.append(el('h2','pc-name','Рулетка'), el('p','hint','Консольная рулетка на 39 полей: фиолетовые — PlayStation, чёрные — Xbox. Поля Nintendo 0, Sega 00 и Atari 000 — ретро-консоли казино: если шарик падает туда, ставкам на консоль и половины возвращается половина. Точное число платит ×37. Ставь на консоль, на половину или на точное число.'));
   const w=el('div','roul'), wb=el('div','wheel-box'); wb.append(el('div','wheel-ptr'), wheelSvg()); CAS.wheel=wb.querySelector('.wheel-rot'); CAS.ball=wb.querySelector('.ball-rot');
   const out=el('div','cas-out'+(CAS.rCls?' '+CAS.rCls:''), CAS.rOut||(ME?'Делай ставку':'')); out.setAttribute('aria-live','polite'); wb.append(out); CAS.rOutEl=out;
   if(CAS.rhist.length){ const h=el('div','rhist'); CAS.rhist.slice(0,14).forEach(n=>h.append(el('span',rCol(n),rLbl(n)))); wb.append(h); }
@@ -3839,7 +3846,7 @@ function spinRoul(){ if(CAS.spinning||!CAS.rk) return; CAS.spinning=true; CAS.rO
     CAS.rot+= 360*4 + extra; CAS.ballRot=(CAS.ballRot||0) - 360*6 - (((CAS.ballRot||0)%360)+360)%360;
     if(CAS.wheel) CAS.wheel.style.transform='rotate('+CAS.rot+'deg)'; if(CAS.ball) CAS.ball.style.transform='rotate('+CAS.ballRot+'deg)';
     setTimeout(()=>{ CAS.spinning=false; casDone(r,'roul'); CAS.rhist.unshift(r.n);
-      CAS.rOut=(r.win? 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+') — +'+r.win : 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+'). Мимо'); CAS.rCls=r.win?'win':'lose'; renderRoul();
+      CAS.rOut=(r.half? 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+') — ретро-поле, половина ставки назад: +'+r.win : r.win? 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+') — +'+r.win : 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+'). Мимо'); CAS.rCls=r.half?'':r.win?'win':'lose'; renderRoul();
       if(r.win){ const o=CAS.rOutEl.getBoundingClientRect(); floatText(o.left+o.width/2,o.top,'+'+r.win); if(r.win>=r.bet*30) playFx('fx-confetti',$('#slot')); } }, reduceMotion?50:5300);
   }).withFailureHandler(e=>{ CAS.spinning=false; CAS.rOut=e.message||String(e); CAS.rCls='lose'; renderRoul(); }).playRoulette(TOKEN, CAS.roBet, CAS.rk, CAS.rnum);
 }
@@ -3864,6 +3871,14 @@ function casCount(elm,to){ const from=CAS.shownCoins!=null?CAS.shownCoins:Number
 function casFull(p,rim){ if(!document.fullscreenEnabled) return; const b=el('button','fs-btn','⛶ На весь экран'); b.type='button'; b.onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else rim.requestFullscreen&&rim.requestFullscreen().catch(()=>{}); }; p.append(b); }
 (function(){ let raf=0; document.addEventListener('pointermove',e=>{ const s=$('#slot'); if(!s||s.classList.contains('hidden')||reduceMotion) return; if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; const r=s.getBoundingClientRect(); s.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3)); s.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3)); }); }); })();
 
+
+function casHistory(p){ let box=$('#casBody .cas-hist'); if(box){ box.remove(); return; } box=el('div','cas-hist'); box.append(el('p','hint','Загружаем…')); p.append(box);
+  google.script.run.withSuccessHandler(l=>{ box.replaceChildren(); box.append(el('h3',null,'Мои последние ставки'));
+    if(!l||!l.length){ box.append(el('p','hint','Пока пусто — история появится после первой игры.')); return; }
+    const t=document.createElement('table'); t.innerHTML='<thead><tr><th>Когда</th><th>Игра</th><th>Ставка</th><th>Выплата</th><th>Итог</th><th>Монеты после</th></tr></thead>'; const tb=document.createElement('tbody');
+    l.forEach(x=>{ const tr=document.createElement('tr'), d=new Date(x.t), net=x.w-x.s; [d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}), x.g, x.s||'—', x.w||'—', /^[+-]?\d+$/.test(x.x)?(net>0?'+':'')+net:x.x, x.c].forEach((v,i)=>{ const td=document.createElement('td'); td.textContent=String(v); if(i===4) td.className=net>0?'pos':net<0?'neg':''; tr.append(td); }); tb.append(tr); });
+    t.append(tb); box.append(t); box.append(el('p','hint','Монеты после — сколько стало на счёте сразу после игры. Если что-то не сходится, покажи эту таблицу организатору.')); })
+  .withFailureHandler(e=>{ box.replaceChildren(el('p','hint',e.message||String(e))); }).getCasHistory(TOKEN); }
 // ---------- 🏛 Зал CasiNight ----------
 const CAS_TILES={slots:['🎰','Слоты','Классика: 6 символов, бибка раз в день','t-slots'],race:['🏁','Скачки','Акулы, тираннозавры или игроки рейтинга','t-race'],bj:['🃏','Блэкджек','Обыграй дилера до 21','t-bj'],poker:['♠️','Покер','Холдем до 9 игроков: зови друзей за стол','t-poker'],roul:['🎯','Рулетка','PlayStation, Xbox и ретро-консоли','t-roul'],
   crash:['🚀','Ракетка','Корабль CP летит сквозь разлом — успей забрать','t-crash'],mines:['💣','Сапёр','Обходи мактрахеров, множитель растёт','t-mines'],plinko:['🔻','Мой ранг','От Bronze до One Above All','t-plinko'],
@@ -3882,7 +3897,8 @@ function renderLobby(){
   p.append(g);
   const wk=el('div','cas-week'); wk.append(el('b',null,'Темы дней недели')); const D=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], TH=[['race','Ночь акул'],['crash','Ракетный вторник'],['bj','Счастливая карта'],['roul','Ретро-четверг'],['plinko','Пятница рангов'],['slots','Субботний джекпот'],['mines','Час мактрахера']];
   TH.forEach(([gm,nm],i)=>{ const s=el('span',T&&T.name===nm?'on':''); s.append(el('i',null,D[i]), document.createTextNode(' '+nm+' — '+CAS_TILES[gm][1])); wk.append(s); }); p.append(wk);
-  p.append(el('p','hint c','Выигрыш за день в CasiNight — не больше +'+I.netCap+' монет. Играй в удовольствие: в долгую казино забирает больше, чем отдаёт.'));
+  p.append(el('p','hint c','Каждая игра возвращает около 95% ставок. Когда выиграешь за день +'+I.netCap+', CasiNight закроется до завтра — сам выигрыш никогда не урезается.'));
+  const hb=el('button','spin free','📜 Мои последние ставки'); hb.type='button'; hb.onclick=()=>casHistory(p); if(ME) p.append(hb);
 }
 
 // ---------- 🚀 Ракетка ----------
@@ -3946,7 +3962,7 @@ function renderMines(){
 }
 function minesDo(a,i){ if(CAS.mnBusy) return; CAS.mnBusy=true; if(a==='start'){ CAS.mnOut=''; CAS.mnCls=''; }
   const args=a==='start'?[CAS.mnBet||10,CAS.mnM||5]:a==='open'?[i]:[];
-  google.script.run.withSuccessHandler(v=>{ CAS.mnBusy=false; CAS.mn=v; if(v.coins!=null) casDone(v,'mines');
+  google.script.run.withSuccessHandler(v=>{ CAS.mnBusy=false; if(v&&v.gone){ renderMines(); return; } CAS.mn=v; if(v.coins!=null) casDone(v,'mines');
     if(v.done){ if(v.boom!=null){ CAS.mnOut='Мактрахер! Ставка сгорела'; CAS.mnCls='lose'; } else { CAS.mnOut='Забрал '+fmtX(v.mult)+' — +'+v.win; CAS.mnCls='win'; } }
     else CAS.mnOut='';
     renderMines(); if(v.done&&v.win) casWinFx($('#casBody .cas-out'),v.win,v.mult>=5); })
