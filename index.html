@@ -1413,6 +1413,9 @@
   .mtile .mq{font:14px 'Press Start 2P',monospace;color:#8a7ad6;background:none}
   .mtile svg{width:70%;height:auto;image-rendering:pixelated}
   .mtile.open{background:linear-gradient(160deg,#0f5a4a,#0a2a24);box-shadow:inset 0 0 0 2px #45e88f;animation:bjpop .25s ease}
+  .mtile.pend{animation:mtpend .4s ease-in-out infinite alternate}@keyframes mtpend{to{transform:scale(.88);filter:brightness(1.6)}}
+  .spin.pend{opacity:.75}
+  @media (prefers-reduced-motion:reduce){.mtile.pend{animation:none;filter:brightness(1.6)}}
   .mtile.mine{background:linear-gradient(160deg,#4a0a12,#200409);box-shadow:inset 0 0 0 2px #ff1f2d}
   .mtile.boom{animation:bjshake .4s ease 2;box-shadow:inset 0 0 0 3px #ffd84a,0 0 18px #ff1f2d}
   .mtile:disabled{cursor:default}
@@ -3599,10 +3602,10 @@ function doSpin(free, allIn){
   let tick=null;
   if(!reduceMotion){ let k=0; tick=setInterval(()=>{ strips.forEach((st,i)=>{ if(st.dataset.stop) return; st.replaceChildren(); const sy=el('div','sym'); sy.append(symNode(SYMS[(k+i*2)%6])); st.append(sy); }); k++; },70); }
   google.script.run.withSuccessHandler(r=>{
-    const wait=Math.max(0,700-(Date.now()-started));
+    const wait=Math.max(0,400-(Date.now()-started));
     setTimeout(()=>{
       const stopOne=(i)=>{ const st=strips[i]; st.dataset.stop='1'; st.replaceChildren(); const sy=el('div','sym k-'+r.reels[i]); sy.append(symNode(r.reels[i])); sy.setAttribute('role','img'); sy.setAttribute('aria-label',SYM_NAME[r.reels[i]]); st.append(sy); };
-      const delays=reduceMotion?[0,0,0]:[0,350,700];
+      const delays=reduceMotion?[0,0,0]:[0,220,440];
       delays.forEach((d,i)=>setTimeout(()=>stopOne(i),d));
       setTimeout(()=>{
         clearInterval(tick); SL.busy=false; SL.last=r.reels;
@@ -3618,7 +3621,7 @@ function doSpin(free, allIn){
         renderSlot();
         if(r.mult>1 || r.six7){ const hit={}; r.reels.forEach(x=>hit[x]=(hit[x]||0)+1); SL.reels.forEach((rl,i)=>{ if(hit[r.reels[i]]>=2) rl.classList.add('hit'); }); winFrames();
           const rc=SL.reels[1].getBoundingClientRect(); floatText(rc.left+rc.width/2, rc.top, '+'+r.win); if(r.mult>=25 || r.six7) playFx('fx-confetti', $('#slot')); }
-      }, (reduceMotion?0:700)+80);
+      }, (reduceMotion?0:440)+80);
     }, wait);
   }).withFailureHandler(e=>{ clearInterval(tick); SL.busy=false; SL.outText=e.message||String(e); SL.outCls=''; renderSlot(); }).spinSlot(TOKEN, SL.bet, !!free, !!allIn);
 }
@@ -3709,11 +3712,21 @@ function renderRace(){
 }
 function startRace(){
   if(CAS.racing||CAS.rlane==null) return; CAS.racing=true; CAS.raceOut='Бегут…'; CAS.raceCls=''; const R=CAS.race, lane=CAS.rlane, bet=CAS.rbet; renderRace();
+  // бегуны стартуют сразу; когда сервер пришлёт результат, их плавно доводят до финиша в нужном порядке
+  clearInterval(CAS.idleT);
+  const N5=[0,1,2,3,4], start=performance.now(), wob=N5.map(()=>Math.random()*6), jaw=N5.map(()=>200+Math.random()*250), T=N5.map(()=>3600+Math.random()*1400);
+  const trk=CAS.runners[0].parentElement, W=()=>Math.max(10, trk.clientWidth-CAS.runners[0].clientWidth-6);
+  const pre=(i,t)=>0.45*(1-Math.exp(-t/T[i]));
+  let step=0, lastStep=start, fin=null, stopped=false;
+  const frame=now=>{ if(stopped) return; const t=now-start; let all=!!fin;
+    if(now-lastStep>110){ step^=1; lastStep=now; }
+    CAS.runners.forEach((rn,i)=>{ let k; if(!fin) k=pre(i,t); else { const q=Math.max(0,Math.min(1,(t-fin.tr)/fin.rem[i])); k=fin.p[i]+(1-fin.p[i])*q; if(q<1) all=false; }
+      const e=k<1? k + Math.sin(t/300+wob[i])*0.018*(1-k) : 1;
+      rn.style.transform='translateX('+(Math.max(0,Math.min(1,e))*W())+'px)'; const mouth=Math.floor(t/jaw[i])%2, leg=k<1?step:0; rn.dataset.f=String(mouth*2+leg); });
+    if(!all) requestAnimationFrame(frame); else setTimeout(fin.done,450); };
+  if(!reduceMotion) requestAnimationFrame(frame);
   google.script.run.withSuccessHandler(r=>{
     const place={}; r.order.forEach((ln,i)=>place[ln]=i);
-    const dur=i=>6800+place[i]*520+Math.random()*350, D=[0,1,2,3,4].map(dur), start=performance.now(), wob=[0,1,2,3,4].map(()=>Math.random()*6), jaw=[0,1,2,3,4].map(()=>200+Math.random()*250);
-    const trk=CAS.runners[0].parentElement, W=()=>Math.max(10, trk.clientWidth-CAS.runners[0].clientWidth-6);
-    let step=0, lastStep=start;
     const done=()=>{ CAS.racing=false; casDone(r,'race'); const won=r.win>0;
       CAS.raceOut=won? 'Победа! '+R.names[r.winner]+' первым — +'+r.win : 'Первым '+R.names[r.winner]+'. Ставка сгорела'; CAS.raceCls=won?'win':'lose';
       CAS.raceLog.unshift({w:won,t:R.names[lane]+' ×'+String(r.odds).replace('.',',')+', ставка '+bet+' → '+(won?'+'+r.win:'0')+' (1-й: '+R.names[r.winner]+')'});
@@ -3721,13 +3734,9 @@ function startRace(){
       newRace(); renderRace();
       if(won){ const o=CAS.raceOutEl.getBoundingClientRect(); floatText(o.left+o.width/2,o.top,'+'+r.win); if(r.odds>=7.5) playFx('fx-confetti',$('#slot')); } };
     if(reduceMotion){ done(); return; }
-    const frame=now=>{ const t=now-start; let all=true;
-      if(now-lastStep>110){ step^=1; lastStep=now; }
-      CAS.runners.forEach((rn,i)=>{ const k=Math.min(1,t/D[i]); if(k<1) all=false; const e=k<1? k + Math.sin(t/300+wob[i])*0.018*(1-k) : 1;
-        rn.style.transform='translateX('+(Math.max(0,Math.min(1,e))*W())+'px)'; const mouth=Math.floor(t/jaw[i])%2, leg=k<1?step:0; rn.dataset.f=String(mouth*2+leg); });
-      if(!all) requestAnimationFrame(frame); else setTimeout(done,450); };
-    requestAnimationFrame(frame);
-  }).withFailureHandler(e=>{ CAS.racing=false; CAS.raceOut=e.message||String(e); CAS.raceCls='lose'; renderRace(); }).playRace(TOKEN, bet, lane, R.odds);
+    const tr=performance.now()-start;
+    fin={tr, p:N5.map(i=>pre(i,tr)), rem:N5.map(i=>Math.max(3800,6800-tr)+place[i]*520+Math.random()*350), done};
+  }).withFailureHandler(e=>{ stopped=true; CAS.racing=false; CAS.raceOut=e.message||String(e); CAS.raceCls='lose'; renderRace(); }).playRace(TOKEN, bet, lane, R.odds);
 }
 
 // ---------- блэкджек ----------
@@ -3752,10 +3761,10 @@ function renderBj(){
   const shoe=el('div','bj-shoe'); for(let i=0;i<3;i++){ const b=el('div','bjc-back'); b.innerHTML=CP_LOGO; shoe.append(b); } t.append(shoe);
   let dly=0; const next=()=>{ const d=dly; dly+=260; return d; };
   const dl=el('div','bj-row'), dlab=el('div','bj-lbl'); dlab.append('Дилер'); if(v&&v.dv!=null) dlab.append(' · ', el('b',null,String(v.dv))); dl.append(dlab);
-  const dh=el('div','bj-hand'); (v? v.dealer : []).forEach((c,i)=>{ const isNew=i>=seen.d, flip=(i===1&&seen.hid&&v.done&&c!=='?');
+  const dh=el('div','bj-hand'); (v? v.dealer : []).forEach((c,i)=>{ const isNew=i>=seen.d, flip=c!=='?'&&((i===1&&seen.hid&&v.done)||(seen.fd||[]).includes(i));
     dh.append(bjCard(c, isNew?'deal':flip?'flip':'', isNew?next():flip?next():null)); }); dl.append(dh);
   const pl=el('div','bj-row'), plab=el('div','bj-lbl'); plab.append('Ты'); if(v) plab.append(' · ', el('b',null,String(v.pv))); 
-  const ph=el('div','bj-hand ph'); if(v) v.player.forEach((c,i)=>ph.append(bjCard(c, i>=seen.p?'deal':'', i>=seen.p?next():null))); else ph.append(el('div','bj-empty','Сделай ставку и нажми «Раздать»'));
+  const ph=el('div','bj-hand ph'); if(v) v.player.forEach((c,i)=>{ const fl=i<seen.p&&c!=='?'&&(seen.fp||[]).includes(i); ph.append(bjCard(c, i>=seen.p?'deal':fl?'flip':'', i>=seen.p||fl?next():null)); }); else ph.append(el('div','bj-empty','Сделай ставку и нажми «Раздать»'));
   pl.append(ph, plab);
   t.append(dl,pl);
   if(v){ const ch=el('div','bj-chips'); const n=Math.min(6,Math.max(1,Math.round(v.bet/20))); for(let i=0;i<n;i++){ const c=el('i'); c.style.bottom=(i*4)+'px'; ch.append(c); } ch.append(el('span',null,String(v.bet))); t.append(ch); }
@@ -3769,10 +3778,15 @@ function renderBj(){
   p.append(el('div','cas-meta','Раздач на сегодня: '+I.left.bj+' из '+I.perDay.bj));
   return dly;
 }
-function bjDo(a){ if(CAS.bjBusy) return; CAS.bjBusy=true; CAS.bjOut=''; if(a==='deal'){ CAS.bj=null; CAS.bjSeen={p:0,d:0,hid:false}; } renderBj();
-  google.script.run.withSuccessHandler(v=>{ CAS.bjBusy=false; if(v&&v.gone){ v=CAS.bj&&CAS.bj.done?CAS.bj:null; } CAS.bj=v; if(v&&v.coins!=null) casDone(v,'bj'); const dl=renderBj()||0;
+function bjDo(a){ if(CAS.bjBusy) return; CAS.bjBusy=true; CAS.bjOut=''; const prev=CAS.bj;
+  // карты появляются рубашкой вверх сразу, а когда сервер ответит — переворачиваются
+  if(a==='deal'){ CAS.bj={player:['?','?'],dealer:['?','?'],pv:'…',dv:null,bet:CAS.bjBet,done:false}; CAS.bjSeen={p:0,d:0,hid:false}; }
+  else if((a==='hit'||a==='double')&&prev&&!prev.done) CAS.bj=Object.assign({},prev,{player:prev.player.concat('?'),pv:'…',bet:a==='double'?prev.bet*2:prev.bet});
+  else if(a==='stand') CAS.bjOut='Дилер открывает карты…';
+  renderBj(); { const ph=CAS.bj, idx=h=>(h||[]).map((c,i)=>c==='?'?i:-1).filter(i=>i>=0); CAS.bjSeen.fp=ph?idx(ph.player):[]; CAS.bjSeen.fd=ph&&a==='deal'?idx(ph.dealer):[]; }
+  google.script.run.withSuccessHandler(v=>{ CAS.bjBusy=false; CAS.bjOut=''; if(v&&v.gone){ v=a!=='deal'&&prev&&prev.done?prev:null; } CAS.bj=v; if(v&&v.coins!=null) casDone(v,'bj'); const dl=renderBj()||0;
     if(v&&v.done&&v.win>v.bet) setTimeout(()=>{ const o=$('#casBody .bj-out'); if(o){ const rc=o.getBoundingClientRect(); floatText(rc.left+rc.width/2,rc.top,'+'+v.win); } if(v.result==='blackjack') playFx('fx-confetti',$('#slot')); }, reduceMotion?0:dl+200); })
-    .withFailureHandler(e=>{ CAS.bjBusy=false; CAS.bjOut=e.message||String(e); renderBj(); }).playBlackjack(TOKEN,a,a==='deal'?CAS.bjBet:0); }
+    .withFailureHandler(e=>{ CAS.bjBusy=false; CAS.bj=a==='deal'?null:prev; CAS.bjSeen={p:CAS.bj?CAS.bj.player.length:0,d:CAS.bj?CAS.bj.dealer.length:0,hid:!!(CAS.bj&&!CAS.bj.done)}; CAS.bjOut=e.message||String(e); renderBj(); }).playBlackjack(TOKEN,a,a==='deal'?CAS.bjBet:0); }
 
 // ---------- рулетка ----------
 const WHEEL=[0,32,15,19,4,21,2,25,17,34,38,6,27,13,36,11,30,8,23,10,37,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];   // 37 = «00», 38 = «000»
@@ -3900,15 +3914,28 @@ function renderRoul(){
   side.append(el('div','cas-meta','Вращений на сегодня: '+I.left.roul+' из '+I.perDay.roul));
   w.append(wb,side); p.append(w);
 }
+// вращение сразу после нажатия: items = [[элемент, начальный угол, градусов в секунду]]; stop() возвращает текущие углы и скорости
+function casSpin(items){ const cur=items.map(x=>x[1]), vel=items.map(()=>0); if(reduceMotion) return ()=>({a:cur,v:vel});
+  const t0=performance.now(); let on=true; items.forEach(x=>{ if(x[0]) x[0].style.transition='none'; });
+  const f=now=>{ if(!on) return; const t=Math.max(0,(now-t0)/1000), k=t<.6? t*t/1.2 : t-.3;
+    items.forEach((x,i)=>{ cur[i]=x[1]+x[2]*k; vel[i]=x[2]*Math.min(1,t/.6); if(x[0]) x[0].style.transform='rotate('+cur[i]+'deg)'; }); requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+  return ()=>{ on=false; items.forEach(x=>{ if(x[0]) getComputedStyle(x[0]).transform; }); return {a:cur,v:vel}; }; }
+// плавная остановка с той же скоростью, с какой крутилось
+function casSettle(e,from,to,dur,v0){ if(!e) return; const s=Math.min(3.4,Math.max(.4,Math.abs(v0)*dur/1000/Math.max(1,Math.abs(to-from))));
+  e.style.transition='transform '+dur+'ms cubic-bezier(.25,'+(s*.25).toFixed(3)+',.25,1)'; e.style.transform='rotate('+to+'deg)'; }
 function spinRoul(){ if(CAS.spinning||!CAS.rk) return; CAS.spinning=true; CAS.rOut='Шарик бежит…'; CAS.rCls=''; renderRoul();
+  const t0=Date.now(), stop=casSpin([[CAS.wheel,CAS.rot,480],[CAS.ball,CAS.ballRot||0,-720]]);
   google.script.run.withSuccessHandler(r=>{
+    const st=stop(), d=Math.max(3400,5000-(Date.now()-t0)), w0=st.a[0], b0=st.a[1]; CAS.rot=w0; CAS.ballRot=b0;
     const N=WHEEL.length, idx=WHEEL.indexOf(r.n), a=360/N, cur=((CAS.rot%360)+360)%360, target=(360-idx*a)%360, extra=(target-cur+360)%360;
-    CAS.rot+= 360*4 + extra; CAS.ballRot=(CAS.ballRot||0) - 360*6 - (((CAS.ballRot||0)%360)+360)%360;
-    if(CAS.wheel) CAS.wheel.style.transform='rotate('+CAS.rot+'deg)'; if(CAS.ball) CAS.ball.style.transform='rotate('+CAS.ballRot+'deg)';
+    CAS.rot+= 360*3 + extra; CAS.ballRot=(CAS.ballRot||0) - 360*5 - (((CAS.ballRot||0)%360)+360)%360;
+    if(reduceMotion){ if(CAS.wheel) CAS.wheel.style.transform='rotate('+CAS.rot+'deg)'; if(CAS.ball) CAS.ball.style.transform='rotate('+CAS.ballRot+'deg)'; }
+    else { casSettle(CAS.wheel,w0,CAS.rot,d,st.v[0]); casSettle(CAS.ball,b0,CAS.ballRot,d+100,st.v[1]); }
     setTimeout(()=>{ CAS.spinning=false; casDone(r,'roul'); CAS.rhist.unshift(r.n);
       CAS.rOut=(r.half? 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+') — ретро-поле, половина ставки назад: +'+r.win : r.win? 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+') — +'+r.win : 'Выпало '+rLbl(r.n)+' ('+R_NAME[r.color]+'). Мимо'); CAS.rCls=r.half?'':r.win?'win':'lose'; renderRoul();
-      if(r.win){ const o=CAS.rOutEl.getBoundingClientRect(); floatText(o.left+o.width/2,o.top,'+'+r.win); if(r.win>=r.bet*30) playFx('fx-confetti',$('#slot')); } }, reduceMotion?50:5300);
-  }).withFailureHandler(e=>{ CAS.spinning=false; CAS.rOut=e.message||String(e); CAS.rCls='lose'; renderRoul(); }).playRoulette(TOKEN, CAS.roBet, CAS.rk, CAS.rnum);
+      if(r.win){ const o=CAS.rOutEl.getBoundingClientRect(); floatText(o.left+o.width/2,o.top,'+'+r.win); if(r.win>=r.bet*30) playFx('fx-confetti',$('#slot')); } }, reduceMotion?50:d+300);
+  }).withFailureHandler(e=>{ const st=stop(); CAS.rot=st.a[0]; CAS.ballRot=st.a[1]; CAS.spinning=false; CAS.rOut=e.message||String(e); CAS.rCls='lose'; renderRoul(); }).playRoulette(TOKEN, CAS.roBet, CAS.rk, CAS.rnum);
 }
 
 // ===================== CasiNight: новые игры =====================
@@ -3984,7 +4011,7 @@ function renderCrash(){
   casGo(p,'🚀 Запуск · '+(CAS.crBet||10),CAS.crBusy||ME.coins<(CAS.crBet||10)||casLeft('crash')<=0,crashGo);
   p.append(el('div','cas-meta','Полётов на сегодня: '+casLeft('crash')+' из '+casPer('crash')));
 }
-function crashGo(){ if(CAS.crBusy) return; CAS.crBusy=true; CAS.crOut='Отсчёт…'; CAS.crCls=''; CAS.crShow='×1,00'; renderCrash();
+function crashGo(){ if(CAS.crBusy) return; CAS.crBusy=true; CAS.crOut='Отсчёт…'; CAS.crCls=''; CAS.crShow='×1,00'; renderCrash(); if(CAS.crEls) CAS.crEls.sky.classList.add('fly');
   const bet=CAS.crBet||10, T=CAS.crT||2;
   google.script.run.withSuccessHandler(r=>{
     const E=CAS.crEls, stop=Math.min(r.crash, r.target), boom=r.crash<r.target, k=0.42, dur=Math.log(stop)/k*1000, top=Math.max(2.2,T*1.4), t0=performance.now();
@@ -4021,6 +4048,7 @@ function renderMines(){
   p.append(el('div','cas-meta','Игр на сегодня: '+casLeft('mines')+' из '+casPer('mines')));
 }
 function minesDo(a,i){ if(CAS.mnBusy) return; CAS.mnBusy=true; if(a==='start'){ CAS.mnOut=''; CAS.mnCls=''; }
+  if(a==='open'){ const tb=document.querySelectorAll('#casBody .mtile')[i]; if(tb) tb.classList.add('pend'); } else { const gb=document.querySelector('#casBody .spin'); if(gb){ gb.disabled=true; gb.classList.add('pend'); } }
   const args=a==='start'?[CAS.mnBet||10,CAS.mnM||5]:a==='open'?[i]:[];
   google.script.run.withSuccessHandler(v=>{ CAS.mnBusy=false; if(v&&v.gone){ renderMines(); return; } CAS.mn=v; if(v.coins!=null) casDone(v,'mines');
     if(v.done){ if(v.boom!=null){ CAS.mnOut='Мактрахер! Ставка сгорела'; CAS.mnCls='lose'; } else { CAS.mnOut='Забрал '+fmtX(v.mult)+' — +'+v.win; CAS.mnCls='win'; } }
@@ -4053,16 +4081,17 @@ function renderPlinko(){
   p.append(el('div','cas-meta','Бросков на сегодня: '+casLeft('plinko')+' из '+casPer('plinko')));
 }
 function plinkoGo(){ if(CAS.plBusy) return; CAS.plBusy=true; CAS.plOut=''; CAS.plCls=''; CAS.plSlot=null; renderPlinko();
-  google.script.run.withSuccessHandler(r=>{
+  let wob=!reduceMotion; { const b=CAS.plSvg.ball, w0=performance.now(); const f=n=>{ if(!wob) return; const s=Math.sin((n-w0)/1000*8); b.setAttribute('transform','translate('+(200+s*7)+' 12) rotate('+(s*30)+')'); requestAnimationFrame(f); }; if(wob) requestAnimationFrame(f); }
+  google.script.run.withSuccessHandler(r=>{ wob=false;
     const {ball,gx,gy}=CAS.plSvg, pts=[[200,12]]; let pos=0; for(let row=0;row<8;row++){ pos+=r.path[row]; pts.push([gx(row+1,pos), gy(row)+14]); } pts.push([gx(8,r.slot),300]);
     const fin=()=>{ CAS.plBusy=false; CAS.plSlot=r.slot; casDone(r,'plinko'); CAS.plOut='Твой ранг: '+PL_RANKS[r.slot][0]+' — '+fmtX(r.mult)+(r.win?' · +'+r.win:''); CAS.plCls=r.mult>=1?'win':'lose'; renderPlinko(); if(r.win>r.bet) casWinFx($('#casBody .cas-out'),r.win,r.mult>=5); };
     if(reduceMotion){ fin(); return; }
-    const seg=260, t0=performance.now();
+    const seg=220, t0=performance.now();
     const frame=now=>{ const t=(now-t0)/seg, k=Math.floor(t), f=t-k; if(k>=pts.length-1){ fin(); return; }
       const a=pts[k], b=pts[k+1], x=a[0]+(b[0]-a[0])*f, y=a[1]+(b[1]-a[1])*f - Math.sin(f*Math.PI)*10;
       ball.setAttribute('transform','translate('+x+' '+y+') rotate('+(t*90)+')'); requestAnimationFrame(frame); };
     requestAnimationFrame(frame);
-  }).withFailureHandler(casFail('pl',renderPlinko)).playPlinko(TOKEN,CAS.plBet||10);
+  }).withFailureHandler(e=>{ wob=false; casFail('pl',renderPlinko)(e); }).playPlinko(TOKEN,CAS.plBet||10);
 }
 
 // ---------- 🎡 Колесо фортуны ----------
@@ -4090,11 +4119,13 @@ function renderWheel(){
   p.append(el('div','cas-meta','Спинов на сегодня: '+casLeft('wheel')+' из '+casPer('wheel')));
 }
 function wheelGo(){ if(CAS.fwBusy) return; CAS.fwBusy=true; CAS.fwOut='Крутится…'; CAS.fwCls=''; renderWheel();
+  const t0=Date.now(), stop=casSpin([[CAS.fwG,CAS.fwRot||0,400]]);
   google.script.run.withSuccessHandler(r=>{
+    const st=stop(), d=Math.max(3400,5000-(Date.now()-t0)), w0=st.a[0]; CAS.fwRot=w0;
     const N=C2().wheel.length, a=360/N, cur=(((CAS.fwRot||0)%360)+360)%360, target=(360-r.idx*a)%360, extra=(target-cur+360)%360;
-    CAS.fwRot=(CAS.fwRot||0)+360*5+extra+(Math.random()-.5)*a*.6; if(CAS.fwG) CAS.fwG.style.transform='rotate('+CAS.fwRot+'deg)';
-    setTimeout(()=>{ CAS.fwBusy=false; casDone(r,'wheel'); CAS.fwOut= r.mak? 'Мактрахер забрал всё ☠' : r.win? 'Выпало '+r.label+' — +'+r.win : 'Пусто. Повезёт в следующий раз'; CAS.fwCls=r.win>r.bet?'win':r.win?'':'lose'; renderWheel(); if(r.win>r.bet) casWinFx($('#casBody .cas-out'),r.win,r.win>=100); }, reduceMotion?50:5200);
-  }).withFailureHandler(casFail('fw',renderWheel)).playWheel(TOKEN);
+    CAS.fwRot=(CAS.fwRot||0)+360*3+extra+(Math.random()-.5)*a*.6; if(reduceMotion){ if(CAS.fwG) CAS.fwG.style.transform='rotate('+CAS.fwRot+'deg)'; } else casSettle(CAS.fwG,w0,CAS.fwRot,d,st.v[0]);
+    setTimeout(()=>{ CAS.fwBusy=false; casDone(r,'wheel'); CAS.fwOut= r.mak? 'Мактрахер забрал всё ☠' : r.win? 'Выпало '+r.label+' — +'+r.win : 'Пусто. Повезёт в следующий раз'; CAS.fwCls=r.win>r.bet?'win':r.win?'':'lose'; renderWheel(); if(r.win>r.bet) casWinFx($('#casBody .cas-out'),r.win,r.win>=100); }, reduceMotion?50:d+200);
+  }).withFailureHandler(e=>{ CAS.fwRot=stop().a[0]; casFail('fw',renderWheel)(e); }).playWheel(TOKEN);
 }
 
 // ---------- 🎫 Скретч-карта ----------
@@ -4143,7 +4174,7 @@ function renderDice(){
 }
 function diceGo(){ if(CAS.dcBusy||!CAS.dcK) return; CAS.dcBusy=true; CAS.dcOut='Бросаем…'; CAS.dcCls=''; renderDice();
   const roll=setInterval(()=>{ (CAS.dcEls||[]).forEach(d=>{ const n=1+Math.floor(Math.random()*6); d.replaceWith(Object.assign(diceEl(n))); }); const tb=$('#casBody .dice-tb'); if(tb){ CAS.dcEls=[...tb.children]; CAS.dcEls.forEach(x=>x.classList.add('roll')); } }, 90);
-  google.script.run.withSuccessHandler(r=>{ setTimeout(()=>{ clearInterval(roll); CAS.dcBusy=false; CAS.dcLast=r.d; casDone(r,'dice'); CAS.dcOut=r.d[0]+' + '+r.d[1]+' = '+r.sum+(r.win? ' — +'+r.win : ' — мимо'); CAS.dcCls=r.win?'win':'lose'; renderDice(); if(r.win) casWinFx($('#casBody .cas-out'),r.win,r.mult>=5); }, reduceMotion?0:1100); })
+  const t0=Date.now(); google.script.run.withSuccessHandler(r=>{ setTimeout(()=>{ clearInterval(roll); CAS.dcBusy=false; CAS.dcLast=r.d; casDone(r,'dice'); CAS.dcOut=r.d[0]+' + '+r.d[1]+' = '+r.sum+(r.win? ' — +'+r.win : ' — мимо'); CAS.dcCls=r.win?'win':'lose'; renderDice(); if(r.win) casWinFx($('#casBody .cas-out'),r.win,r.mult>=5); }, reduceMotion?0:Math.max(250,1000-(Date.now()-t0))); })
     .withFailureHandler(e=>{ clearInterval(roll); casFail('dc',renderDice)(e); }).playDice(TOKEN,CAS.dcBet||10,CAS.dcK);
 }
 
