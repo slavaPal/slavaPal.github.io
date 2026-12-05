@@ -3626,7 +3626,7 @@ function doSpin(free, allIn){
 // ===================== CasiNight =====================
 var CAS={sub:'lobby', race:null, rbet:10, rlane:null, racing:false, bj:null, bjBet:10, bjBusy:false, bjOut:'', rk:null, rnum:null, roBet:10, spinning:false, rot:0, rhist:[], rOut:'', raceOut:'', raceLog:[]};
 const CAS_SUBS=[['lobby','🏛 Зал'],['slots','🎰 Слоты'],['race','🏁 Скачки'],['bj','🃏 Блэкджек'],['poker','♠️ Покер'],['roul','🎯 Рулетка'],['crash','🚀 Ракетка'],['mines','💣 Сапёр'],['plinko','🔻 Мой ранг'],['wheel','🎡 Колесо'],['scratch','🎫 Скретч'],['dice','🎲 Кости'],['lotto','🎟 Лотерея']];
-const casInfo=()=>(ME&&ME.casino)||{bets:[10,25,50,100],left:{race:30,bj:40,roul:40},perDay:{race:30,bj:40,roul:40},raceOdds:[2.6,3.6,5.2,7.5,12],raceEdge:.85,bjWin:2,bjBlackjack:2.2,roulPS:[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36],roulNum:35,netCap:300,net:0};
+const casInfo=()=>(ME&&ME.casino)||{bets:[10,25,50,100],left:{race:30,bj:40,roul:40},perDay:{race:30,bj:40,roul:40},raceOdds:[2.6,3.6,5.2,7.5,12],raceEdge:.95,bjWin:2,bjBlackjack:2.5,roulPS:[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36],roulNum:37,netCap:1000,net:0};
 function renderCasino(){
   const nav=$('#casNav'); if(!nav) return; nav.replaceChildren();
   const hd=el('div','cas-head'), lg=el('div','cas-logo'+(reduceMotion?'':' flick')); lg.append(document.createTextNode('Casi'), el('b',null,'Night')); hd.append(lg);
@@ -3912,7 +3912,7 @@ function spinRoul(){ if(CAS.spinning||!CAS.rk) return; CAS.spinning=true; CAS.rO
 }
 
 // ===================== CasiNight: новые игры =====================
-const C2=()=>casInfo().cas2||{crashTargets:[1.2,1.5,2,3,5,10,20],crashMax:50,crashEdge:.9,minesOpts:[3,5,8],minesEdge:.92,plinko:[5,2,1.2,0.7,0.4,0.7,1.2,2,5],wheelCost:25,wheel:[[0,'Пусто'],[10,'10'],[15,'15'],[20,'20'],[30,'30'],[40,'40'],[60,'60'],[100,'100'],[250,'250'],[-1,'Мактрахер']],scratchCost:20,scratch:[['hippo',30],['heal',40],['shark',60],['coin',100],['cheese',300]],dice:{over:2.2,under:2.2,seven:5,double:5}};
+const C2=()=>casInfo().cas2||{crashTargets:[1.2,1.5,2,3,5,10,20],crashMax:50,crashEdge:.95,minesOpts:[3,5,8],minesEdge:.95,plinko:[6,2.4,1.3,0.8,0.45,0.8,1.3,2.4,6],wheelCost:25,wheel:[[0,'Пусто'],[10,'10'],[20,'20'],[25,'25'],[30,'30'],[40,'40'],[60,'60'],[100,'100'],[250,'250'],[-1,'Мактрахер']],scratchCost:20,scratch:[['hippo',30],['heal',40],['shark',60],['coin',100],['cheese',300]],dice:{over:2.3,under:2.3,seven:5.7,double:5.7}};
 const casLeft=g=>{ const I=casInfo(); return (I.left&&I.left[g]!=null)?I.left[g]:((I.perDay&&I.perDay[g])||0); };
 const casPer=g=>((casInfo().perDay||{})[g])||'—';
 function casHead(p,title,hint){ p.append(el('h2','pc-name',title)); if(hint) p.append(el('p','hint',hint)); }
