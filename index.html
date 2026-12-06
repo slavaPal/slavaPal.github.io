@@ -2270,23 +2270,25 @@ const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.
 
 const THEMES_OK = ['neon','comic','premium','broadcast','arcade','cosmic','neonarcade','rift','holo','chrome'];
 const NO_HERO = ['rift','holo'];
+// хромовые заголовки — теперь основной вид сайта (поверх привычной neonarcade)
+const BASE_THEME = CFG.theme === 'neonarcade' ? 'chrome' : (THEMES_OK.includes(CFG.theme) ? CFG.theme : 'neon');
 // примерить тему, не меняя её всем: ссылка ?theme=rift (запоминается в этом браузере), ?theme=off — вернуть обычную
 let TRY_THEME = null;
 try { const q = new URLSearchParams(location.search).get('theme'); if (q === 'off') localStorage.removeItem('cpr_theme_try'); else if (q && THEMES_OK.includes(q)) localStorage.setItem('cpr_theme_try', q); TRY_THEME = localStorage.getItem('cpr_theme_try'); } catch (e) {}
 if (window.__THEME_TRY) TRY_THEME = window.__THEME_TRY;
 if (TRY_THEME && !THEMES_OK.includes(TRY_THEME)) TRY_THEME = null;
-document.body.dataset.theme = TRY_THEME || (THEMES_OK.includes(CFG.theme) ? CFG.theme : 'neon');
+document.body.dataset.theme = TRY_THEME || BASE_THEME;
 // «chrome» — привычная тема neonarcade, но главные заголовки хромом с глитчем (шрифт Unbounded)
 const applyChrome = on => { document.body.classList.toggle('chrome-titles', !!on); if (on) { document.body.dataset.theme = 'neonarcade'; if (window.__loadFonts) { window.__loadFonts('neonarcade'); window.__loadFonts('rift'); } } };
 if (document.body.dataset.theme === 'chrome') applyChrome(true);
-if (TRY_THEME && TRY_THEME !== CFG.theme) {   // плашка пробной темы: переключение на лету, без перезагрузки
+if (TRY_THEME && TRY_THEME !== BASE_THEME) {   // плашка пробной темы: переключение на лету, без перезагрузки
   const tb = document.createElement('div'); tb.className = 'try-theme'; const lab = document.createElement('span'); const x = document.createElement('button'); x.type = 'button'; tb.append(lab, x); document.body.append(tb);
-  const base = THEMES_OK.includes(CFG.theme) ? CFG.theme : 'neon', nm = {rift:'Разлом', holo:'Хром + голограмма', chrome:'Хромовые заголовки'}[TRY_THEME] || TRY_THEME;
-  const isOn = () => TRY_THEME === 'chrome' ? document.body.classList.contains('chrome-titles') : document.body.dataset.theme === TRY_THEME;
+  const base = BASE_THEME, nm = {rift:'Разлом', holo:'Хром + голограмма', chrome:'Хромовые заголовки', neonarcade:'Старый вид'}[TRY_THEME] || TRY_THEME;
+  const isOn = () => TRY_THEME === 'chrome' ? document.body.classList.contains('chrome-titles') : document.body.dataset.theme === TRY_THEME && !(TRY_THEME === 'neonarcade' && document.body.classList.contains('chrome-titles'));
   const paint = () => { const on = isOn(); lab.textContent = on ? 'Пробная тема «' + nm + '»' : 'Обычная тема'; tb.title = 'Пробную тему видишь только ты'; x.textContent = on ? 'Вернуть обычную' : 'Включить «' + nm + '»'; };
   x.onclick = () => { const on = isOn(), next = on ? base : TRY_THEME;
     if (TRY_THEME === 'chrome') { applyChrome(!on); if (on && base !== 'neonarcade' && base !== 'chrome') document.body.dataset.theme = base; try { if (on) localStorage.removeItem('cpr_theme_try'); else localStorage.setItem('cpr_theme_try', TRY_THEME); } catch (e) {} paint(); return; }
-    document.body.dataset.theme = next; if (window.__loadFonts) window.__loadFonts(next);
+    if (next === 'chrome') applyChrome(true); else { document.body.classList.remove('chrome-titles'); document.body.dataset.theme = next; } if (window.__loadFonts) window.__loadFonts(document.body.dataset.theme);
     const hd = document.querySelector('header'); if (NO_HERO.includes(next)) document.body.classList.remove('has-hero'); else if (HERO_IMG) { hd.style.setProperty('--hero', 'url("' + HERO_IMG + '")'); document.body.classList.add('has-hero'); }
     try { if (on) localStorage.removeItem('cpr_theme_try'); else localStorage.setItem('cpr_theme_try', TRY_THEME); } catch (e) {} paint(); };
   paint();
