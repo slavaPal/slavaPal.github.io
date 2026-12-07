@@ -676,6 +676,34 @@
   .tabs{position:relative;padding-top:18px}
   .tabs::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,rgba(201,205,239,.35) 0 6px,transparent 6px 12px)}
   @media(max-width:700px){.events{margin:0 -8px 18px;padding:10px 8px 2px}}
+  /* персонажи */
+  .list-view{margin:0 0 14px}
+  .hic{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;overflow:hidden;background:#140f33;box-shadow:inset 0 0 0 1px var(--line);vertical-align:middle}
+  .hic img{width:100%;height:100%;object-fit:cover;display:block}
+  .hic.noimg{font:8px 'Press Start 2P',monospace;color:#cfc8f2}
+  .hic.big{width:46px;height:46px}.hic.big.noimg{font-size:10px}
+  .wrk{display:inline-block;font:9px/1.4 'Press Start 2P',monospace;padding:3px 5px;background:#2a2050;color:#ffd84a;white-space:nowrap}
+  .wrk.t100{background:#5a4010;color:#fff3b0}.wrk.t10{background:#ffd84a;color:#1b0626;box-shadow:0 0 10px rgba(255,216,74,.6)}
+  .hmini{display:flex;gap:6px;flex-wrap:wrap}.hm{position:relative;display:inline-block}.hm .hic{width:30px;height:30px}
+  .hm b{position:absolute;right:-6px;bottom:-6px;font:7px 'Press Start 2P',monospace;background:#ffd84a;color:#1b0626;padding:2px 3px}
+  .stat.wide{grid-column:1/-1}.hstat{display:flex;flex-wrap:wrap;gap:8px 16px}.hs{display:inline-flex;align-items:center;gap:8px}.hs .hn{font-weight:700}
+  .hb-h h2{margin:0 0 4px}
+  .hb-top{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .hb-tp{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px;background:var(--field);border:1px solid var(--line);color:var(--txt);font:inherit;cursor:pointer}
+  .hb-tp:hover{border-color:#ffd84a}.hb-tp .hic{grid-row:1/4}
+  .hb-rk{font:14px 'Press Start 2P',monospace;color:#ffd84a}.hb-tp.p1{border-color:#ffd84a;box-shadow:0 0 14px rgba(255,216,74,.35)}
+  .hb-av{position:absolute;top:6px;right:6px}.hb-av .ava.sm{width:24px;height:24px}
+  .hb-nk{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb-tp small{color:var(--mut);font-size:11px}
+  .hb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:18px}
+  .hb-hero{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px;background:var(--field);border:1px solid var(--line);color:var(--txt);font:inherit;cursor:pointer;text-align:center}
+  .hb-hero:hover{border-color:var(--acc2)}.hb-hero.on{border-color:#29e7ff;box-shadow:inset 0 0 0 1px #29e7ff,0 0 14px rgba(41,231,255,.3)}
+  .hb-hero.ranked .hic{box-shadow:0 0 0 2px #ffd84a}
+  .hb-hn{font-size:12px;font-weight:700;line-height:1.2}.hb-hero small{font-size:11px;color:var(--mut)}.hb-hero small b{color:#ffd84a}
+  .hb-det{padding:14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}
+  .hb-dh{display:flex;align-items:center;gap:12px;margin-bottom:10px}.hb-dh h3{margin:0;font:800 18px 'Unbounded',var(--fb);text-transform:uppercase}
+  .hb-tbl{width:100%}.hb-tbl td,.hb-tbl th{padding:8px 10px;text-align:left}.hb-tbl td.good{color:#45e88f}.hb-tbl td.bad{color:#ff6b8f}
+  .hb-pl{display:inline-flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;font-weight:700}.hb-pl .ava.sm{width:28px;height:28px}
+  @media(max-width:560px){.hb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hb-top{grid-template-columns:1fr;gap:8px}.hb-tbl th:nth-child(6),.hb-tbl td:nth-child(6),.hb-tbl th:nth-child(1),.hb-tbl td:nth-child(1){display:none}.hb-tbl .wrk{font-size:8px}.hb-tbl td,.hb-tbl th{padding:6px 5px;font-size:13px}}
   /* ================= рейд-босс ================= */
   .raid{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin:0 0 14px;padding:10px 16px;background:radial-gradient(90% 140% at 0% 50%,rgba(122,44,255,.35),transparent 60%),linear-gradient(90deg,#140a2e,#0b0618);box-shadow:0 -3px 0 0 #f4f5ff,0 3px 0 0 #8a8fb8,-3px 0 0 0 #c9cdef,3px 0 0 0 #c9cdef,0 0 24px rgba(255,46,99,.25)}
   .raid.dead{background:radial-gradient(90% 140% at 0% 50%,rgba(255,216,74,.25),transparent 60%),linear-gradient(90deg,#1a1408,#0b0618)}
@@ -2355,6 +2383,8 @@
 
   <!-- Список -->
   <section id="list" class="card">
+    <div class="subnav subt list-view"><button type="button" class="tab on" data-t="list" data-lv="table">Рейтинг игроков</button><button type="button" class="tab" data-t="list" data-lv="heroes">Персонажи</button></div>
+    <div id="heroBoard" class="hidden"></div>
     <div id="majors"></div>
     <div class="filters">
       <input id="q" placeholder="Поиск по нику или UID" aria-label="Поиск по нику или UID">
@@ -2489,6 +2519,7 @@ function show(t){
   if(t==='bracket'||t==='bets'||t==='past') $('#tabTour').classList.add('on');
   if(t==='past') loadPast();
   CUR_TAB=t;
+  if(t==='list') setLV(LV,true);
   if(t==='list') load();
   if(t==='shop') renderShop();
   if(t==='slot') renderCasino();
@@ -2501,6 +2532,7 @@ function show(t){
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
 setTimeout(()=>{ try{ loadRaid(); wrapEntry(); }catch(e){} },900);
+document.querySelectorAll('.list-view .tab').forEach(b=>b.onclick=()=>{ if(CUR_TAB!=='list') show('list'); setLV(b.dataset.lv); });
 
 function color(r){ if(r==null||isNaN(r)) return '#6b6f80'; const h = Math.round(Math.max(0,Math.min(100,r))*1.2); return `hsl(${h},80%,56%)`; }
 function paint(node, r){ const c=color(r); node.style.background=c; node.style.setProperty('--glow',c); node.style.setProperty('--rc',c); }
@@ -3146,6 +3178,41 @@ function majorsPanel(){
     c.append(el('b','mj-nk '+nickCls(p.look),p.nick)); if(titleOf(p.look)) c.append(el('div','ttl'+ttlCls(p.look),titleOf(p.look)));
     const v=el('span','mj-v'); v.append(coinIcon(), document.createTextNode(' '+x.v.toLocaleString('ru-RU'))); c.append(v); row.append(c); });
   w.append(row); return w;
+}
+
+
+// ================= персонажи: мировые места игроков на героях (данные rivalsdata) =================
+let LV='table', HB=null, HB_SEL=null;
+function setLV(v,quiet){ LV=v; document.querySelectorAll('.list-view .tab').forEach(b=>b.classList.toggle('on',b.dataset.lv===v));
+  const hb=v==='heroes'; $('#heroBoard').classList.toggle('hidden',!hb); ['#majors','.filters','#list .tbl'].forEach(s=>{ const e=$(s); if(e) e.classList.toggle('hidden',hb); });
+  if(hb && !quiet) loadHB(); else if(hb && !HB) loadHB(); }
+function loadHB(){ const b=$('#heroBoard'); if(!HB) b.textContent='Загрузка…'; google.script.run.withSuccessHandler(d=>{ HB=d; renderHB(); }).withFailureHandler(e=>{ b.textContent=e.message||String(e); }).getHeroBoard(); }
+const HERO_PIC = s => 'https://rivalsdata.com/assets/heroes/'+encodeURIComponent(s)+'.webp';
+function heroIcon(s,h,cls){ const w=el('span','hic'+(cls?' '+cls:'')); w.title=h; const i=document.createElement('img'); i.alt=h; i.loading='lazy'; i.referrerPolicy='no-referrer'; i.src=HERO_PIC(s);
+  i.onerror=()=>{ i.remove(); w.classList.add('noimg'); w.textContent=h.split(/[\s&-]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase(); }; w.append(i); return w; }
+const worldRk = r => { const s=el('span','wrk'+(r<=10?' t10':r<=100?' t100':''),'Мир #'+r); s.title='Место в мировом рейтинге героя (rivalsdata, текущий сезон)'; return s; };
+function heroMini(list){ const w=el('span','hmini'); list.forEach(x=>{ const c=el('span','hm'); c.append(heroIcon(x.s,x.h)); if(x.r!=null) c.append(el('b',null,'#'+x.r)); c.title=x.h+(x.r!=null?' — мир #'+x.r:''); w.append(c); }); return w; }
+function heroStat(list){ const s=el('div','stat wide'); s.append(el('div','k','Персонажи · мировые места')); const v=el('div','v hstat'); list.forEach(x=>{ const r=el('span','hs'); r.append(heroIcon(x.s,x.h), el('span','hn',x.h)); if(x.r!=null) r.append(worldRk(x.r)); v.append(r); }); s.append(v); return s; }
+function renderHB(){
+  const b=$('#heroBoard'); b.replaceChildren(); const D=HB||{heroes:[],top:[]};
+  const hd=el('div','hb-h'); hd.append(el('h2','pc-name','Персонажи пула'), el('p','hint','На каких героях наши игроки стоят в мировом рейтинге Marvel Rivals. Место — по данным rivalsdata за текущий сезон, обновляется вместе с рейтингами'+(D.updated?' (последний раз: '+D.updated+')':'')+'.')); b.append(hd);
+  if(!D.heroes.length){ b.append(el('p','hint','Данных пока нет — они появятся после следующего обновления рейтингов.')); return; }
+  if(D.top.length){ b.append(el('div','sh-h','Лучшие мировые места сообщества'));
+    const row=el('div','hb-top'); D.top.forEach((x,i)=>{ const c=el('button','hb-tp'+(i<3?' p'+(i+1):'')); c.type='button'; c.onclick=()=>openCard(x.uid);
+      const av=el('span','hb-av'); const fz=framed(avatarSvg(x.avatar,'sm'),{}); if(fz) av.append(fz);
+      c.append(heroIcon(x.s,x.h,'big'), el('b','hb-rk','#'+x.r), av, el('span','hb-nk',x.nick), el('small',null,x.h+' · '+x.wr+'% · '+x.g+' матчей')); row.append(c); }); b.append(row); }
+  b.append(el('div','sh-h','Все персонажи ('+D.heroes.length+')'));
+  const grid=el('div','hb-grid'); if(!D.heroes.some(H=>H.s===HB_SEL)) HB_SEL=D.heroes[0].s;
+  D.heroes.forEach(H=>{ const t=el('button','hb-hero'+(H.s===HB_SEL?' on':'')+(H.ranked?' ranked':'')); t.type='button'; t.onclick=()=>{ HB_SEL=H.s; renderHB(); $('#hbDetail')&&$('#hbDetail').scrollIntoView({behavior:'smooth',block:'nearest'}); };
+    t.append(heroIcon(H.s,H.h,'big'), el('span','hb-hn',H.h), el('small',null,H.players.length+' '+plural(H.players.length,'игрок','игрока','игроков')+(H.best!=null?' · ':''))); if(H.best!=null) t.lastChild.append(el('b',null,'#'+H.best)); grid.append(t); });
+  b.append(grid);
+  const H=D.heroes.find(x=>x.s===HB_SEL); const det=el('div','hb-det'); det.id='hbDetail';
+  const dh=el('div','hb-dh'); dh.append(heroIcon(H.s,H.h,'big'), el('h3',null,H.h), el('span','hint',H.ranked?H.ranked+' в мировом рейтинге':'никто пока не в мировом рейтинге')); det.append(dh);
+  const tb=el('table','hb-tbl'); const th=el('thead'); th.innerHTML='<tr><th>#</th><th>Игрок</th><th>Мировое место</th><th>Матчи</th><th>Винрейт</th><th>KDA</th></tr>'; tb.append(th); const bd=el('tbody');
+  H.players.forEach((x,i)=>{ const tr=el('tr'); const nc=el('td'); const a=el('a','hb-pl'); a.href=cardUrl(x.uid); a.target='_top'; const fz=framed(avatarSvg(x.avatar,'sm'),x.look||{}); if(fz) a.append(fz); a.append(el('span',nickCls(x.look),x.nick)); nc.append(a);
+    const rk=el('td'); rk.append(x.r!=null?worldRk(x.r):document.createTextNode('—'));
+    tr.append(el('td','n',String(i+1)), nc, rk, el('td',null,x.w+'W – '+x.l+'L'), el('td',x.wr>=55?'good':x.wr<45?'bad':null,x.wr+'%'), el('td',null,String(x.k))); bd.append(tr); });
+  tb.append(bd); const wrap=el('div','tbl'); wrap.append(tb); det.append(wrap); b.append(det);
 }
 
 // ================= рейд-босс, итоги года, голо-карты =================
@@ -3876,7 +3943,7 @@ function statVid(){ let v=''; try{ v=localStorage.getItem('cpr_vid')||''; if(!v)
 function statHit(tab){ const SS=window.__statSeen=window.__statSeen||{}; if(SS[tab]) return; SS[tab]=1; try{ google.script.run.withFailureHandler(()=>{}).statHit(statVid(), TOKEN||'', tab); }catch(e){} }
 
 // ===================== ОРГАНИЗАТОР =====================
-const BM_SRC="(async()=>{\n  const API=__API__, TK=__TK__;\n  if(!/rivalsdata\\.com$/.test(location.hostname)){ alert('Сначала откройте rivalsdata.com, потом нажмите закладку.'); return; }\n  if(window.__cprRun) return; window.__cprRun=1;\n  const box=document.createElement('div'); box.style.cssText='position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#0e0b1d;color:#efeaff;font:14px/1.5 system-ui,sans-serif;padding:14px 16px;border:3px solid #7b5cff;min-width:260px;box-shadow:0 8px 30px rgba(0,0,0,.5)';\n  const say=(t)=>{ box.innerHTML='<b style=\"color:#ffd84a\">Console Play RU<\/b><br>'+t; }; document.body.append(box); say('Готовлю список игроков…');\n  const api=async(fn,args)=>{ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})}); const d=await r.json(); if(!d.ok) throw new Error(d.error||'ошибка'); return d.result; };\n  try{\n    const uids=await api('adminUids',[TK]); let batch=[], done=0, upd=0, nf=0;\n    const flush=async()=>{ if(!batch.length) return; const r=await api('adminSaveStats',[TK,batch]); upd+=r.updated; nf+=r.failed.length; batch=[]; };\n    for(const u of uids){\n      let item={uid:u, html:''};\n      try{ const r=await fetch('/player/'+u); const h=await r.text(); const i=h.indexOf('player:$R');\n        if(i>=0){ const cs=(h.match(/currentSeason:\\d+/)||[''])[0]; const e=h.indexOf('dehydratedData',i); item.html=cs+','+h.slice(i, e>0?e:i+20000); } }catch(e){}\n      batch.push(item); done++; say('Собираю данные: '+done+' из '+uids.length+'<br><small style=\"color:#9b93c4\">не закрывайте вкладку<\/small>');\n      if(batch.length>=10) await flush();\n      await new Promise(r=>setTimeout(r,500));\n    }\n    await flush();\n    say('Готово! Обновлено: '+upd+(nf?'<br>Не найдены на rivalsdata: '+nf:'')+'<br><small style=\"color:#9b93c4\">Рейтинг на сайте уже новый.<\/small>');\n  }catch(e){ say('<span style=\"color:#ff6b8a\">Ошибка: '+String(e.message||e)+'<\/span><br><small>Если вход устарел — возьмите новую закладку в панели организатора.<\/small>'); }\n  window.__cprRun=0; setTimeout(()=>box.remove(),15000);\n})();\n";
+const BM_SRC="(async()=>{\n  const API=__API__, TK=__TK__;\n  if(!/rivalsdata\\.com$/.test(location.hostname)){ alert('Сначала откройте rivalsdata.com, потом нажмите закладку.'); return; }\n  if(window.__cprRun) return; window.__cprRun=1;\n  const box=document.createElement('div'); box.style.cssText='position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#0e0b1d;color:#efeaff;font:14px/1.5 system-ui,sans-serif;padding:14px 16px;border:3px solid #7b5cff;min-width:280px;box-shadow:0 8px 30px rgba(0,0,0,.5)';\n  const say=(t)=>{ box.innerHTML='<b style=\"color:#ffd84a\">Console Play RU<\/b><br>'+t+'<br><small style=\"color:#9b93c4\">не закрывайте вкладку<\/small>'; }; document.body.append(box); say('Готовлю список игроков…');\n  const api=async(fn,args)=>{ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})}); const d=await r.json(); if(!d.ok) throw new Error(d.error||'ошибка'); return d.result; };\n  const wait=ms=>new Promise(r=>setTimeout(r,ms));\n  const heroesOf=async(u)=>{ const f=document.createElement('iframe'); f.style.cssText='position:fixed;left:-3000px;top:0;width:1200px;height:900px;border:0'; f.src='/player/'+u; document.body.append(f);\n    let out=null; for(let i=0;i<40&&!out;i++){ await wait(300); try{ const d=f.contentDocument; const sec=d&&[...d.querySelectorAll('p')].find(p=>p.textContent.trim()==='Heroes'); if(!sec) continue; const card=sec.closest('div').parentElement; if(!card.querySelectorAll('li').length) continue;\n      const more=[...card.querySelectorAll('button')].find(b=>/show more/i.test(b.textContent)); if(more){ more.click(); await wait(700); }\n      out=[...card.querySelectorAll('li')].map(li=>{ const img=li.querySelector('img'); const a=li.querySelector('a[href*=\"/heroes/\"]'); const t=li.innerText.replace(/\\s+/g,' '); const wl=t.match(/(\\d+)W - (\\d+)L/); const rk=a&&a.textContent.match(/#(\\d+)/);\n        return {h:img&&img.alt, s:a?a.getAttribute('href').split('/')[2]:(img?img.src.split('/').pop().replace('.webp',''):''), w:wl?+wl[1]:0, l:wl?+wl[2]:0, k:Number((t.match(/^([\\d.]+)/)||[])[1])||0, r:rk?+rk[1]:null}; }).filter(x=>x.h).slice(0,12);\n    }catch(e){ break; } }\n    f.remove(); return out; };\n  try{\n    const uids=await api('adminUids',[TK]); let batch=[], done=0, upd=0, nf=0; const bad=new Set();\n    const flush=async()=>{ if(!batch.length) return; const r=await api('adminSaveStats',[TK,batch]); upd+=r.updated; nf+=r.failed.length; (r.failed||[]).forEach(x=>bad.add(String(x))); batch=[]; };\n    for(const u of uids){\n      let item={uid:u, html:''};\n      try{ const r=await fetch('/player/'+u); const h=await r.text(); const i=h.indexOf('player:$R');\n        if(i>=0){ const cs=(h.match(/currentSeason:\\d+/)||[''])[0]; const e=h.indexOf('dehydratedData',i); item.html=cs+','+h.slice(i, e>0?e:i+20000); } }catch(e){}\n      batch.push(item); done++; say('1/3 · Рейтинги: '+done+' из '+uids.length);\n      if(batch.length>=10) await flush();\n      await wait(500);\n    }\n    await flush();\n    let hb=[], hd=0, hn=0; const hflush=async()=>{ if(!hb.length) return; await api('adminSaveHeroes',[TK,hb]); hb=[]; };\n    const ok=uids.filter(u=>!bad.has(String(u)));\n    for(const u of ok){ const list=await heroesOf(u); hd++; if(list&&list.length){ hb.push({uid:u, heroes:list}); hn++; } say('2/3 · Персонажи: '+hd+' из '+ok.length); if(hb.length>=10) await hflush(); }\n    await hflush();\n    say('3/3 · Герои недели, история рейтинга…');\n    await api('adminAfterRatings',[TK]);\n    box.innerHTML='<b style=\"color:#ffd84a\">Console Play RU<\/b><br>Готово! Рейтинг обновлён: '+upd+(nf?'<br>Не найдены на rivalsdata: '+nf:'')+'<br>Персонажи: '+hn+'<br><small style=\"color:#9b93c4\">На сайте уже всё новое: рейтинг, персонажи, герои недели.<\/small>';\n  }catch(e){ box.innerHTML='<b style=\"color:#ffd84a\">Console Play RU<\/b><br><span style=\"color:#ff6b8a\">Ошибка: '+String(e.message||e)+'<\/span><br><small>Если вход устарел — возьмите новую закладку в панели организатора.<\/small>'; }\n  window.__cprRun=0; setTimeout(()=>box.remove(),20000);\n})();\n";
 let ADM=null;
 function adm(action,payload){ google.script.run.withSuccessHandler(t=>{ T=t; toast('Готово'); if(CUR_TAB==='admin') renderAdmin(); if(CUR_TAB==='bracket') renderBracket(); if(CUR_TAB==='tour') renderTour(); })
   .withFailureHandler(e=>toast(e.message||String(e))).adminTournament(TOKEN,action,payload||{}); }
@@ -3976,7 +4043,7 @@ function renderAdmin(){
   b.append(s);
   // обновление рейтинга: закладка
   s=el('div','adm-sec'); s.append(el('h3',null,'Обновить рейтинг сейчас'));
-  s.append(el('p','hint','Перетащите кнопку ниже на панель закладок браузера (один раз). Чтобы обновить рейтинг всех игроков: откройте rivalsdata.com и нажмите эту закладку — внизу справа появится ход обновления, займёт около минуты. Закладка работает только для вас как организатора; через 90 дней её нужно взять заново.'));
+  s.append(el('p','hint','Перетащите кнопку ниже на панель закладок браузера (один раз; старую закладку замените этой — в ней появились персонажи). Чтобы обновить всё: откройте rivalsdata.com и нажмите закладку. Внизу справа будет видно ход: 1) рейтинги игроков, 2) персонажи и мировые места, 3) история рейтинга и герои недели. Займёт 2–4 минуты, вкладку не закрывайте. Закладка работает только у вас — в ней ваш вход организатора.'));
   r=el('div','adm-row'); const bmk=el('a','sbtn bmk','⟳ Обновить рейтинг CPR'); bmk.href='javascript:'+encodeURIComponent(BM_SRC.replace('__API__',JSON.stringify(window.API_URL||'')).replace('__TK__',JSON.stringify(TOKEN))); bmk.onclick=e=>{ e.preventDefault(); toast('Перетащите эту кнопку на панель закладок, а не нажимайте её здесь'); };
   const cp=el('button','sbtn alt','Скопировать адрес закладки'); cp.type='button'; cp.onclick=()=>{ try{ navigator.clipboard.writeText(bmk.href); toast('Скопировано: создайте закладку и вставьте это в поле «Адрес»'); }catch(e){ toast('Не удалось скопировать'); } };
   const op=el('a','sbtn alt','Открыть rivalsdata.com'); op.href='https://rivalsdata.com/'; op.target='_blank'; op.rel='noopener';
@@ -4157,7 +4224,7 @@ function render(){
     nick.append(el('div','hint','UID ' + p.uid + (p.gameName && p.gameName!==p.nick ? ' · в игре: '+p.gameName : ''))); nc.append(nick); td(nc);
     td(roleChips(p), 'rlc');
     td(p.rank || (p.claimed ? p.claimed+' (заявл.)' : ''));
-    td(p.peak); td(p.wr); td(p.games); td(p.mains,'wrapc'); td(tgLink(p.telegram));
+    td(p.peak); td(p.wr); td(p.games); td(p.heroes&&p.heroes.length?heroMini(p.heroes):p.mains,'wrapc'); td(tgLink(p.telegram));
     const b=el('span','badge'+(isOk(p.status)?' ok':isNF(p.status)?' bad':''), p.status==='Проверен' ? '✓ '+p.verified : (p.status||'—')); td(b);
     tb.append(tr);
   });
@@ -4229,6 +4296,7 @@ function renderCard(p){ window.__last=p;
     stat('Матчей в сезоне', p.games),
     stat('Роль', roles(p)),
     stat('Мейны', mainsChips(p.mains)),
+    ...(p.heroes&&p.heroes.length?[heroStat(p.heroes)]:[]),
     stat('Telegram', tgLink(p.telegram)),
     stat('Проверено', p.verified)
   );
