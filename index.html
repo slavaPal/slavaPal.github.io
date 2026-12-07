@@ -688,6 +688,57 @@
   .hm b{position:absolute;right:-6px;bottom:-6px;font:7px 'Press Start 2P',monospace;background:#ffd84a;color:#1b0626;padding:2px 3px}
   .stat.wide{grid-column:1/-1}.hstat{display:flex;flex-wrap:wrap;gap:8px 16px}.hs{display:inline-flex;align-items:center;gap:8px}.hs .hn{font-weight:700}
   .hb-h h2{margin:0 0 4px}
+  .bgo{margin:0 0 18px;padding:18px;background:var(--panel);box-shadow:inset 0 0 0 2px #45e88f,0 0 22px rgba(69,232,143,.18)}
+  .bgo-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .bgo-h h3{margin:0;font:800 22px 'Unbounded',var(--fb);text-transform:uppercase}.bgo-h p{margin:4px 0 0;color:var(--mut);font-size:13px;max-width:60ch}
+  .bgo-tm{font:10px 'Press Start 2P',monospace;color:#ffd84a}.bgo-tm .timer{font:inherit;color:inherit}
+  .bgo-body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+  .bgo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .bgo-c{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center;background:var(--field);box-shadow:inset 0 0 0 1px var(--line);font:700 12px/1.25 var(--fb);color:var(--txt)}
+  .bgo-c .hic{width:34px;height:34px}.bgo-c .ic{font:16px 'Press Start 2P',monospace;color:var(--acc2)}
+  .bgo-c small{font:600 11px var(--fb);color:var(--mut)}
+  .bgo-c.done{background:rgba(69,232,143,.14);box-shadow:inset 0 0 0 2px #45e88f}.bgo-c.done::after{content:'✓';position:absolute;top:5px;right:7px;font:12px 'Press Start 2P',monospace;color:#45e88f}
+  .bgo-c.ln{box-shadow:inset 0 0 0 2px #45e88f,0 0 16px rgba(69,232,143,.55)}
+  .bgo-c.free{background:#ffd84a;color:#1b0626;box-shadow:none}.bgo-c.free small{color:#5a4010}.bgo-c.free::after{content:none}.bgo-c.free .ic{color:#1b0626}
+  .bgo-c .pg{width:70%;height:5px;background:var(--line)}.bgo-c .pg i{display:block;height:100%;background:#29e7ff}
+  .bgo-side{display:flex;flex-direction:column;gap:10px}
+  .bgo-r{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}
+  .bgo-r b{font:800 15px 'Unbounded',var(--fb)}.bgo-r small{display:block;color:var(--mut);font-size:12px}.bgo-r .st{font:9px 'Press Start 2P',monospace;padding:4px 6px;white-space:nowrap}
+  .bgo-r .st.ok{background:#45e88f;color:#04121a}.bgo-r .st.no{background:var(--line);color:var(--mut)}
+  .bgo-r .n{font:16px 'Press Start 2P',monospace;color:#ffd84a;text-align:center}
+  .bgo-f{font-size:12px;color:var(--mut);line-height:1.5;margin:4px 0 0}
+  @media(max-width:700px){.bgo-body{grid-template-columns:minmax(0,1fr)}.bgo{padding:14px}.bgo-c{aspect-ratio:auto;min-height:104px;font-size:11px;padding:6px}.bgo-c .hic{width:28px;height:28px}.bgo-h h3{font-size:18px}}
+  .ex-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin-bottom:12px}.ex-head h2{margin:0 0 4px}.ex-head .hint{max-width:62ch}
+  .ex-me{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .ex-m{padding:12px 14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}.ex-m .k{font-size:12px;color:var(--mut)}.ex-m b{display:block;font:800 22px/1.2 'Unbounded',var(--fb);margin-top:4px}
+  .ex-m b.up,.ex-up{color:#45e88f}.ex-m b.dn,.ex-dn{color:#ff6b8f}.ex-m small{font-size:11px;color:var(--mut)}
+  .ex-wrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+  .ex-tbl{width:100%;border-collapse:collapse}.ex-tbl th,.ex-tbl td{padding:8px 8px;text-align:left;vertical-align:middle}.ex-tbl td.num,.ex-tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .ex-tbl tr.mine{background:rgba(41,231,255,.06)}.ex-tbl tr.mine td:first-child{box-shadow:inset 3px 0 0 #29e7ff}
+  .ex-pr{font:800 15px 'Unbounded',var(--fb)}.ex-pr small{display:block;font:600 11px var(--fb);color:var(--mut)}
+  .ex-spark{display:block;width:90px;height:28px}
+  .ex-own{display:inline-block;min-width:22px;padding:2px 6px;background:#29e7ff;color:#04121a;font:800 12px var(--fb);text-align:center}
+  .ex-own.m{display:none}
+  .ex-act{display:flex;gap:6px;justify-content:flex-end}.ex-act button{min-width:34px;padding:6px 10px;font:800 13px var(--fb);background:transparent;color:var(--txt);border:1px solid var(--line);cursor:pointer}
+  .ex-act .b{border-color:#45e88f;color:#45e88f}.ex-act .b:hover{background:#45e88f;color:#04121a}.ex-act .s{border-color:#ff6b8f;color:#ff6b8f}.ex-act .s:hover{background:#ff6b8f;color:#1a0410}.ex-act button:disabled{opacity:.35;cursor:default;background:transparent!important;color:var(--mut)!important;border-color:var(--line)!important}
+  .ex-side{display:flex;flex-direction:column;gap:14px}.ex-box{padding:14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}.ex-box h3{margin:0 0 10px;font:12px/1.6 'Press Start 2P',monospace;color:var(--acc2)}
+  .ex-inv{display:grid;grid-template-columns:22px auto 1fr auto;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.ex-inv:first-of-type{border-top:0}.ex-inv .n{color:var(--mut);font-size:12px}.ex-inv .ava.sm{width:24px;height:24px}
+  .ex-rules{margin:0;padding-left:18px;font-size:13px;color:var(--mut);line-height:1.55}.ex-rules b{color:var(--txt)}
+  .ex-wk{display:inline-block;padding:2px 6px;font:700 10px 'Press Start 2P',monospace;background:#ffd84a;color:#1b0626;margin-left:6px;vertical-align:2px}
+  @media(max-width:900px){.ex-wrap{grid-template-columns:minmax(0,1fr)}.ex-me{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.ex-tbl th:nth-child(3),.ex-tbl td:nth-child(3),.ex-tbl th:nth-child(5),.ex-tbl td:nth-child(5){display:none}.ex-pr small .xw{display:none}.ex-tbl th:nth-child(6),.ex-tbl td:nth-child(6){display:none}.ex-own.m{display:inline-block;margin-left:4px;font-size:11px;padding:1px 4px}.ex-pr{font-size:14px}.ex-tbl .tbl,.ex-wrap>.tbl{overflow-x:visible}.ex-tbl th,.ex-tbl td{padding:7px 4px;font-size:13px}.ex-spark{width:56px}.ex-m b{font-size:18px}.ex-act button{min-width:30px;padding:6px 8px}.ex-tbl .hb-pl{gap:6px}.ex-tbl .hb-pl .ava.sm{width:22px;height:22px}.ex-tbl .hb-pl span{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+  .rv-hero{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px;background:linear-gradient(120deg,rgba(255,46,99,.16),rgba(123,92,255,.1));box-shadow:inset 0 0 0 2px #ff2e63,0 0 24px rgba(255,46,99,.25);margin:6px 0 18px}
+  .rv-hero .ava{width:72px;height:72px}.rv-k{font:10px 'Press Start 2P',monospace;color:#ff6b8f}.rv-nm{display:block;font:800 26px/1.15 'Unbounded',var(--fb);margin:6px 0}
+  .rv-sc{display:flex;align-items:baseline;gap:10px;font:800 30px 'Unbounded',var(--fb)}.rv-sc .w{color:#45e88f}.rv-sc .l{color:#ff6b8f}.rv-sc small{font:600 12px var(--fb);color:var(--mut)}
+  .rv-hero p{margin:6px 0 0;font-size:13px;color:var(--mut)}.rv-hero .spin{white-space:nowrap}
+  .rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+  .rv-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.rv-row:first-of-type{border-top:0}
+  .rv-row .ava.sm{width:30px;height:30px}.rv-row b{font-weight:800}.rv-row small{display:block;color:var(--mut);font-size:11px}
+  .rv-bar{display:flex;width:90px;height:8px;background:var(--line)}.rv-bar i{display:block;height:100%}.rv-bar .w{background:#45e88f}.rv-bar .d{background:#9b93c4}.rv-bar .l{background:#ff6b8f}
+  .rv-tag{font:9px 'Press Start 2P',monospace;padding:3px 5px;background:#ff2e63;color:#fff;margin-left:6px;vertical-align:2px}
+  .rv-row .btn{padding:6px 10px;font-size:12px}
+  .pc-h2h{display:inline-flex;align-items:center;gap:10px;margin:0 0 12px 10px;padding:8px 12px;font-size:13px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}.pc-h2h b{font:800 16px 'Unbounded',var(--fb)}.pc-h2h.rival{box-shadow:inset 0 0 0 2px #ff2e63}
+  @media(max-width:560px){.rv-hero{grid-template-columns:auto 1fr;padding:14px;gap:12px}.rv-hero .ava{width:56px;height:56px}.rv-hero .spin{grid-column:1/-1}.rv-nm{font-size:20px}.rv-sc{font-size:24px}.pc-h2h{margin:0 0 12px}.rv-bar{display:none}.rv-row{grid-template-columns:auto 1fr auto auto}}
   .hb-top{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:18px}
   .hb-tp{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px;background:var(--field);border:1px solid var(--line);color:var(--txt);font:inherit;cursor:pointer}
   .hb-tp:hover{border-color:#ffd84a}.hb-tp .hic{grid-row:1/4}
@@ -2383,8 +2434,9 @@
 
   <!-- Список -->
   <section id="list" class="card">
-    <div class="subnav subt list-view"><button type="button" class="tab on" data-t="list" data-lv="table">Рейтинг игроков</button><button type="button" class="tab" data-t="list" data-lv="heroes">Персонажи</button></div>
+    <div class="subnav subt list-view"><button type="button" class="tab on" data-t="list" data-lv="table">Рейтинг игроков</button><button type="button" class="tab" data-t="list" data-lv="heroes">Персонажи</button><button type="button" class="tab" data-t="list" data-lv="exch">Биржа</button></div>
     <div id="heroBoard" class="hidden"></div>
+    <div id="exchBoard" class="hidden"></div>
     <div id="majors"></div>
     <div class="filters">
       <input id="q" placeholder="Поиск по нику или UID" aria-label="Поиск по нику или UID">
@@ -3184,8 +3236,9 @@ function majorsPanel(){
 // ================= персонажи: мировые места игроков на героях (данные rivalsdata) =================
 let LV='table', HB=null, HB_SEL=null;
 function setLV(v,quiet){ LV=v; document.querySelectorAll('.list-view .tab').forEach(b=>b.classList.toggle('on',b.dataset.lv===v));
-  const hb=v==='heroes'; $('#heroBoard').classList.toggle('hidden',!hb); ['#majors','.filters','#list .tbl'].forEach(s=>{ const e=$(s); if(e) e.classList.toggle('hidden',hb); });
-  if(hb && !quiet) loadHB(); else if(hb && !HB) loadHB(); }
+  const hb=v==='heroes', ex=v==='exch'; $('#heroBoard').classList.toggle('hidden',!hb); $('#exchBoard').classList.toggle('hidden',!ex); ['#majors','.filters','#list .tbl'].forEach(s=>{ const e=$(s); if(e) e.classList.toggle('hidden',hb||ex); });
+  if(hb && !quiet) loadHB(); else if(hb && !HB) loadHB();
+  if(ex) loadEX(); }
 function loadHB(){ const b=$('#heroBoard'); if(!HB) b.textContent='Загрузка…'; google.script.run.withSuccessHandler(d=>{ HB=d; renderHB(); }).withFailureHandler(e=>{ b.textContent=e.message||String(e); }).getHeroBoard(); }
 const HERO_PIC = s => 'https://rivalsdata.com/assets/heroes/'+encodeURIComponent(s)+'.webp';
 function heroIcon(s,h,cls){ const w=el('span','hic'+(cls?' '+cls:'')); w.title=h; const i=document.createElement('img'); i.alt=h; i.loading='lazy'; i.referrerPolicy='no-referrer'; i.src=HERO_PIC(s);
@@ -3213,6 +3266,108 @@ function renderHB(){
     const rk=el('td'); rk.append(x.r!=null?worldRk(x.r):document.createTextNode('—'));
     tr.append(el('td','n',String(i+1)), nc, rk, el('td',null,x.w+'W – '+x.l+'L'), el('td',x.wr>=55?'good':x.wr<45?'bad':null,x.wr+'%'), el('td',null,String(x.k))); bd.append(tr); });
   tb.append(bd); const wrap=el('div','tbl'); wrap.append(tb); det.append(wrap); b.append(det);
+}
+
+// ================= биржа игроков =================
+let EX=null, EX_BUSY=false;
+function loadEX(){ const b=$('#exchBoard'); if(!EX) b.textContent='Загрузка…'; google.script.run.withSuccessHandler(d=>{ EX=d; renderEX(); }).withFailureHandler(e=>{ b.textContent=e.message||String(e); }).getExchange(TOKEN||''); }
+function sparkSvg(a){ const W=90,H=28, mn=Math.min(...a), mx=Math.max(...a), d=mx-mn||1; const pts=a.map((v,i)=>[a.length>1?i/(a.length-1)*W:W/2, H-3-(v-mn)/d*(H-6)]);
+  const up=a[a.length-1]>=a[0], c=a[a.length-1]===a[0]?'#9b93c4':up?'#45e88f':'#ff6b8f';
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 '+W+' '+H); s.setAttribute('class','ex-spark'); s.setAttribute('aria-hidden','true'); s.setAttribute('preserveAspectRatio','none');
+  s.innerHTML='<polyline fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>'; return s; }
+const exNum=n=>Math.round(n).toLocaleString('ru-RU');
+const exPct=x=>(x>0?'+':'')+String(x).replace('.',',')+'%';
+function exTrade(uid,q){ if(!ME){ openLogin(); return; } if(EX_BUSY) return; EX_BUSY=true;
+  google.script.run.withSuccessHandler(d=>{ EX_BUSY=false; EX=d; if(ME&&d.me){ ME.coins=d.me.coins; renderAcct(); } renderEX(); toast(q>0?'Куплена акция':'Акция продана'); })
+    .withFailureHandler(e=>{ EX_BUSY=false; toast(e.message||String(e)); }).exchTrade(TOKEN,uid,q); }
+function renderEX(){
+  const b=$('#exchBoard'); b.replaceChildren(); const D=EX||{list:[],investors:[],rules:{}}, R=D.rules||{}, M=D.me;
+  const hd=el('div','ex-head'); const t=el('div'); t.append(el('h2','pc-name','Биржа игроков'), el('p','hint','Покупайте акции игроков за монеты. Цена растёт с рейтингом, мировыми местами на героях, винрейтом за неделю и числом держателей. Вырос рейтинг игрока за неделю — держатели его акций получают дивиденды: чем сильнее рост, тем больше.')); hd.append(t); b.append(hd);
+  if(M){ const me=el('div','ex-me'); const m=(k,v,cls,sm)=>{ const x=el('div','ex-m'); x.append(el('div','k',k)); const bb=el('b',cls,v); x.append(bb); if(sm) x.append(el('small',null,sm)); return x; };
+    me.append(m('Монеты',exNum(M.coins)), m('Портфель',exNum(M.value),null,M.shares+' '+plural(M.shares,'акция','акции','акций')+' из '+R.maxTotal), m('Прибыль',(M.pnl>0?'+':'')+exNum(M.pnl),M.pnl>0?'up':M.pnl<0?'dn':null,M.cost?'вложено '+exNum(M.cost):'пока ничего не куплено'),
+      m('Дивиденды в понедельник','≈ '+exNum(M.divNext),M.divNext?'up':null,(M.divLast?'прошлые: +'+exNum(M.divLast.c)+' · ':'')+'если рост сохранится'));
+    b.append(me); if(M.lockLeft>0){ const n=el('p','hint'); n.append(document.createTextNode('Вы обновляете рейтинг, поэтому торговля закрыта ещё ')); n.append(timerEl(M.lockLeft)); b.append(n); } }
+  else { const lg=el('p','hint'); lg.append(document.createTextNode('Войдите, чтобы покупать акции. ')); const bt=el('button','btn ghost','Войти'); bt.type='button'; bt.onclick=openLogin; lg.append(bt); b.append(lg); }
+  const wrap=el('div','ex-wrap'); const tw=el('div','tbl'); const tb=el('table','ex-tbl');
+  const th=el('thead'); th.innerHTML='<tr><th>Игрок</th><th class="num">Цена</th><th>Неделя</th><th class="num">%</th><th class="num">Держат</th><th class="num">У вас</th><th></th></tr>'; tb.append(th);
+  const own={}; ((M&&M.pos)||[]).forEach(p=>own[p.uid]=p);
+  const bd=el('tbody'); D.list.forEach(x=>{ const o=own[x.uid], tr=el('tr',o?'mine':null);
+    const nc=el('td'); const a=el('a','hb-pl'); a.href=cardUrl(x.uid); a.target='_top'; a.onclick=e=>{ e.preventDefault(); openCard(x.uid); }; const fz=framed(avatarSvg(x.avatar,'sm'),x.look||{}); if(fz) a.append(fz); a.append(el('span',nickCls(x.look),x.nick)); nc.append(a); if(o) nc.append(el('span','ex-own m','×'+o.n));
+    const pc=el('td','num'); const pr=el('span','ex-pr',exNum(x.price)); { const sm=el('small',null,'рейтинг '+x.rating); if(x.form) sm.append(el('span','xw '+(x.form.pct>0?'ex-up':x.form.pct<0?'ex-dn':''),' · форма '+exPct(x.form.pct))); if(x.world) sm.append(el('span','xw',' · '+x.world+' в мир. топ-'+R.worldTop)); pr.append(sm);
+      pc.title='Рейтинг '+x.rating+(x.world?', героев в мировом топ-'+R.worldTop+': '+x.world:'')+', держателей: '+x.holders+(x.form?', за неделю '+x.form.g+' матчей, '+x.form.wr+'% побед':', матчей за неделю мало — форма не считается')+(x.div?'. Дивиденды сейчас: '+x.div+' за акцию':''); } pc.append(pr);
+    const sp=el('td'); sp.append(sparkSvg(x.spark));
+    const ch=el('td','num '+(x.ch>0?'ex-up':x.ch<0?'ex-dn':''),x.ch?exPct(x.ch):'0%');
+    const ow=el('td','num'); if(o) ow.append(el('span','ex-own',String(o.n))); else ow.textContent='—';
+    const ac=el('td'); const aw=el('div','ex-act'); const by=el('button','b','+'); by.type='button'; by.title='Купить 1 акцию за '+x.price; by.setAttribute('aria-label','Купить акцию '+x.nick); by.onclick=()=>exTrade(x.uid,1);
+    const sl=el('button','s','−'); sl.type='button'; sl.title='Продать 1 акцию за '+x.sell; sl.setAttribute('aria-label','Продать акцию '+x.nick); sl.disabled=!o; sl.onclick=()=>exTrade(x.uid,-1);
+    if(M&&(x.price>M.coins||(o&&o.n>=R.maxPer))) by.disabled=true; aw.append(by,sl); ac.append(aw);
+    tr.append(nc,pc,sp,ch,el('td','num',String(x.holders)),ow,ac); bd.append(tr); });
+  tb.append(bd); tw.append(tb); wrap.append(tw);
+  const side=el('div','ex-side');
+  const ib=el('div','ex-box'); ib.append(el('h3',null,'Топ инвесторов'));
+  if(!D.investors.length) ib.append(el('p','hint','Пока никто не купил ни одной акции. Станьте первым!'));
+  D.investors.forEach((x,i)=>{ const r=el('div','ex-inv'); r.append(el('span','n',String(i+1))); const fz=framed(avatarSvg(x.avatar,'sm'),x.look||{}); r.append(fz||el('span')); r.append(el('span',nickCls(x.look),x.nick), el('b',x.pnl>0?'ex-up':x.pnl<0?'ex-dn':null,(x.pnl>0?'+':'')+exNum(x.pnl))); ib.append(r); });
+  side.append(ib);
+  const rb=el('div','ex-box'); rb.append(el('h3',null,'Правила')); const ul=el('ul','ex-rules');
+  [['Цена',' = база × спрос × форма'],['База',': 10 + рейтинг² / 40, +'+Math.round(R.worldBonus*100)+'% за каждого героя в мировом топ-'+R.worldTop+' (до '+R.worldMax+')'],['Спрос',': +'+Math.round(R.demand*100)+'% за каждого держателя, до +'+Math.round(R.demandMax*100)+'%'],['Форма',': винрейт за 7 дней (от '+R.formMin+' матчей), ±'+String(R.formK*100).replace('.',',')+'% за каждый процент от 50%, до ±'+Math.round(R.formMax*100)+'%'],['Продажа',' — по текущей цене минус '+Math.round(R.fee*100)+'% комиссии'],['Дивиденды',' каждый понедельник: '+Math.round(R.divPerPt*100)+'% цены за акцию за каждое очко роста рейтинга за неделю, до '+R.divMax+'%'],['Лимиты',': '+R.maxPer+' акций одного игрока, '+R.maxTotal+' всего, '+R.tradesPerDay+' сделок в день'],['Честность',': организатор и помощники не торгуют час после обновления рейтинга, их сделки за час до обновления отменяются']]
+    .forEach(([k,v])=>{ const li=el('li'); li.append(el('b',null,k), document.createTextNode(v)); ul.append(li); });
+  rb.append(ul); if(D.last&&D.last.sum) rb.append(el('p','hint','На прошлой неделе выплачено '+exNum(D.last.sum)+' монет дивидендов.')); side.append(rb);
+  wrap.append(side); b.append(wrap);
+}
+
+// ================= соперники: личные встречи в дуэлях =================
+let RV=null;
+function loadRivals(){ const b=$('#rivals'); if(!ME){ b.replaceChildren(el('p','hint','Войдите, чтобы увидеть своих соперников.')); return; } if(!RV) b.textContent='Загрузка…';
+  google.script.run.withSuccessHandler(d=>{ RV=d; renderRivals(); }).withFailureHandler(e=>{ b.textContent=e.message||String(e); }).getRivals(TOKEN); }
+function rvCall(nick){ DU.preset=nick; GS.sub='duels'; renderGames(); }
+function rvRow(x,btn){ const r=el('div','rv-row'); const fz=framed(avatarSvg(x.avatar,'sm'),x.look||{}); r.append(fz||el('span'));
+  const n=el('div'); const nb=el('b',nickCls(x.look),x.nick); n.append(nb); if(RV.rival&&RV.rival.uid===x.uid) nb.after(el('span','rv-tag','СОПЕРНИК'));
+  n.append(el('small',null, x.g? 'счёт '+x.w+' : '+x.l+(x.d?' · ничьих '+x.d:'') : (x.rating!=null?'рейтинг '+x.rating:''))); r.append(n);
+  if(x.g){ const bar=el('div','rv-bar'); [['w',x.w],['d',x.d],['l',x.l]].forEach(([c,v])=>{ if(v){ const i=el('i',c); i.style.width=(v/x.g*100)+'%'; bar.append(i); } }); r.append(bar); } else r.append(el('span'));
+  const bt=el('button','btn ghost',btn||'Вызвать'); bt.type='button'; bt.onclick=()=>rvCall(x.nick); r.append(bt); return r; }
+function renderRivals(){
+  const b=$('#rivals'); b.replaceChildren(); const D=RV||{list:[],victims:[],peers:[]};
+  b.append(el('h2','pc-name','Соперники'), el('p','hint','Счёт ваших личных встреч в дуэлях. Главный соперник — тот, кто обыгрывает вас чаще всех. Победа над ним, пока он ведёт в счёте, — реванш: двойной опыт и запись в ленте «Что нового».'));
+  if(D.rival){ const R=D.rival, h=el('div','rv-hero'); const fz=framed(avatarSvg(R.avatar,'lg'),R.look||{}); h.append(fz||el('span'));
+    const m=el('div'); m.append(el('span','rv-k','Твой главный соперник'), el('b','rv-nm',R.nick)); const sc=el('div','rv-sc'); sc.append(el('span','w',String(R.w)), document.createTextNode(':'), el('span','l',String(R.l)), el('small',null,'ваш счёт личных встреч'+(R.d?', ничьих '+R.d:''))); m.append(sc);
+    m.append(el('p',null,'Отыграйтесь: победа сейчас засчитается как реванш (×2 опыта).')); h.append(m);
+    const bt=el('button','spin','Взять реванш'); bt.type='button'; bt.onclick=()=>rvCall(R.nick); h.append(bt); b.append(h); }
+  else b.append(el('p','hint', D.list.length?'Главного соперника пока нет — никто не обыгрывает вас чаще, чем вы его. Так держать!':'Дуэлей пока не было. Вызовите кого-нибудь из своей ровни ниже.'));
+  const g=el('div','rv-grid');
+  const l1=el('div','du-box'); l1.append(el('h3',null,'Личные встречи')); if(!D.list.length) l1.append(el('div','du-empty','Сыграйте первую дуэль — здесь появится счёт.')); D.list.forEach(x=>l1.append(rvRow(x))); g.append(l1);
+  const l2=el('div','du-box'); l2.append(el('h3',null,'Для кого соперник — вы')); if(!D.victims.length) l2.append(el('div','du-empty','Пока никто. Обыграйте кого-нибудь пару раз подряд!')); D.victims.forEach(x=>l2.append(rvRow(x,'Ещё раз')));
+  l2.append(el('h3',null,'Ваша ровня')); l2.append(el('p','hint','Близкие по рейтингу, с кем ещё не было дуэлей.')); D.peers.forEach(x=>l2.append(rvRow(x))); g.append(l2);
+  b.append(g);
+}
+
+// ================= бинго недели =================
+let BG=null;
+const BG_IC={matches:'▶',rating:'▲',xp:'XP',inv:'👾',duelwin:'⚔',raid:'☠',mini:'🕹',minisc:'◎',cas:'♠',exch:'$',free:'★'};
+function loadBingo(){ const b=$('#bingoBox'); if(!b) return; if(!BG) b.textContent='Загрузка…';
+  google.script.run.withSuccessHandler(d=>{ BG=d; renderBingo(); if(d.gain){ toast('🎯 Бинго! '+d.news.join(' · ')); refreshMe(); } }).withFailureHandler(e=>{ b.textContent=e.message||String(e); }).getBingo(TOKEN); }
+const BG_LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function renderBingo(){
+  const b=$('#bingoBox'); if(!b||!BG) return; b.replaceChildren(); const D=BG, R=D.rewards;
+  const hd=el('div','bgo-h'); const t=el('div'); t.append(el('h3',null,'Бинго недели'), el('p',null,'Твоя личная карточка: задания про твоих героев, мини-игры и события сайта. Клетки отмечаются сами, нажимать ничего не нужно. Каждая линия — монеты, вся карточка — бесплатный голо-пак.')); hd.append(t);
+  const tm=el('span','bgo-tm'); tm.append(document.createTextNode('новая карточка через '), timerEl(D.ends)); hd.append(tm); b.append(hd);
+  const body=el('div','bgo-body'); const g=el('div','bgo-g'); const inLine=new Set(); BG_LINES.forEach(l=>{ if(l.every(i=>D.cells[i].done)) l.forEach(i=>inLine.add(i)); });
+  D.cells.forEach((c,i)=>{ const x=el('div','bgo-c'+(c.id==='free'?' free':c.done?' done':'')+(inLine.has(i)&&c.id!=='free'?' ln':''));
+    if(c.s) x.append(heroIcon(c.s,c.h)); else x.append(el('span','ic',BG_IC[c.id]||'?'));
+    x.append(document.createTextNode(c.t));
+    let sub=''; if(c.id==='free') sub='уже твоя'; else if(c.done) sub='готово'; else if(c.id==='herork') sub=(c.now!=null?'мир #'+c.now:'вне рейтинга')+' → лучше #'+c.base; else if(c.id==='rating') sub='сейчас '+(c.have>0?'+':'')+c.have; else if(c.need>1) sub=c.have+' / '+c.need; else sub='ещё нет';
+    x.append(el('small',null,sub));
+    if(!c.done&&c.need>1&&c.have>0){ const pg=el('div','pg'); const ii=el('i'); ii.style.width=Math.round(c.have/c.need*100)+'%'; pg.append(ii); x.append(pg); }
+    g.append(x); });
+  body.append(g);
+  const side=el('div','bgo-side'); const done=D.cells.filter(c=>c.done).length;
+  const row=(n,tt,sm,ok,st)=>{ const r=el('div','bgo-r'); r.append(el('span','n',n)); const m=el('div'); m.append(el('b',null,tt), el('small',null,sm)); r.append(m, el('span','st '+(ok?'ok':'no'),st)); return r; };
+  side.append(row('1','Первая линия','+'+R.line1+' монет',D.paid>=1,D.paid>=1?'ПОЛУЧЕНО':'НЕТ ЛИНИИ'));
+  side.append(row('2','Вторая линия','+'+R.line2+' монет',D.paid>=2,D.paid>=2?'ПОЛУЧЕНО':D.paid>=1?'ВПЕРЕДИ':'—'));
+  side.append(row('3+','Каждая следующая','+'+R.lineN+' монет',D.paid>=3,D.paid>=3?'×'+(D.paid-2):'—'));
+  side.append(row('9','Вся карточка','+'+R.full+' монет и бесплатный голо-пак',D.full,D.full?'ПОЛУЧЕНО':done+' / 9'));
+  if(D.freePacks){ const fp=el('button','btn','Открыть бесплатный пак'); fp.type='button'; fp.onclick=()=>{ SUBT.shop='cards'; show('shop'); }; side.append(fp); }
+  side.append(el('p','bgo-f','Задания про Marvel Rivals проверяются после обновления рейтинга, остальные — сразу. Карточка меняется каждый понедельник, задания у всех разные.'));
+  body.append(side); b.append(body);
 }
 
 // ================= рейд-босс, итоги года, голо-карты =================
@@ -3354,8 +3509,8 @@ function cardsPanel(){
       fl.append(back,fr); stage.append(fl); setTimeout(()=>fl.classList.add('open'),350+i*450); }); };
   if(PACK_LAST){ draw(PACK_LAST); PACK_LAST=null; }
   else for(let i=0;i<3;i++){ const fl=el('div','pk-flip'); const back=el('div','pk-back'); back.append(el('span',null,'CP')); fl.append(back); stage.append(fl); }
-  const b=el('button','spin','Открыть пак · '+price); b.type='button';
-  if(!ME){ b.textContent='Войдите'; b.onclick=openLogin; } else { b.disabled=ME.coins<price; b.onclick=()=>{ b.disabled=true; google.script.run.withSuccessHandler(r=>{ ME=r.me; PACK_LAST=r.cards; renderAcct(); renderShop(); if(r.cards.some(c=>c.tier==='holo')) toast('✨ Голограмма!'); }).withFailureHandler(e=>{ b.disabled=false; toast(e.message); }).openPack(TOKEN); }; }
+  const fp=SXo().freePacks||0; const b=el('button','spin'+(fp?' free':''),fp?'Открыть бесплатно'+(fp>1?' ('+fp+')':''):'Открыть пак · '+price); b.type='button';
+  if(!ME){ b.textContent='Войдите'; b.onclick=openLogin; } else { b.disabled=!fp&&ME.coins<price; b.onclick=()=>{ b.disabled=true; google.script.run.withSuccessHandler(r=>{ ME=r.me; PACK_LAST=r.cards; renderAcct(); renderShop(); if(r.cards.some(c=>c.tier==='holo')) toast('✨ Голограмма!'); }).withFailureHandler(e=>{ b.disabled=false; toast(e.message); }).openPack(TOKEN); }; }
   row.append(stage, b); w.append(row);
   const pool=ALL.filter(p=>p.nick).slice().sort((a,b)=>({holo:0,gold:1,silver:2}[cardTier(a)]-{holo:0,gold:1,silver:2}[cardTier(b)])||((b.rating||0)-(a.rating||0)));
   const got=pool.filter(p=>mine[p.uid]).length;
@@ -4308,7 +4463,8 @@ function renderCard(p){ window.__last=p;
     const rf=el('button','btn ghost pc-edit','⟳ Обновить мой рейтинг'); rf.type='button'; rf.onclick=()=>{ window.open(rdUrl(p.uid),'_blank','noopener'); rf.disabled=true;
       google.script.run.withSuccessHandler(r=>{ toast(r.already?'Запрос уже отправлен — рейтинг обновится при ближайшем обновлении':'Готово! На rivalsdata нажмите «Update Matches», а рейтинг здесь обновится при ближайшем обновлении организатора'); }).withFailureHandler(e=>{ rf.disabled=false; toast(e.message||String(e)); }).requestRefresh(TOKEN); };
     root.append(rf); const tgb=el('div','tgbox'); tgb.id='tgBox'; root.append(tgb); loadTg(); }
-  else if(ME && p.uid){ const db=el('button','btn ghost pc-edit','⚔ Вызвать на дуэль'); db.type='button'; db.onclick=()=>{ DU.preset=p.nick; GS.sub='duels'; show('games'); }; root.append(db); }
+  else if(ME && p.uid){ const db=el('button','btn ghost pc-edit','⚔ Вызвать на дуэль'); db.type='button'; db.onclick=()=>{ DU.preset=p.nick; GS.sub='duels'; show('games'); }; root.append(db); 
+    const hh=el('span','pc-h2h hidden'); root.append(hh); google.script.run.withSuccessHandler(r=>{ if(!r||!(r.w+r.l+r.d)) return; hh.classList.remove('hidden'); hh.classList.toggle('rival',!!r.rival); hh.append(document.createTextNode('Личные встречи'), el('b',null,r.w+' : '+r.l)); if(r.rival) hh.append(el('span','rv-tag','ТВОЙ СОПЕРНИК')); hh.onclick=()=>{ GS.sub='rivals'; show('games'); }; hh.style.cursor='pointer'; }).withFailureHandler(()=>{}).getH2H(TOKEN,p.uid); }
 
   // награды
   if(p.badges && p.badges.length){
@@ -5283,6 +5439,7 @@ function renderProg(){
   b.append(el('h2','pc-name','Прогресс'));
   if(!ME){ const box=el('div','infobox'); box.append(document.createTextNode('Войдите по UID и PIN, чтобы видеть свой уровень и достижения. ')); const go=el('button','btn ghost','Войти'); go.type='button'; go.onclick=openLogin; box.append(go); b.append(box); }
   else {
+    const bg=el('section','bgo'); bg.id='bingoBox'; b.append(bg); if(BG) renderBingo(); loadBingo();
     const L=ME.level||{level:1,xp:0,from:0,to:100,rewards:[]};
     const top=el('div','prog-top'); const bd=el('div','lvbadge'); const bi=el('div'); bi.append(el('small',null,'уровень'), el('b',null,String(L.level))); bd.append(bi); top.append(bd);
     const inf=el('div'); inf.append(el('h3',null,L.to?'До '+(L.level+1)+' уровня: '+(L.to-L.xp)+' опыта':'Максимальный уровень!'));
@@ -5330,8 +5487,8 @@ function renderProg(){
     t.append(tb); rw.append(t);
   }
   two.append(rw); b.append(two);
-  segTabs(b,'prog',[['lvl','Уровень и награды'],['ach','Достижения'],['social','Подарки и богачи']],n=>{
-    if(n.classList.contains('prog-top')) return 'lvl'; if(n.classList.contains('sh-h')) return /Достижения/.test(n.textContent)?'ach':/Награды/.test(n.textContent)?'lvl':null;
+  segTabs(b,'prog',[['bingo','Бинго недели'],['lvl','Уровень и награды'],['ach','Достижения'],['social','Подарки и богачи']],n=>{
+    if(n.classList.contains('bgo')) return 'bingo'; if(n.classList.contains('prog-top')) return 'lvl'; if(n.classList.contains('sh-h')) return /Достижения/.test(n.textContent)?'ach':/Награды/.test(n.textContent)?'lvl':null;
     if(n.classList.contains('two')) return 'social'; if(n.tagName==='H2'||n.classList.contains('hint')||n.classList.contains('infobox')) return ''; return null; });
 }
 
@@ -5420,7 +5577,8 @@ function loadGames(){ google.script.run.withSuccessHandler(i=>{ GS.info=i; rende
 function renderGames(){
   const b=$('#gamesBody'), I=GS.info; b.replaceChildren(); GS.playing=false;
   b.append(el('h2','pc-name','Мини-игры'));
-  { const sn=el('div','subnav'), inc=((DU.data&&DU.data.incoming)||[]).length; [['games','🕹 Игры'],['duels','⚔ Дуэли']].forEach(([k,n])=>{ const t=el('button','tab'+((GS.sub||'games')===k?' on':''),n); t.type='button'; if(k==='duels'&&inc) t.append(el('span','cnt',String(inc))); t.onclick=()=>{ GS.sub=k; renderGames(); }; sn.append(t); }); b.append(sn); }
+  { const sn=el('div','subnav'), inc=((DU.data&&DU.data.incoming)||[]).length; [['games','🕹 Игры'],['duels','⚔ Дуэли'],['rivals','🎯 Соперники']].forEach(([k,n])=>{ const t=el('button','tab'+((GS.sub||'games')===k?' on':''),n); t.type='button'; if(k==='duels'&&inc) t.append(el('span','cnt',String(inc))); t.onclick=()=>{ GS.sub=k; renderGames(); }; sn.append(t); }); b.append(sn); }
+  if(GS.sub==='rivals'){ const rv=el('div','rivals'); rv.id='rivals'; b.append(rv); if(RV) renderRivals(); loadRivals(); return; }
   if(GS.sub==='duels'){
     b.append(el('div','du-note','⏳ Играть одновременно не обязательно: каждый проходит свой раунд, когда ему удобно (у соперника есть 24 часа, чтобы ответить). Результат и монеты придут, когда сыграют оба.'));
     const ds=el('div','duels'); ds.id='duels'; b.append(ds); if(DU.data) renderDuels(); loadDuels(); return;
