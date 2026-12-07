@@ -688,6 +688,7 @@
   .hm b{position:absolute;right:-6px;bottom:-6px;font:7px 'Press Start 2P',monospace;background:#ffd84a;color:#1b0626;padding:2px 3px}
   .stat.wide{grid-column:1/-1}.hstat{display:flex;flex-wrap:wrap;gap:8px 16px}.hs{display:inline-flex;align-items:center;gap:8px}.hs .hn{font-weight:700}
   .hb-h h2{margin:0 0 4px}
+  .adm-old{margin:10px 0;padding:10px 14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}.adm-old>summary{cursor:pointer;font-weight:700;color:var(--mut)}.adm-old[open]>summary{margin-bottom:10px;color:var(--txt)}
   .bgo{margin:0 0 18px;padding:18px;background:var(--panel);box-shadow:inset 0 0 0 2px #45e88f,0 0 22px rgba(69,232,143,.18)}
   .bgo-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
   .bgo-h h3{margin:0;font:800 22px 'Unbounded',var(--fb);text-transform:uppercase}.bgo-h p{margin:4px 0 0;color:var(--mut);font-size:13px;max-width:60ch}
@@ -4152,21 +4153,24 @@ function renderAdmin(){
   const ed=el('button','sbtn alt','Сохранить настройки'); ed.type='button'; ed.onclick=()=>adm('edit',opts());
   r.append(cr); if(T.status!=='none') r.append(ed); if(ORG) s.append(r);
   if(T.status!=='none'){
+    // турнир закончился: участники и команды больше не нужны каждый день — сворачиваем их, наверху остаются кубки, MVP и создание нового турнира
+    const DONE=T.status==='done'; const box=DONE?el('details','adm-old'):s;
+    if(DONE){ box.append(el('summary',null,'Участники и команды прошедшего турнира ('+T.participants.length+' '+plural(T.participants.length,'игрок','игрока','игроков')+((T.teams||[]).length?', '+T.teams.length+' '+plural(T.teams.length,'команда','команды','команд'):'')+') — нажми, чтобы раскрыть')); }
     r=el('div','adm-row');
     if(T.status==='reg'){ const c=el('button','sbtn alt','Закрыть регистрацию'); c.type='button'; c.onclick=()=>adm('status',{status:'closed'}); r.append(c); }
     if(T.status==='closed'){ const o=el('button','sbtn alt','Открыть регистрацию'); o.type='button'; o.onclick=()=>adm('status',{status:'reg'}); r.append(o); }
     const ps=playerSelect(T.participants.map(p=>p.uid)); const ad=el('button','sbtn alt','Добавить в участники'); ad.type='button'; ad.onclick=()=>ps.value&&adm('addPlayer',{uid:ps.value});
-    r.append(field('Добавить игрока вручную',ps),ad); s.append(r);
+    r.append(field('Добавить игрока вручную',ps),ad); box.append(r);
     // участники + капитаны
     const RND=(T.mode==='random');
-    s.append(el('div','hint', RND ? 'Режим «Случайные команды»: капитаны не нужны. Нажмите «Собрать случайные команды» — сайт перемешает участников и выровняет команды по рейтингу и ролям. Не нравится расклад — «Перемешать ещё раз». × — убрать из турнира.' : 'Участники: отметьте капитанов галочкой (порядок отметки = порядок выбора в драфте), × — убрать из турнира.'));
+    box.append(el('div','hint', RND ? 'Режим «Случайные команды»: капитаны не нужны. Нажмите «Собрать случайные команды» — сайт перемешает участников и выровняет команды по рейтингу и ролям. Не нравится расклад — «Перемешать ещё раз». × — убрать из турнира.' : 'Участники: отметьте капитанов галочкой (порядок отметки = порядок выбора в драфте), × — убрать из турнира.'));
     let caps=(T.captains||[]).slice();
     const g=el('div','plist wide');
     T.participants.slice().sort((x,y)=>(y.rating||0)-(x.rating||0)).forEach(p=>g.append(pcard(p, c=>{ if(RND){ const x=el('button','x','×'); x.type='button'; x.title='Убрать из турнира'; x.onclick=()=>adm('removePlayer',{uid:p.uid}); c.append(x); return; } const lb=el('label'); const cb=el('input'); cb.type='checkbox'; cb.checked=caps.includes(p.uid);
         cb.onchange=()=>{ caps = cb.checked ? caps.concat(p.uid) : caps.filter(u=>u!==p.uid); capInfo.textContent='Капитаны ('+caps.length+'): '+caps.map(u=>(T.participants.find(x=>x.uid===u)||{}).nick).join(' → '); };
         lb.append(cb,document.createTextNode('капитан')); c.append(lb); const x=el('button','x','×'); x.type='button'; x.title='Убрать из турнира'; x.onclick=()=>adm('removePlayer',{uid:p.uid}); c.append(x); })));
-    s.append(g);
-    const capInfo=el('p','hint','Капитаны ('+caps.length+'): '+caps.map(u=>(T.participants.find(x=>x.uid===u)||{}).nick).join(' → ')); if(!RND) s.append(capInfo);
+    box.append(g);
+    const capInfo=el('p','hint','Капитаны ('+caps.length+'): '+caps.map(u=>(T.participants.find(x=>x.uid===u)||{}).nick).join(' → ')); if(!RND) box.append(capInfo);
     r=el('div','adm-row');
     const sc=el('button','sbtn alt','Сохранить капитанов'); sc.type='button'; sc.onclick=()=>adm('setCaptains',{uids:caps});
     const sd=el('button','sbtn','Начать драфт'); sd.type='button'; sd.onclick=()=>google.script.run.withSuccessHandler(()=>adm('startDraft')).withFailureHandler(e=>toast(e.message)).adminTournament(TOKEN,'setCaptains',{uids:caps});
@@ -4177,16 +4181,17 @@ function renderAdmin(){
       const per=el('span','hint',''); const upd=()=>{ const n=Math.max(2,+tc.value||2), sz=T.teamSize||6, N=T.participants.length, full=n*sz; per.textContent = N>=full ? n+' '+(n<5?'команды':'команд')+' по '+sz+', в запасе '+(N-full) : 'Не хватает '+(full-N)+' до '+n+' полных команд по '+sz+' — часть команд будет меньше. Лучше '+Math.max(2,Math.floor(N/sz))+' '+(Math.floor(N/sz)<5?'команды':'команд'); }; tc.oninput=upd; upd();
       r.append(field('Сколько команд',tc),rb,per); if(T.bracket) r.append(el('span','hint','Сетка уже создана — чтобы перемешать, создайте турнир заново.')); }
     else r.append(sc,sd,up,field('Команд для автобаланса',tc),ab);
-    s.append(r);
+    box.append(r);
     if(T.teams && T.teams.length){
-      s.append(tmEditor(T));
+      box.append(tmEditor(T));
       if(!T.bracket){ r=el('div','adm-row');
         if(!T.teamsPublished){ const pb=el('button','sbtn','✓ Подтвердить и опубликовать команды'); pb.type='button'; pb.onclick=()=>adm('publishTeams',{on:true}); r.append(pb, el('span','hint','Пока не подтвердишь, участники не видят составы на вкладке «Турнир», а сообщения в чат и Telegram не отправляются.')); }
         else { r.append(el('span','hint','✓ Команды опубликованы — участники их видят. Изменения составов сразу видны всем.')); const hb=el('button','sbtn alt','Скрыть команды'); hb.type='button'; hb.onclick=()=>adm('publishTeams',{on:false}); r.append(hb); }
-        s.append(r); }
+        box.append(r); }
       r=el('div','adm-row'); const mb=el('button','sbtn','Создать сетку ('+((T.format==='single')?'single':'double')+' elimination)'); mb.type='button'; mb.onclick=()=>adm('makeBracket'); r.append(mb);
-      const gb=el('button','sbtn alt','Вводить результаты → вкладка «Сетка»'); gb.type='button'; gb.onclick=()=>show('bracket'); r.append(gb); s.append(r);
+      const gb=el('button','sbtn alt','Вводить результаты → вкладка «Сетка»'); gb.type='button'; gb.onclick=()=>show('bracket'); r.append(gb); box.append(r);
     }
+    if(DONE) s.append(box);
     if(ORG && T.bracket && T.bracket.champion!=null){ r=el('div','adm-row'); const num=(String(T.name||'').match(/(\d{1,2})\s*$/)||String(T.name||'').match(/(\d{1,2})/)||[])[1];
       const kd=el('select'); [['tour','Маленький кубок турнира «'+T.name+'»'+(num?' (с числом '+num+')':'')],['season','Большой кубок сезона']].forEach(([v,t])=>{ const o=el('option',null,t); o.value=v; kd.append(o); }); kd.value=num?'tour':'season';
       const se=inputEl('Номер сезона','', 'number'); const sf=field('Сезон',se); const sync=()=>{ sf.style.display=kd.value==='season'?'':'none'; }; kd.onchange=sync; sync();
@@ -5959,6 +5964,12 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycbxo9PSfWc1nuHtzYOuyZJe
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   // запросы без параметров, чей ответ можно сразу показать из памяти браузера
   var CACHED = { getPlayers: 'cpr_players', getWeekHeroes: 'cpr_weekheroes', getFeed: 'cpr_feed' };
+  // разделы, которые при первом открытии показываются из памяти браузера (2 — без разовых наград в сохранённой копии)
+  var SWR = { getRaid: 1, getTournament: 1, getHeroBoard: 1, getTrophies: 1, getGuides: 1, getExchange: 1, getBingo: 2, getRivals: 1, getDuels: 1, getGames: 1, getCard: 1, getMyCard: 1 }, SEEN = {};
+  function clean(r) { try { var c = JSON.parse(JSON.stringify(r)); if (c && typeof c === 'object') { c.gain = 0; c.news = []; } return c; } catch (e) { return r; } }
+  function hash(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function preKey(name, args) { return name + '|' + JSON.stringify(args || []); }
+  function takePre(name, args) { var P = window.__prefetch, k = preKey(name, args); if (!P || !P[k]) return null; var p = P[k]; delete P[k]; return p; }
   // замена google.script.run: те же вызовы, но через fetch
   function runner(ok, fail, user) {
     return new Proxy({}, { get: function (_, name) {
@@ -5973,11 +5984,18 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycbxo9PSfWc1nuHtzYOuyZJe
           var key = CACHED[name], cached = lsGet(key);
           if (cached) setTimeout(function () { done(cached); }, 0);
           // первый запрос берём из предзагрузки, которая стартовала вместе с настройками
-          var pre = window.__prefetch && window.__prefetch[name];
-          if (pre) delete window.__prefetch[name];
+          var pre = takePre(name, args);
           (pre || call(name, args)).then(function (res) { lsSet(key, res); done(res); }, function (e) { if (!cached) err(e); });
           return;
         }
+        if (SWR[name]) {                                      // остальные разделы: при первом открытии — сразу прошлый ответ из памяти, потом свежий
+          var k2 = 'cpr_c_' + name + '_' + hash(JSON.stringify(args)), first = !SEEN[k2], c2 = first ? lsGet(k2) : null; SEEN[k2] = 1;
+          if (c2) setTimeout(function () { done(c2); }, 0);
+          var pre2 = takePre(name, args);
+          (pre2 || call(name, args)).then(function (res) { lsSet(k2, SWR[name] === 2 ? clean(res) : res); done(res); }, function (e) { if (!c2) err(e); });
+          return;
+        }
+        var pre3 = takePre(name, args); if (pre3) { pre3.then(done, err); return; }
         call(name, args).then(done, err);
       };
     } });
@@ -6002,8 +6020,9 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycbxo9PSfWc1nuHtzYOuyZJe
   var cachedCfg = lsGet('cpr_cfg');
   // игроков, героев недели и ленту запрашиваем одновременно с настройками, а не после них
   window.__prefetch = {};
-  ['getPlayers', 'getWeekHeroes', 'getFeed'].forEach(function (fn) {
-    var p = call(fn, []); p.catch(function () {}); window.__prefetch[fn] = p;
+  var tok0 = ''; try { tok0 = localStorage.getItem('cpr_token') || ''; } catch (e) {}
+  [['getPlayers', []], ['getWeekHeroes', []], ['getFeed', []], ['getRaid', [tok0]]].concat(tok0 ? [['getMe', [tok0]]] : []).forEach(function (x) {
+    var p = call(x[0], x[1]); p.catch(function () {}); window.__prefetch[preKey(x[0], x[1])] = p;
   });
   var fresh = call('getConfig', []).then(function (cfg) { lsSet('cpr_cfg', cfg); return cfg; });
   if (cachedCfg) { start(cachedCfg); fresh.then(function (cfg) { if (window.__cfgUpdate) window.__cfgUpdate(cfg); }, function () {}); }   // мгновенный старт, свежие настройки — сразу, как придут
