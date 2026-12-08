@@ -691,6 +691,18 @@
   .hm b{position:absolute;right:-6px;bottom:-6px;font:7px 'Press Start 2P',monospace;background:#ffd84a;color:#1b0626;padding:2px 3px}
   .stat.wide{grid-column:1/-1}.hstat{display:flex;flex-wrap:wrap;gap:8px 16px}.hs{display:inline-flex;align-items:center;gap:8px}.hs .hn{font-weight:700}
   .hb-h h2{margin:0 0 4px}
+  .vest{margin:0 0 14px;padding:14px 16px;background:var(--panel);box-shadow:inset 0 0 0 2px #ffd84a}
+  .vest-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}.vest-h b{font:800 16px 'Unbounded',var(--fb)}.vest-d{font:9px 'Press Start 2P',monospace;color:#ffd84a}
+  .vest-t p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--txt)}.vest-more{margin-top:8px}
+  .vs-arch{margin:18px 0 8px;font:9px 'Press Start 2P',monospace;color:var(--mut)}.vs-tabs{display:flex;flex-wrap:wrap;gap:6px}.vs-tabs button{padding:6px 10px;font-size:12px;background:var(--field);color:var(--txt);border:1px solid var(--line);cursor:pointer}.vs-tabs button.on{border-color:#ffd84a;color:#ffd84a}
+  .vs-ov{position:fixed;inset:0;z-index:9000;background:rgba(5,4,18,.8);display:flex;align-items:center;justify-content:center;padding:16px}
+  .vs-box{position:relative;width:min(560px,100%);max-height:85vh;overflow:auto;padding:22px 20px;background:var(--panel);box-shadow:inset 0 0 0 2px #ffd84a,0 0 30px rgba(255,216,74,.25)}
+  .vs-x{position:absolute;top:8px;right:8px;background:none;border:0;color:var(--txt);font-size:18px;cursor:pointer}.vs-d{font:10px 'Press Start 2P',monospace;color:#ffd84a;margin-bottom:12px}
+  .vs-t{white-space:pre-wrap;font-size:15px;line-height:1.55}
+  .vs-st{display:grid;gap:4px;margin:6px 0 12px;font-size:13px}.vs-st .ok b{color:#45e88f}.vs-st .no b{color:#ff6b8f}
+  .vs-code{display:inline-block;margin:4px 0 12px;padding:8px 12px;background:var(--field);font:14px monospace;user-select:all}
+  .vs-ta{width:100%;box-sizing:border-box;font:14px/1.5 var(--fb);padding:10px;background:var(--field);color:var(--txt);border:1px solid var(--line)}
+  .tg-lock{font-size:11px;color:var(--mut);text-decoration:underline dotted}
   .crane{display:flex;flex-direction:column;align-items:center;gap:14px}
   .cr-box{position:relative;width:min(760px,100%);height:340px;overflow:hidden;background:linear-gradient(180deg,rgba(41,231,255,.06),rgba(123,92,255,.12));box-shadow:inset 0 0 0 3px #7b5cff,inset 0 0 40px rgba(123,92,255,.35)}
   .cr-rail{position:absolute;left:0;right:0;top:14px;height:6px;background:#3a3466;box-shadow:0 2px 0 #1b1640}
@@ -2370,6 +2382,7 @@
     <section class="raid hidden" id="raidBox" aria-label="Рейд-босс недели"></section>
     <div class="wrapbox hidden" id="wrapBox"></div>
     <section class="wh hidden" id="weekHeroes" aria-label="Герои недели"></section>
+    <section class="vest hidden" id="vestBox" aria-label="Вестник Console Play"></section>
     <section class="feed hidden" id="feed" aria-label="Что нового"></section>
   </div>
   <div class="tabs">
@@ -2968,7 +2981,7 @@ function coinIcon(){
 // --- вход (токен хранится в браузере)
 let TOKEN = ''; try { TOKEN = localStorage.getItem('cpr_token') || ''; } catch(e) {}
 let ME = null;
-function setToken(t){ TOKEN=t||''; try{ if(t) localStorage.setItem('cpr_token',t); else { localStorage.removeItem('cpr_token'); localStorage.removeItem('cpr_me'); } }catch(e){} }
+function setToken(t){ TOKEN=t||''; if(typeof CONTACTS!=='undefined'){ CONTACTS=null; CONTACTS_T=0; } try{ if(t) localStorage.setItem('cpr_token',t); else { localStorage.removeItem('cpr_token'); localStorage.removeItem('cpr_me'); } }catch(e){} }
 // профиль из памяти браузера: сайт сразу показывает, что вы вошли, а свежие данные подтягивает следом
 function saveMe(m){ try{ if(m) localStorage.setItem('cpr_me', JSON.stringify(Object.assign({},m,{newToken:null,achPaid:[],refPaid:0}))); }catch(e){} }
 function gotMe(m){ if(m && m.newToken){ setToken(m.newToken); } ME=m; saveMe(m); }
@@ -3396,6 +3409,44 @@ function renderBingo(){
   body.append(side); b.append(body);
 }
 
+// ================= «Вестник Console Play» =================
+var VEST=null;
+function loadVestnik(){ google.script.run.withSuccessHandler(v=>{ VEST=v||[]; renderVestBox(); }).withFailureHandler(()=>{}).getVestnik(); }
+const vDate=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+function renderVestBox(){ const b=$('#vestBox'); if(!b) return; b.replaceChildren(); if(!VEST||!VEST.length){ b.classList.add('hidden'); return; } b.classList.remove('hidden');
+  const v=VEST[0], lines=String(v.text).split('\n').map(x=>x.trim()).filter(Boolean), title=lines[0]||'Вестник', body=lines.slice(1,4);
+  const h=el('div','vest-h'); h.append(el('b',null,'📰 Вестник недели'), el('span','vest-d',vDate(v.t))); b.append(h);
+  const t=el('div','vest-t'); body.forEach(l=>t.append(el('p',null,l))); b.append(t);
+  const rd=el('button','btn ghost vest-more','Читать выпуск'); rd.type='button'; rd.onclick=()=>showVestnik(0); b.append(rd); }
+function showVestnik(i){ const go=()=>{ if(!VEST||!VEST.length){ toast('Выпусков пока не было'); return; } i=i||0;
+    const ov=el('div','vs-ov'), bx=el('div','vs-box'); bx.setAttribute('role','dialog'); bx.setAttribute('aria-label','Вестник Console Play');
+    const x=el('button','vs-x','✕'); x.type='button'; x.setAttribute('aria-label','Закрыть'); const close=()=>{ ov.remove(); document.removeEventListener('keydown',esc); }; const esc=e=>{ if(e.key==='Escape') close(); };
+    x.onclick=close; ov.onclick=e=>{ if(e.target===ov) close(); }; document.addEventListener('keydown',esc);
+    const tabs=el('div','vs-tabs'); const txt=el('div','vs-t'), dt=el('div','vs-d');
+    const pick=k=>{ txt.textContent=VEST[k].text; dt.textContent='Выпуск от '+vDate(VEST[k].t); [...tabs.children].forEach((c,j)=>c.classList.toggle('on',j===k)); bx.scrollTop=0; };
+    if(VEST.length>1) VEST.forEach((v,k)=>{ const t=el('button',null,vDate(v.t)); t.type='button'; t.onclick=()=>pick(k); tabs.append(t); });
+    bx.append(x, dt, txt); if(VEST.length>1){ bx.append(el('div','vs-arch','Прошлые выпуски'), tabs); } pick(i); ov.append(bx); document.body.append(ov); x.focus(); };
+  if(VEST) go(); else google.script.run.withSuccessHandler(v=>{ VEST=v||[]; go(); }).getVestnik(); }
+loadVestnik();
+let VS=null;
+function vestnikSec(){
+  const s=el('div','adm-sec'); s.append(el('h3',null,'📰 Вестник Console Play'));
+  s.append(el('p','hint','Каждый понедельник после 12:00 на главной выходит «газета недели»: топ, взлёты, мировые места, босс, рекорды, биржа, дуэли. Текст пишет Claude только по фактам сайта. Выпуск можно собрать и поправить вручную, а текст — скопировать в чат.'));
+  const body=el('div'); s.append(body);
+  const draw=()=>{ body.replaceChildren(); const V=VS&&VS.cfg; if(!V){ body.textContent='Загрузка…'; return; }
+    const st=el('div','vs-st'); const li=(ok,t)=>{ const d=el('div',ok?'ok':'no'); d.append(el('b',null,ok?'✓':'✕'), document.createTextNode(' '+t)); st.append(d); };
+    li(V.ai, V.ai?'Claude подключён — пишет живой текст':'Нет ключа CLAUDE_KEY — выпуск соберётся по шаблону'); body.append(st);
+    const r=el('div','adm-row'); const lb=el('label','chk'); const cb=el('input'); cb.type='checkbox'; cb.checked=V.auto; cb.onchange=()=>go('auto',{on:cb.checked}); lb.append(cb,document.createTextNode(' выпускать автоматически по понедельникам в '+V.hour+':00')); r.append(lb); body.append(r);
+    const r2=el('div','adm-row'); const pv=el('button','sbtn','Собрать выпуск сейчас'); pv.type='button'; pv.onclick=()=>{ pv.disabled=true; pv.textContent=V.ai?'Claude пишет…':'Собираю…'; go('preview'); }; r2.append(pv); body.append(r2);
+    if(VS.draft){ const D=VS.draft; body.append(el('p','hint', D.ai?'Черновик от Claude — можно поправить перед публикацией:':'Черновик по шаблону'+(D.why?' ('+D.why+')':'')+':'));
+      const ta=el('textarea','vs-ta'); ta.value=D.text; ta.rows=14; body.append(ta);
+      const r3=el('div','adm-row'); const sb=el('button','sbtn','Опубликовать на сайте'); sb.type='button'; sb.onclick=()=>{ sb.disabled=true; go('publish',{text:ta.value},()=>{ VS.draft=null; toast('Вестник опубликован'); loadVestnik(); loadFeed(); }); };
+      const cp=el('button','sbtn alt','Скопировать текст для чата'); cp.type='button'; cp.onclick=()=>{ const done=()=>toast('Текст скопирован — вставьте в чат'); if(navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done,()=>{ ta.select(); document.execCommand('copy'); done(); }); else { ta.select(); document.execCommand('copy'); done(); } };
+      r3.append(sb,cp); body.append(r3); }
+    if(V.last){ body.append(el('p','hint','Последний выпуск: '+new Date(V.last.t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(V.last.by==='auto'?' (автоматически)':' (вручную)'))); } };
+  const go=(a,p,cb)=>google.script.run.withSuccessHandler(r=>{ VS=Object.assign({},VS||{},{cfg:r.cfg}); if(r.draft) VS.draft=r.draft; cb&&cb(); draw(); }).withFailureHandler(e=>{ toast(e.message||String(e)); draw(); }).adminVestnik(TOKEN,a,p||{});
+  draw(); if(!VS) go('status'); return s;
+}
 // ================= рейд-босс, итоги года, голо-карты =================
 const BOSS_ART={"galactus":[{"K":"#12081f","P":"#7a2cff","p":"#4a1a9a","M":"#ff3d9a","F":"#5e4f86","f":"#9a8ac0","E":"#29e7ff","B":"#2f3fd0","b":"#1a2280","W":"#ffffff"},["..KK........................KK..",".KPPK......................KPPK.",".KPPK......................KPPK.",".KPpPK....................KPpPK.",".KPpPK......KKKKKKKK......KPpPK.",".KPpPK....KKPPPPPPPPKK....KPpPK.",".KPMpPK..KPPPPPPPPPPPPK..KPpMPK.",".KPMpPPKKPPPPPPPPPPPPPPKKPPpMPK.",".KPMpPPPPPPPMMMMMMMMPPPPPPPpMPK.",".KPpPPPPPPMMKKKKKKKKMMPPPPPPpPK.","..KpPPPPPKKKffffffffKKKPPPPPpK..","..KpPPPPKffffffffffffffKPPPPpK..","..KpPPPKffKKKKffffKKKKffKPPPpK..","..KpPPPKfKEEWKffffKWEEKfKPPPpK..","..KpPPPKffKKKffffffKKKffKPPPpK..","..KpPPPKFffffffffffffffFKPPPpK..","..KpPPPKFffffffKKffffffFKPPPpK..","...KpPPKFFffffKFFKffffFFKPPpK...","...KpPPKFFfffKKFFKKfffFFKPPpK...","....KpPKFFFffffFFffffFFFKPpK....","....KpPPKFFFFFFFFFFFFFFKPPpK....","...KKpPPPKKFFFFFFFFFFKKPPPpKK...","..KBBKpPPPPKKKKKKKKKKPPPPpKBBK..",".KBBBBKpPPPPPPPPPPPPPPPPpKBBBBK.","KBBBBBBKMMpPPPPPPPPPPpMMKBBBBBBK","KBBBBBBBKMMMMPPPPPPMMMMKBBBBBBBK","KBbBBBBBBKMMMMMMMMMMMMKBBBBBBbBK","KBbBBBBBBBKpPPPPPPPPpKBBBBBBBbBK","KBbBBBBBBBBKpPPPPPPpKBBBBBBBBbBK","KBbBBBBBBBBBKMMMMMMKBBBBBBBBBbBK","KBbBBBBBBBBBBKPPPPKBBBBBBBBBBbBK","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]],"ultron":[{"K":"#0d0f1a","S":"#c9cdef","s":"#8a8fb8","D":"#5a5f88","W":"#ffffff","R":"#ff1f2d","r":"#ff8a8a","G":"#3a3f5a"},["................................","..........KKKKKKKKKKKK..........",".........KSSSSWWWWSSSSK.........","........KSSSWWWWWWWWSSSK........","..KK...KSSSSSSSSSSSSSSSSK...KK..","..KSK.KsSSSSSSSSSSSSSSSSsK.KSK..","..KsSKsSSSSSSSSSSSSSSSSSSsKSsK..","..KsSSsSSSSKKKKKKKKKKSSSSsSSsK..","...KsSSSSKKRRrKSSKrRRKKSSSSsK...","...KsSSSKRRRRRKSSKRRRRRKSSSsK...","...KDsSSSKKKKKSSSSKKKKKSSSsDK...","....KDsSSSSSSKKKKKKSSSSSSsDK....","....KDsSSSSSSSSSSSSSSSSSSsDK....","....KDssSSSSSSSssSSSSSSSssDK....",".....KDsSSSSKKKKKKKKSSSSsDK.....",".....KDsSSSKRRRRRRRRKSSSsDK.....",".....KDDsSSSKKKKKKKKSSSsDDK.....","......KDsSSSSSSssSSSSSSsDK......","......KDDsSSSSssssSSSSsDDK......",".......KDDssssssssssssDDK.......","........KKDDDDDDDDDDDDKK........","......KKGGKKKKKKKKKKKKGGKK......","....KKGGGGGGKSSSSSSKGGGGGGKK....","..KKGGGsGGGGGKSSSSKGGGGGsGGGKK..",".KGGGGGsGGGGGGKSSKGGGGGGsGGGGGK.","KGGGGGsGGGGGGGGKKGGGGGGGGsGGGGGK","KGGGGGsGGGGGGGGGGGGGGGGGGsGGGGGK","KGGGGsGGGGRRGGGGGGGGRRGGGGsGGGGK","KGGGGsGGGGRrGGGGGGGGrRGGGGsGGGGK","KGGGGsGGGGGGGGGGGGGGGGGGGGsGGGGK","KGGGsGGGGGGGGGGGGGGGGGGGGGGsGGGK","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]],"dormammu":[{"K":"#1a0505","Y":"#fff3b0","O":"#ffb020","o":"#ff6a1e","R":"#d42020","r":"#8a1010","D":"#2a0a0a","E":"#fff3b0","V":"#6a1fa0","v":"#3a0a5a","G":"#ffd84a"},["......Y..................Y......",".....YO.....Y......Y.....OY.....","....YOO....YO..YY..OY....OOY....","....YOo...YOO.YOOY.OOY...oOY....","...YOoo..YOOoYOOOOYoOOY..ooOY...","..YOooR.YOOoRYOooOYRoOOY.RooOY..","..YOoRR.YOooRYooooYRooOY.RRoOY..",".YOooRRYOooRRYooooYRRooOYRRooOY.",".YOoRRRYOoRRRRoRRoRRRRoOYRRRoOY.",".YOoRrRYOoRRRRRRRRRRRRoOYRrRoOY.","YOooRrRRoRRrrrrRRrrrrRRoRRrRooOY","YOoRRrrRRRrDDDDrrDDDDrRRRrrRRoOY","YOoRrrDDDDDDDDDDDDDDDDDDDDrrRoOY",".YoRrDDDDDDDDDDDDDDDDDDDDDDrRoY.",".YoRrDDDEEDDDDDDDDDDDDEEDDDrRoY.",".YoRrDDEEEEDDDDDDDDDDEEEEDDrRoY.","..oRrDDDEEDDDDDDDDDDDDEEDDDrRo..","..oRrrDDDDDDDDDDDDDDDDDDDDrrRo..","..YoRrDDDDDDDDDDDDDDDDDDDDrRoY..","...oRrrDDDDDDDDDDDDDDDDDDrrRo...","...YoRrrDDDDDDDDDDDDDDDDrrRoY...","....oRRrrDDDDrrrrrrDDDDrrRRo....","....YoRRrrrrrrrRRrrrrrrrRRoY....",".....KVVKoRRRRRRRRRRRRoKVVK.....","....KVVVVKooooooooooooKVVVVK....","...KVVvVVVKGGGGGGGGGGKVVVvVVK...","..KVVVvVVVVKVVVVVVVVKVVVVvVVVK..",".KVVVVvVVVVVKVVVVVVKVVVVVvVVVVK.","KVVVVVvVVVVVVKVVVVKVVVVVVvVVVVVK","KVVVVvVVVVVVVVKVVKVVVVVVVVvVVVVK","KVVVVvVVVVVVVVVKKVVVVVVVVVvVVVVK","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]],"knull":[{"K":"#000000","N":"#1c1c28","n":"#2e2e44","W":"#ffffff","w":"#bfe6ff","G":"#ffd84a","g":"#b8860b","H":"#0e0e16","R":"#ff1f2d"},["..H.......H..........H.......H..","..HH.....HH...HHHH...HH.....HH..","..HnH...HnH..HnHHnH..HnH...HnH..","..HnH..HnnH.HnnHHnnH.HnnH..HnH..","...HnHHnnnHHnnnHHnnnHHnnnHHnH...","...HnnnnnnnnnnHHHHnnnnnnnnnnH...","..HnnnNNNNNNNNNNNNNNNNNNNNnnnH..",".HnnNNNNNNNNNNNNNNNNNNNNNNNNnnH.",".HnNNNNNNNNNNNNNNNNNNNNNNNNNNnH.","HnnNNNNNKKKKKNNNNNNKKKKKNNNNNnnH","HnNNNNNKWWWWWKNNNNKWWWWWKNNNNNnH","HnNNNNNNKwWWWKNNNNKWWWwKNNNNNNnH","HnNNNNNNNKKKKNNNNNNKKKKNNNNNNNnH","HnNNNNNNNNNNNNNNNNNNNNNNNNNNNNnH",".HnNNNNNNNNNNNNNNNNNNNNNNNNNNnH.",".HnNNNNNNNNNNNNGGNNNNNNNNNNNNnH.",".HnNNNNNNNKKKKgGGgKKKKNNNNNNNnH.","..HnNNNNNKWWWWWWWWWWWWKNNNNNnH..","..HnNNNNNNKKKKKKKKKKKKNNNNNNnH..","..HnnNNNNNNNNNNNNNNNNNNNNNNnnH..","...HnNNNNNNNNNNNNNNNNNNNNNNnH...","...HHnNNNNNNNNNNNNNNNNNNNNnHH...","..HNNHHnnNNNNNNNNNNNNNNnnHHNNH..",".HNNNNNHHHHHHHHHHHHHHHHHHNNNNNH.","HNNNGNNNNNNNNNNNNNNNNNNNNNNGNNNH","HNNNGgNNNNNNNNNNNNNNNNNNNNgGNNNH","HNNNNGNNNNNNNNGGGGNNNNNNNNGNNNNH","HNNNNNGgNNNNNGgNNgGNNNNNgGNNNNNH","HNNNNNNGNNNNGNNNNNNGNNNNGNNNNNNH","HNNNNNNNGgNGNNNNNNNNGNgGNNNNNNNH","HNNNNNNNNGGNNNNNNNNNNGGNNNNNNNNH","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]]};
 function bossSvg(id){ const A=BOSS_ART[id]||BOSS_ART.galactus; const rows=A[1].map(r=>r.replace(/./g,c=>A[0][c]?c:'.')); const s=pxSvg([A[0],rows]); s.classList.add('boss-svg','boss-'+id); return s; }
@@ -3654,13 +3705,13 @@ function renderWeekHeroes(w){
 google.script.run.withSuccessHandler(renderWeekHeroes).getWeekHeroes();
 // ===================== ЛЕНТА «ЧТО НОВОГО» =====================
 var FEED=[], FEED_OPEN=false;
-const FEED_IC={new:'👋',rank:'⬆',duel:'⚔',dayrec:'🏁',heroes:'🏅',mini:'🕹',slot:'🎰',chest:'📦',mystery:'❓',level:'⭐',mvp:'⭐',tour:'🏆',champ:'🏆',mod:'🛡',guide:'🎬'};
+const FEED_IC={vestnik:'📰',raid:'☠',exch:'📈',bingo:'🎯',new:'👋',rank:'⬆',duel:'⚔',dayrec:'🏁',heroes:'🏅',mini:'🕹',slot:'🎰',chest:'📦',mystery:'❓',level:'⭐',mvp:'⭐',tour:'🏆',champ:'🏆',mod:'🛡',guide:'🎬'};
 function ago(t){ const s=Math.max(1,Math.round((Date.now()-t)/1000)); if(s<60) return 'только что'; const m=Math.round(s/60); if(m<60) return m+' мин назад'; const h=Math.round(m/60); if(h<24) return h+' ч назад'; const d=Math.round(h/24); return d===1?'вчера':d+' дн назад'; }
 function renderFeed(){
   const box=$('#feed'); box.replaceChildren(); if(!FEED.length){ box.classList.add('hidden'); return; } box.classList.remove('hidden');
   const h=el('div','feed-h'); h.append(el('b',null,'Что нового')); const more=el('button','feed-more',FEED_OPEN?'свернуть':'вся лента'); more.type='button'; more.onclick=()=>{ FEED_OPEN=!FEED_OPEN; renderFeed(); }; if(FEED.length>3) h.append(more); box.append(h);
   const l=el('div','feed-l'+(FEED_OPEN?' open':'')); FEED.slice(0,FEED_OPEN?20:3).forEach(e=>{ const it=el('div','feed-it'); const tx=String(e.x).replace(/^[^\p{L}\p{N}@«"(]+/u,'');
-    it.append(el('span','fi',FEED_IC[e.k]||'•'), el('span','ft',tx), el('time',null,ago(e.t))); if(e.u){ it.classList.add('lnk'); it.onclick=()=>openCard(e.u); } l.append(it); }); box.append(l);
+    it.append(el('span','fi',FEED_IC[e.k]||'•'), el('span','ft',tx), el('time',null,ago(e.t))); if(e.k==='vestnik'){ it.classList.add('lnk'); it.onclick=()=>showVestnik(0); } else if(e.u){ it.classList.add('lnk'); it.onclick=()=>openCard(e.u); } l.append(it); }); box.append(l);
 }
 function loadFeed(){ google.script.run.withSuccessHandler(f=>{ FEED=f||[]; renderFeed(); }).withFailureHandler(()=>{}).getFeed(); }
 loadFeed(); setInterval(()=>{ if(!document.hidden && CUR_TAB==='list') loadFeed(); }, 90000);
@@ -4231,6 +4282,7 @@ function renderAdmin(){
       mo.onclick=()=>adm(T.mvp&&T.mvp.open?'mvpClose':'mvpOpen',{}); r.append(mo); if(T.mvp&&T.mvp.counts&&T.mvp.open){ const ld=Object.entries(T.mvp.counts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u,c])=>{ const p=(ALL||[]).find(x=>x.uid===u); return (p?p.nick:u)+': '+c; }).join(', '); if(ld) r.append(el('span','hint','Сейчас лидируют: '+ld)); } s.append(r); }
   }
   b.append(s);
+  if(ORG) b.append(vestnikSec());
   // обновление рейтинга: закладка
   s=el('div','adm-sec'); s.append(el('h3',null,'Обновить рейтинг сейчас'));
   s.append(el('p','hint','Перетащите кнопку ниже на панель закладок браузера (один раз; старую закладку замените этой — в ней появились персонажи). Чтобы обновить всё: откройте rivalsdata.com и нажмите закладку. Внизу справа будет видно ход: 1) рейтинги игроков, 2) персонажи и мировые места, 3) история рейтинга и герои недели. Займёт 2–4 минуты, вкладку не закрывайте. Закладка работает только у вас — в ней ваш вход организатора.'));
@@ -4337,7 +4389,7 @@ function renderAdmin(){
   b.append(s);
   segTabs(b,'admin',[['tour','Турнир'],['coins','Монеты'],['mod','Модерация'],['content','Контент'],['site','Сайт'],['other','Ещё']],n=>{
     if(!n.classList.contains('adm-sec')) return n.tagName==='H2'||n.classList.contains('hint')?'':null; const t=(n.querySelector('h3')||{}).textContent||'';
-    return /^Турнир/.test(t)?'tour':/^Монеты/.test(t)?'coins':/внимания|^Чат|титулы/.test(t)?'mod':/^Трофеи|^События|^Объявление/.test(t)?'content':/рейтинг|Помощники|Статистика/.test(t)?'site':'other'; });
+    return /^Турнир/.test(t)?'tour':/^Монеты/.test(t)?'coins':/внимания|^Чат|титулы/.test(t)?'mod':/^Трофеи|^События|^Объявление|Вестник/.test(t)?'content':/рейтинг|Помощники|Статистика/.test(t)?'site':'other'; });
 }
 
 // --- таблица игроков
@@ -4352,6 +4404,12 @@ function roles(p){ return p.role + (p.role2 && p.role2!==p.role ? ' / '+p.role2 
 const ROLE_SHORT=r=>{ r=String(r||''); return /танк/i.test(r)?['tank','Танк']:/дамаг/i.test(r)?['dps','Дамаг']:/хил/i.test(r)?['heal','Хил']:/любая|flex/i.test(r)?['flex','Флекс']:null; };
 function roleChips(p){ const w=el('span','rls'); [p.role,p.role2].filter((x,i,a)=>x&&a.indexOf(x)===i).forEach((x,i)=>{ const s=ROLE_SHORT(x); if(!s) return; const c=el('span','rch rch-'+s[0]+(i?' rch2':''),s[1]); c.title=x; w.append(c); }); return w; }
 function num(v){ return v===''||v==null||isNaN(Number(v)) ? null : Number(v); }
+// Telegram игроков видят только вошедшие: контакты приходят отдельным запросом
+var CONTACTS=null, CONTACTS_T=0;
+function loadContacts(){ if(!TOKEN||Date.now()-CONTACTS_T<60000) return; CONTACTS_T=Date.now();
+  google.script.run.withSuccessHandler(m=>{ CONTACTS=m||{}; try{ render(); }catch(e){} try{ if(window.__last&&!$('#pc').classList.contains('hidden')) renderCard(window.__last); }catch(e){} }).withFailureHandler(()=>{ CONTACTS_T=0; }).getContacts(TOKEN); }
+function tgCell(p){ if(!ME){ const a=el('a','tg-lock','войдите, чтобы видеть'); a.href='#'; a.onclick=e=>{ e.preventDefault(); openLogin(); }; return a; }
+  if(!CONTACTS){ loadContacts(); return document.createTextNode('…'); } return tgLink(CONTACTS[p.uid]||''); }
 function tgLink(v){
   const tg=String(v||'').trim().replace(/^https?:\/\/t\.me\//i,'').replace(/^@/,'');
   if(/^[A-Za-z0-9_]{4,32}$/.test(tg)){ const l=el('a',null,'@'+tg); l.href='https://t.me/'+tg; l.target='_blank'; l.rel='noopener'; return l; }
@@ -4414,7 +4472,7 @@ function render(){
     nick.append(el('div','hint','UID ' + p.uid + (p.gameName && p.gameName!==p.nick ? ' · в игре: '+p.gameName : ''))); nc.append(nick); td(nc);
     td(roleChips(p), 'rlc');
     td(p.rank || (p.claimed ? p.claimed+' (заявл.)' : ''));
-    td(p.peak); td(p.wr); td(p.games); td(p.heroes&&p.heroes.length?heroMini(p.heroes):p.mains,'wrapc'); td(tgLink(p.telegram));
+    td(p.peak); td(p.wr); td(p.games); td(p.heroes&&p.heroes.length?heroMini(p.heroes):p.mains,'wrapc'); td(tgCell(p));
     const b=el('span','badge'+(isOk(p.status)?' ok':isNF(p.status)?' bad':''), p.status==='Проверен' ? '✓ '+p.verified : (p.status||'—')); td(b);
     tb.append(tr);
   });
@@ -4487,7 +4545,7 @@ function renderCard(p){ window.__last=p;
     stat('Роль', roles(p)),
     stat('Мейны', mainsChips(p.mains)),
     ...(p.heroes&&p.heroes.length?[heroStat(p.heroes)]:[]),
-    stat('Telegram', tgLink(p.telegram)),
+    stat('Telegram', tgCell(p)),
     stat('Проверено', p.verified)
   );
   if(p.about) root.append(el('div','pc-about',p.about));
