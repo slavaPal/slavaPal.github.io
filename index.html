@@ -544,6 +544,7 @@
   .ct-box{width:100%;display:grid;gap:6px}.ct-row{display:flex;gap:6px}.ct-row input{flex:1;min-width:0;padding:7px 8px;font-size:13px}.ct-row .btn{width:auto;padding:7px 10px;font-size:12px}
   .ct-st{font-size:12px}.ct-st.ok{color:#45e88f}.ct-st.wait{color:#ffd84a}.ct-st.no{color:#ff6b8f}
   .wardrobe .ct-box{max-width:420px;margin-top:12px}
+  body .ct-box .ct-row{flex-direction:column;align-items:stretch}body .ct-box .ct-row input{width:100%!important;flex:none;box-sizing:border-box;min-height:38px;direction:ltr;text-align:left}body .ct-box .ct-row .btn{width:100%!important;flex:none}
   .hot-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:6px 0 2px}.hot-h h3{margin:0}
   .hot-t{color:var(--mut);font-size:13px}.timer{font:12px 'Press Start 2P',monospace;color:#ffd84a;margin-left:4px}
   .sh-hot .items{margin-bottom:26px}
@@ -560,11 +561,13 @@
   .rt.gst2,.pc-rating.gst2{filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}.rt.gst3,.pc-rating.gst3{filter:drop-shadow(0 0 8px #ffd84a)}
   /* живой аватар */
   .ava.an-float{animation:anFloat 2.6s ease-in-out infinite}@keyframes anFloat{50%{transform:translateY(-8%)}}
-  .ava.an-pulse{animation:anPulse 2.2s ease-in-out infinite}@keyframes anPulse{50%{transform:scale(1.07);filter:brightness(1.2)}}
+  .ava.an-pulse{animation:anPulse 2.2s ease-in-out infinite}@keyframes anPulse{0%,100%{transform:none;filter:saturate(1.2) brightness(1.06)}50%{transform:scale(1.07);filter:saturate(1.2) brightness(1.3)}}
   .ava.an-glitch{animation:anGl 2s steps(1) infinite}@keyframes anGl{0%,100%{transform:none;filter:none}8%{transform:translate(2px,-1px);filter:drop-shadow(2px 0 #ff2b3a) drop-shadow(-2px 0 #29e7ff)}10%{transform:translate(-2px,1px)}12%{transform:none;filter:none}60%{filter:drop-shadow(1px 0 #ff2b3a) drop-shadow(-1px 0 #29e7ff)}62%{filter:none}}
-  .ava.an-rainbow{animation:anRb 3s linear infinite}@keyframes anRb{to{filter:hue-rotate(360deg) saturate(1.4)}}
-  .ava.an-shine{filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
-  .ava.an-dj{animation:anDj .5s steps(2) infinite}@keyframes anDj{50%{transform:translateY(-6%) scale(1.04);filter:hue-rotate(90deg) brightness(1.2)}}
+  .ava.an-rainbow{animation:anRb 2.4s linear infinite}@keyframes anRb{0%{filter:hue-rotate(0deg) saturate(1.8) brightness(1.1)}100%{filter:hue-rotate(360deg) saturate(1.8) brightness(1.1)}}
+  .ava.an-rainbow .cav{opacity:.45}
+  .ava.an-shine{filter:saturate(.35) brightness(1.15) contrast(1.15) drop-shadow(0 0 5px rgba(255,255,255,.55))!important}
+  .ava.an-shine .cav-shine{opacity:1!important;animation:cavShine 1.8s ease-in-out infinite!important}
+  .ava.an-dj{animation:anDj .5s steps(2) infinite}@keyframes anDj{0%,100%{transform:none;filter:hue-rotate(0deg) brightness(1.06)}50%{transform:translateY(-6%) scale(1.04);filter:hue-rotate(90deg) brightness(1.2)}}
   /* лимитки */
   .fr-founder{background:linear-gradient(135deg,#f4f5ff,#9aa0c8 30%,#ffffff 45%,#7a80a8 60%,#ffd84a);background-size:200% 200%;animation:rb 3s linear infinite;box-shadow:0 0 10px rgba(255,255,255,.45),0 0 0 1px #ffd84a}
   .nk-chrome{background:linear-gradient(180deg,#ffffff 0%,#c9cdef 45%,#5a5f88 50%,#e8eaff 62%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 #000)}
@@ -688,6 +691,26 @@
   .hm b{position:absolute;right:-6px;bottom:-6px;font:7px 'Press Start 2P',monospace;background:#ffd84a;color:#1b0626;padding:2px 3px}
   .stat.wide{grid-column:1/-1}.hstat{display:flex;flex-wrap:wrap;gap:8px 16px}.hs{display:inline-flex;align-items:center;gap:8px}.hs .hn{font-weight:700}
   .hb-h h2{margin:0 0 4px}
+  .crane{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .cr-box{position:relative;width:min(760px,100%);height:340px;overflow:hidden;background:linear-gradient(180deg,rgba(41,231,255,.06),rgba(123,92,255,.12));box-shadow:inset 0 0 0 3px #7b5cff,inset 0 0 40px rgba(123,92,255,.35)}
+  .cr-rail{position:absolute;left:0;right:0;top:14px;height:6px;background:#3a3466;box-shadow:0 2px 0 #1b1640}
+  .cr-claw{position:absolute;top:10px;left:50%;width:44px;margin-left:-22px;display:flex;flex-direction:column;align-items:center;z-index:5}.cr-claw.carry{transition:left .9s ease-in-out}
+  .cr-rope{display:block;width:4px;height:20px;background:#c9cfe6;transition:height .9s ease-in-out}
+  .cr-hand{transition:transform .3s;margin-top:-2px}
+  .cr-hand svg{width:44px;height:auto;display:block}.cr-hand.grab{transform:scaleX(.7)}
+  .cr-chute{position:absolute;left:0;bottom:0;width:11%;height:70px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:8px 'Press Start 2P',monospace;color:#ffd84a;background:rgba(255,216,74,.08);box-shadow:inset 0 0 0 2px #ffd84a}
+  .cr-it{position:absolute;width:62px;margin-left:-31px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;background:#141a33;box-shadow:inset 0 0 0 2px #9ba3c8;transition:transform .9s,opacity .9s}
+  .cr-it.r1{bottom:6px}.cr-it.r0{bottom:62px;z-index:2}
+  .cr-it .ava.sm{width:30px;height:30px}.cr-it b{font:800 13px 'Unbounded',var(--fb)}.cr-it small{max-width:58px;font-size:9px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cr-ini{display:flex;align-items:center;justify-content:center;width:30px;height:30px;background:#2a2450;font:800 11px var(--fb)}
+  .cr-it.t-gold{box-shadow:inset 0 0 0 2px #ffd84a}.cr-it.t-gold b{color:#ffd84a}
+  .cr-it.t-holo{box-shadow:inset 0 0 0 2px #29e7ff,0 0 14px rgba(41,231,255,.6);background:linear-gradient(135deg,#1b1640,#14304a,#3a1640)}.cr-it.t-holo b{color:#29e7ff}
+  .cr-it.held{position:relative;left:auto!important;bottom:auto!important;margin:-4px 0 0}
+  .cr-it.slip{transform:translateY(260px) rotate(25deg);opacity:0}.cr-it.win{transform:translateY(240px);opacity:0}
+  @media(max-width:560px){.cr-box{height:300px}.cr-it{width:36px;margin-left:-18px;padding:3px 1px}.cr-it .ava.sm{width:22px;height:22px}.cr-it b{font-size:11px}.cr-it small{display:none}.cr-it.r0{bottom:46px}.cr-chute{width:12%;font-size:6px}}
+  .ci-box{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:14px 0;padding:14px 16px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}.ci-box.full{box-shadow:inset 0 0 0 2px #ffd84a}
+  .ci-t{flex:1;min-width:220px}.ci-t b{display:block;font:800 16px 'Unbounded',var(--fb)}.ci-t small{display:block;margin-top:4px;color:var(--mut);font-size:12px;line-height:1.45}.ci-full{font:9px 'Press Start 2P',monospace;color:#ffd84a}
+  .ps-eq{margin-top:6px}.ps-eq.on{background:#45e88f;color:#04121a;border-color:#45e88f}
   .adm-old{margin:10px 0;padding:10px 14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}.adm-old>summary{cursor:pointer;font-weight:700;color:var(--mut)}.adm-old[open]>summary{margin-bottom:10px;color:var(--txt)}
   .bgo{margin:0 0 18px;padding:18px;background:var(--panel);box-shadow:inset 0 0 0 2px #45e88f,0 0 22px rgba(69,232,143,.18)}
   .bgo-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -2184,7 +2207,7 @@
   .g-art .free-rb{position:absolute;left:-30px;top:14px;transform:rotate(-35deg);background:#45e88f;color:#03140a;font:8px/1.6 'Press Start 2P',monospace;padding:3px 34px}
   .ga-tir{background:radial-gradient(circle at 30% 20%,#ff4f7a,#5a0f2a 70%)}.ga-pairs{background:radial-gradient(circle at 30% 20%,#9b5cff,#2a0f5a 70%)}.ga-stop{background:radial-gradient(circle at 30% 20%,#45e88f,#0a4a2a 70%)}
   .ga-head{background:radial-gradient(circle at 30% 20%,#00e5ff,#06345a 70%)}.ga-combo{background:radial-gradient(circle at 30% 20%,#ff8a00,#5a2a06 70%)}.ga-spy{background:radial-gradient(circle at 30% 20%,#c6ff3d,#2a5a06 70%)}
-  .ga-hilo{background:radial-gradient(circle at 30% 20%,#ffd84a,#5a4206 70%)}.ga-cap{background:radial-gradient(circle at 30% 20%,#ff3b30,#4a0a0a 70%)}
+  .ga-hilo{background:radial-gradient(circle at 30% 20%,#ffd84a,#5a4206 70%)}.ga-cap{background:radial-gradient(circle at 30% 20%,#ff3b30,#4a0a0a 70%)}.ga-crane{background:radial-gradient(circle at 30% 20%,#ff7ad9,#3a0a4a 70%)}
   .g-card h3{margin-top:12px!important;font-size:13px;text-shadow:0 0 8px rgba(255,216,74,.35)}
   /* мини-игры: экран игры */
   .g-marq{border-radius:14px;padding:4px;background:var(--gold);margin:0 4px 12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -3199,7 +3222,9 @@ function passPanel(){
   P.tiers.forEach((t,k)=>{ const st=!P.has?'lock':k<P.got?'got':k<P.tier?'ready':'lock'; const c=el('div','ps-t '+st); c.append(el('span','ps-n',String(k+1)));
     if(t.c){ const cc=el('div','ps-c'); cc.append(coinIcon(), el('b',null,'+'+t.c)); c.append(cc); }
     else if(SHOPBY[t.i]){ const it=SHOPBY[t.i]; c.append(itemPreview(it), el('span','ps-nm',it.name)); c.classList.add('r-'+it.rarity); }
-    c.append(el('span','ps-s',st==='got'?'✓ получено':st==='ready'?'забрать':'🔒')); row.append(c); });
+    c.append(el('span','ps-s',st==='got'?'✓ получено':st==='ready'?'забрать':'🔒'));
+    if(t.i && SHOPBY[t.i] && ME && ME.owned.includes(t.i)){ const it=SHOPBY[t.i], on=ME.look&&ME.look[it.slot]===it.id; const eb=el('button','mini ps-eq'+(on?' on':''),on?'Снять':'Надеть'); eb.type='button'; eb.onclick=()=>act('equipItem',[TOKEN,it.slot,on?'':it.id]); c.append(eb); }
+    row.append(c); });
   w.append(row);
   const b=el('button','spin'); b.type='button';
   if(!P.has){ b.textContent='Купить пропуск · '+P.price; b.disabled=ME.coins<P.price; b.onclick=()=>{ b.disabled=true; act('buyPass',[TOKEN]); }; }
@@ -3513,6 +3538,11 @@ function cardsPanel(){
   const fp=SXo().freePacks||0; const b=el('button','spin'+(fp?' free':''),fp?'Открыть бесплатно'+(fp>1?' ('+fp+')':''):'Открыть пак · '+price); b.type='button';
   if(!ME){ b.textContent='Войдите'; b.onclick=openLogin; } else { b.disabled=!fp&&ME.coins<price; b.onclick=()=>{ b.disabled=true; google.script.run.withSuccessHandler(r=>{ ME=r.me; PACK_LAST=r.cards; renderAcct(); renderShop(); if(r.cards.some(c=>c.tier==='holo')) toast('✨ Голограмма!'); }).withFailureHandler(e=>{ b.disabled=false; toast(e.message); }).openPack(TOKEN); }; }
   row.append(stage, b); w.append(row);
+  { const I=SXo().cardInc; if(I){ const ib=el('div','ci-box'); const t=el('div','ci-t'); t.append(el('b',null,'Доход альбома: '+I.perDay+' '+plural(I.perDay,'монета','монеты','монет')+' в день'+(I.perDay>=I.cap?' (максимум)':'')));
+      t.append(el('small',null,'Каждая карта в альбоме приносит монеты: серебро — '+I.rates.silver+', золото — '+I.rates.gold+', голограмма — '+I.rates.holo+' в день, всего до '+I.cap+'. Копится до '+I.maxDays+' дней — заходите забирать.'));
+      ib.append(t); const cb=el('button','spin'+(I.pending?'':' dim'),I.pending?'Забрать +'+I.pending:'Копится…'); cb.type='button'; cb.disabled=!I.pending; if(I.full) ib.classList.add('full');
+      cb.onclick=()=>{ cb.disabled=true; google.script.run.withSuccessHandler(r=>{ ME=r.me; renderAcct(); renderShop(); toast('Доход альбома: +'+r.got+' монет'); }).withFailureHandler(e=>{ cb.disabled=false; toast(e.message||String(e)); }).cardsClaim(TOKEN); };
+      ib.append(cb); if(I.full) ib.append(el('span','ci-full','копилка полна')); w.append(ib); } }
   const pool=ALL.filter(p=>p.nick).slice().sort((a,b)=>({holo:0,gold:1,silver:2}[cardTier(a)]-{holo:0,gold:1,silver:2}[cardTier(b)])||((b.rating||0)-(a.rating||0)));
   const got=pool.filter(p=>mine[p.uid]).length;
   const pr=el('div','ps-prog'); const bar=el('div','ps-bar'); const i=el('i'); i.style.width=(pool.length?got/pool.length*100:0)+'%'; bar.append(i); pr.append(el('b',null,'Альбом: '+got+' из '+pool.length), bar); w.append(pr);
@@ -3591,7 +3621,7 @@ function renderShop(){
   const SL=['pet','hat','frame','anim','glow','nick','bg','fx','tune','title'];
   SL.forEach(slot=>{
     const hh=el('div','sh-h',SLOT_RU[slot]); hh.dataset.slot=slot; cats.append(hh); const g=el('div','items');
-    SHOP.filter(i=>i.slot===slot && !i.pass && !i.set && !i.setReward && !i.limit && !i.coll).forEach(it=>g.append(shopCard(it)));
+    SHOP.filter(i=>i.slot===slot && (!i.pass||(ME&&ME.owned.includes(i.id))) && !i.set && !i.setReward && !i.limit && !i.coll).forEach(it=>g.append(shopCard(it)));
     cats.append(g);
   });
   segTabs(cats,'shopCat',SL.map(s=>[s,SLOT_RU[s]]),n=>n.dataset.slot||null);
@@ -5568,10 +5598,12 @@ const G_DESC={
   combo:'Игра показывает комбо из кнопок геймпада — повторите его. Каждый раунд комбо длиннее на одну кнопку. Ошибка — конец.',
   spy:'Среди одинаковых огурцов прячется один «не такой». Найдите как можно больше за 40 секунд. Промах отнимает 2 секунды.',
   hilo:'Два игрока сообщества: у второго рейтинг выше или ниже? Считается, сколько угадали подряд.',
+  crane:'В автомате лежат игроки сообщества: сверху — попроще, внизу — сильнейшие. Клешня ездит туда-сюда — жмите «Хватай!», когда она над нужным игроком. Чем выше рейтинг пойманного, тем больше выигрыш, но тяжёлые игроки чаще выскальзывают.',
   cap:'Толкайте телегу к финишу и отпустите кнопку до засады. Засада может ждать уже с 35%, а телега катится быстро. Пять раундов — проценты суммируются.'
 };
-const G_UNIT={tir:'попаданий',pairs:'ходов',stop:'HP',head:'мс',combo:'в комбо',spy:'огурцов',hilo:'подряд',cap:'%'};
+const G_UNIT={crane:'рейтинга',tir:'попаданий',pairs:'ходов',stop:'HP',head:'мс',combo:'в комбо',spy:'огурцов',hilo:'подряд',cap:'%'};
 function gIcon(g){ if(g==='tir') return angrySvg(0,'#ff2e63');
+  if(g==='crane') return pxSvg([{c:'#c9cfe6',d:'#7a82a8',y:'#ffd84a'},['....cc....','....cc....','....cc....','..dccccd..','.dd.cc.dd.','.d..yy..d.','dd.yyyy.dd','d...yy...d']]);
   if(g==='head') return pxSvg([{k:'#ff4f7a',w:'#ffffff'},['...kk...','..kwwk..','.kwkkwk.','kwkwwkwk','kwkwwkwk','.kwkkwk.','..kwwk..','...kk...']]);
   if(g==='combo'){ const w=el('span'); w.style.display='flex'; w.style.gap='6px'; [0,1,2].forEach(i=>w.append(padSvg(ABIL[i]))); return w; }
   if(g==='spy') return pxSvg([{g:'#1f7a3a',d:'#3fbf5a',l:'#8ff0a0',w:'#e8ffe0',s:'#7a5a2a'},CUKE]);
@@ -5625,7 +5657,7 @@ function renderDuels(){
     const fm=el('div','du-form');
     const w1=el('div','wide'); const lb=el('label',null,'Соперник (ник или UID)'); lb.htmlFor='duOpp'; w1.append(lb); const inp=el('input'); inp.id='duOpp'; inp.setAttribute('list','duList'); inp.maxLength=40; inp.value=DU.preset||''; inp.placeholder='начните вводить ник';
     const dl=el('datalist'); dl.id='duList'; (ALL||[]).filter(p=>String(p.uid)!==String(ME.uid)).forEach(p=>{ const o=el('option'); o.value=p.nick; dl.append(o); }); w1.append(inp,dl);
-    const w2=el('div','wide'); const lg=el('label',null,'Игра'); lg.htmlFor='duGame'; w2.append(lg); const sel=el('select'); sel.id='duGame'; Object.keys(GS.info.games).forEach(k=>{ const o=el('option',null,GS.info.games[k].name); o.value=k; sel.append(o); }); sel.value=DU.game; sel.onchange=()=>DU.game=sel.value; w2.append(sel);
+    const w2=el('div','wide'); const lg=el('label',null,'Игра'); lg.htmlFor='duGame'; w2.append(lg); const sel=el('select'); sel.id='duGame'; Object.keys(GS.info.games).filter(k=>!GS.info.games[k].noDuel).forEach(k=>{ const o=el('option',null,GS.info.games[k].name); o.value=k; sel.append(o); }); sel.value=DU.game; sel.onchange=()=>DU.game=sel.value; w2.append(sel);
     const w3=el('div','wide'); w3.append(el('label',null,'Ставка')); const st=el('div','du-stakes'); [10,20,50,100].forEach(v=>{ const bb=el('button',null,String(v)); bb.type='button'; bb.setAttribute('aria-pressed',DU.stake===v); bb.onclick=()=>{ DU.stake=v; st.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===bb)); }; st.append(bb); }); w3.append(st);
     fm.append(w1,w2,w3); fb.append(fm);
     const go=el('button','spin','Вызвать и сыграть'); go.type='button'; go.onclick=()=>duCreate(inp.value.trim());
@@ -5676,7 +5708,7 @@ function angrySvg(f,shirt){ const rows=['...hhhhhh...','..hhhhhhhh..','.hsssssss
   f?'.ssmmmmmmss.':'.ssssssssss.', f?'.ssmrrrrmss.':'.ssmmmmmmss.', f?'..smmmmmms..':'.smssssssms.', '...tttttt...','.tttttttttt.'];
   return pxSvg([{h:'#3a1f0e',s:'#f2c29b',b:'#2a1408',k:'#06070d',w:'#ffffff',n:'#d9a07a',m:'#7a1530',r:'#ff4f7a',t:shirt||'#ff2e63'},rows]); }
 function gStart(k){
-  google.script.run.withSuccessHandler(r=>{ if(r.free) toast('Бесплатная игра дня — удачи!'); const iv=$('#inv'); if(iv) iv.classList.add('hidden'); GS.sid=r.sid; GS.game=k; GS.playing=true; GS.info.plays=r.plays; GS.info.won=r.won; if(ME){ ME.coins=r.coins; renderAcct(); } gRun(k); })
+  google.script.run.withSuccessHandler(r=>{ if(r.free) toast('Бесплатная игра дня — удачи!'); const iv=$('#inv'); if(iv) iv.classList.add('hidden'); GS.sid=r.sid; GS.start=r; GS.game=k; GS.playing=true; GS.info.plays=r.plays; GS.info.won=r.won; if(ME){ ME.coins=r.coins; renderAcct(); } gRun(k); })
     .withFailureHandler(e=>toast(e.message||String(e))).startGame(TOKEN,k);
 }
 function gShell(k){
@@ -5690,10 +5722,13 @@ function gFinish(score){
   if(GS.duel) return duFinish(score);
   GS.playing=false; const k=GS.game;
   const b=$('#gamesBody'); b.replaceChildren(); const frame=el('div','gres'), box=el('div','in'); frame.append(box); box.append(el('h2','pc-name',GS.info.games[k].name), el('p',null,'Считаем…')); b.append(frame);
-  google.script.run.withSuccessHandler(r=>{ GS.info.plays=r.plays; GS.info.won=r.won; if(ME){ ME.coins=r.coins; renderAcct(); }
+  const SUCC=(r=>{ GS.info.plays=r.plays; GS.info.won=r.won; if(ME){ ME.coins=r.coins; renderAcct(); }
       box.replaceChildren(); box.append(el('div','trophy'), el('h2','pc-name',GS.info.games[k].name));
       { const P=GS.info.games[k].pay||[], mx=Math.max(1,...P.map(x=>x[1])), st=!r.pay?0:r.pay>=mx?3:r.pay>=mx*0.3?2:1, sw=el('div','stars'); for(let i=0;i<3;i++){ const s=el('span',i<st?'on':'','★'); s.style.animationDelay=(0.15+i*0.15)+'s'; sw.append(s); } box.append(sw); }
-      if(k==='stop' && r.score!=null){ box.append(el('p','heal-res','Ты захилил тиммейта на '+r.score+' HP из 100'));
+      if(k==='crane' && r.crane){ const L=(GS.start&&GS.start.crane)||[], it=L[r.crane.i];
+        box.append(el('p','heal-res', !it?'Клешня схватила воздух':r.crane.ok?'Поймал '+it.nick+' · рейтинг '+it.rating:it.nick+' выскользнул из клешни'));
+        box.append(el('p',null, !it?'Целься в игроков: клешня берёт того, кто прямо под ней.':r.crane.ok?(it.rating>=85?'Голограмма! Легенду поймать сложнее всего.':it.rating>=70?'Золотой улов!':'Серебро — неплохо для начала.'):'Шанс удержать был '+r.crane.chance+'%. Чем выше рейтинг, тем тяжелее игрок.')); }
+      else if(k==='stop' && r.score!=null){ box.append(el('p','heal-res','Ты захилил тиммейта на '+r.score+' HP из 100'));
         box.append(el('p',null, r.score>=100?'Тиммейт как новенький — легендарный хил!':r.score>=72?'Тиммейт жив и благодарен. Хороший саппорт!':r.score>=40?'Тиммейт еле выжил… но выжил.':'Тиммейт пал. Хилу нужна практика.')); }
       else box.append(el('p',null, r.score==null?'Игра не засчитана':'Результат: '+r.score+' '+G_UNIT[k]));
       const big=el('div','big2'+(r.pay?'':' zero'), r.pay?'+0 монет':(r.capped?'Лимит на сегодня':'Без выигрыша')); box.append(big);
@@ -5703,7 +5738,8 @@ function gFinish(score){
       if(r.pay>=50) setTimeout(()=>playFx('fx-confetti', frame),700);
       const row=el('div','row-btns'); const again=el('button','spin','Ещё раз · '+GS.info.cost); again.type='button'; again.disabled=!ME||ME.coins<GS.info.cost||GS.info.plays>=GS.info.playsPerDay; again.onclick=()=>gStart(k);
       const back=el('button','btn ghost','К играм'); back.type='button'; back.onclick=()=>loadGames(); row.append(again,back); box.append(row); again.focus(); })
-    .withFailureHandler(e=>{ box.replaceChildren(el('p',null,e.message||String(e))); const back=el('button','btn ghost','К играм'); back.type='button'; back.onclick=()=>loadGames(); box.append(back); }).finishGame(TOKEN, GS.sid, score);
+  ; const FAIL=(e=>{ box.replaceChildren(el('p',null,e.message||String(e))); const back=el('button','btn ghost','К играм'); back.type='button'; back.onclick=()=>loadGames(); box.append(back); });
+  if(GS.pre){ const pr=GS.pre; GS.pre=null; if(pr.err) FAIL(pr.err); else SUCC(pr); } else google.script.run.withSuccessHandler(SUCC).withFailureHandler(FAIL).finishGame(TOKEN, GS.sid, score);
 }
 // ===================== НОВЫЕ МИНИ-ИГРЫ =====================
 const ABIL=[ {n:'Треугольник',c:'#45e88f',sh:'tri'}, {n:'Круг',c:'#ff4f7a',sh:'cir'}, {n:'Крест',c:'#5aa9ff',sh:'x'}, {n:'Квадрат',c:'#ff7ad9',sh:'sq'}, {n:'L1',c:'#c9cfe6',sh:'L1'}, {n:'R1',c:'#c9cfe6',sh:'R1'} ];
@@ -5838,8 +5874,40 @@ function gCapture(){
   upd(); btn.disabled=true; gCountdown(S.stage, newRound);
 }
 
-function gRun(k){ ({tir:gTir,pairs:gPairs,stop:gStop,head:gHead,combo:gCombo,spy:gSpy,hilo:gHilo,cap:gCapture}[k]||gStop)(); }
+function gRun(k){ ({crane:gCrane,tir:gTir,pairs:gPairs,stop:gStop,head:gHead,combo:gCombo,spy:gSpy,hilo:gHilo,cap:gCapture}[k]||gStop)(); }
 
+
+// --- Кран-хваталка: раскладку и результат решает сервер, здесь — только анимация
+function gCrane(){
+  const S=gShell('crane'), L=(GS.start&&GS.start.crane)||[]; const w=el('div','crane'); S.stage.append(w);
+  const box=el('div','cr-box'), rail=el('div','cr-rail'), claw=el('div','cr-claw'), rope=el('i','cr-rope'), hand=el('div','cr-hand'); hand.append(gIcon('crane')); claw.append(rope,hand); box.append(rail,claw);
+  const chute=el('div','cr-chute','ВЫДАЧА'); box.append(chute);
+  const tier=r=>r>=85?'holo':r>=70?'gold':'silver', nodes=[];
+  L.slice().map((it,i)=>[it,i]).sort((a,b)=>b[0].row-a[0].row).forEach(([it,i])=>{ const n=el('div','cr-it t-'+tier(it.rating)+' r'+it.row); n.style.left=it.x+'%'; n.title=it.nick+' · '+it.rating;
+    { const av=avatarSvg(it.avatar,'sm')||framed(avatarSvg('','sm'),{}); if(av) n.append(av); else n.append(el('span','cr-ini',String(it.nick||'?').slice(0,2).toUpperCase())); } n.append(el('b',null,String(it.rating)), el('small',null,it.nick)); box.append(n); nodes[i]=n; });
+  w.append(box);
+  const msg=el('div','msg2'); msg.setAttribute('aria-live','polite'); msg.textContent='Клешня ездит — жмите «Хватай!», когда она над нужным игроком'; w.append(msg);
+  const btn=el('button','spin heal','ХВАТАЙ!'); btn.type='button'; w.append(btn);
+  S.hud.replaceChildren(document.createTextNode('Одна попытка · выигрыш = рейтинг пойманного'));
+  let raf=0, t0=0, x=50, over=false; const P=2600+Math.random()*900, ph=Math.random();
+  const tick=now=>{ const q=((now-t0)/P+ph)%1; x=4+(q<.5?q*2:2-q*2)*92; claw.style.left=x+'%'; raf=requestAnimationFrame(tick); };
+  const wait=ms=>new Promise(r=>setTimeout(r,reduceMotion?Math.min(ms,120):ms));
+  const drop=async()=>{ if(over) return; over=true; cancelAnimationFrame(raf); btn.disabled=true; document.removeEventListener('keydown',key); const dx=Math.round(x*10)/10;
+    const res=new Promise(ok=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>ok({err:e})).finishGame(TOKEN,GS.sid,dx));
+    const H=box.clientHeight; claw.classList.add('down'); rope.style.height=(H-150)+'px'; msg.textContent='Опускаем…'; await wait(900);
+    const r=await res; GS.pre=r; const i=r&&r.crane?r.crane.i:-1, n=nodes[i];
+    if(n){ const tgt=n.offsetTop-44; rope.style.height=Math.max(20,tgt)+'px'; await wait(450); hand.classList.add('grab'); await wait(350);
+      n.classList.add('held'); claw.append(n); n.style.left='50%'; n.style.top='auto';
+      rope.style.height='20px'; await wait(900);
+      if(r.crane.ok){ claw.classList.add('carry'); claw.style.left='6%'; await wait(900); hand.classList.remove('grab'); n.classList.add('win'); playFx&&r.score>=78&&playFx('fx-confetti', box); msg.textContent='Поймал '+L[i].nick+'!'; await wait(1100); }
+      else { n.classList.add('slip'); hand.classList.remove('grab'); msg.textContent=L[i].nick+' выскользнул!'; await wait(1100); } }
+    else { rope.style.height=(H-70)+'px'; await wait(500); hand.classList.add('grab'); await wait(300); rope.style.height='20px'; msg.textContent='Пусто…'; await wait(900); }
+    gFinish(r&&r.score!=null?r.score:null); };
+  const key=e=>{ if((e.code==='Space'||e.key==='Enter') && !over){ e.preventDefault(); drop(); } };
+  document.addEventListener('keydown',key); btn.onclick=drop; btn.disabled=true;
+  S.giveup.onclick=()=>{ if(over) return; over=true; cancelAnimationFrame(raf); document.removeEventListener('keydown',key); gFinish(null); };
+  gCountdown(S.stage, ()=>{ t0=performance.now(); raf=requestAnimationFrame(tick); btn.disabled=false; btn.focus(); });
+}
 // --- Тир пришельцев
 function gTir(){
   const S=gShell('tir'); S.stage.classList.add('tir'); const N=30; let i=0, hits=0, miss=0, cur=null, timer=null, over=false;
