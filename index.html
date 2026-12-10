@@ -691,6 +691,30 @@
   .hm b{position:absolute;right:-6px;bottom:-6px;font:7px 'Press Start 2P',monospace;background:#ffd84a;color:#1b0626;padding:2px 3px}
   .stat.wide{grid-column:1/-1}.hstat{display:flex;flex-wrap:wrap;gap:8px 16px}.hs{display:inline-flex;align-items:center;gap:8px}.hs .hn{font-weight:700}
   .hb-h h2{margin:0 0 4px}
+  .champ-b{margin:0 0 18px}.champ-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+  .champ-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line);color:var(--txt);text-align:left;border:0;font:inherit}
+  button.champ-t{cursor:pointer}button.champ-t:hover{box-shadow:inset 0 0 0 2px #ffd84a}.champ-t.mine{box-shadow:inset 0 0 0 2px #29e7ff}.champ-t.win{box-shadow:inset 0 0 0 2px #45e88f,0 0 14px rgba(69,232,143,.4)}
+  .champ-t b{font:800 15px 'Unbounded',var(--fb)}.champ-t .k,.bet .tm .k{font:14px 'Press Start 2P',monospace;color:#ffd84a}.champ-t small{color:var(--mut);font-size:12px}.bet .tm .k{display:block;margin-top:4px;font-size:11px}
+  .fc-l{display:grid;gap:2px}.fc{display:grid;grid-template-columns:22px auto 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.fc .n{color:var(--mut)}.fc small{color:var(--mut);font-size:12px}.fc .ava.sm{width:26px;height:26px}
+  .ach.g{box-shadow:0 -3px 0 0 #29e7ff55,0 3px 0 0 #29e7ff55,-3px 0 0 0 #29e7ff55,3px 0 0 0 #29e7ff55}.ach.g.done{box-shadow:0 -3px 0 0 #45e88f,0 3px 0 0 #45e88f,-3px 0 0 0 #45e88f,3px 0 0 0 #45e88f}
+  .ach-pg{height:5px;margin-top:6px;background:var(--line)}.ach-pg i{display:block;height:100%;background:#29e7ff}
+  .adv{margin:0 0 12px;padding:10px 14px;background:linear-gradient(135deg,rgba(232,37,58,.12),rgba(41,231,255,.06));box-shadow:inset 0 0 0 2px #e8253a}
+  .adv-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}.adv-h b{font:800 15px 'Unbounded',var(--fb)}.adv-h p{margin:0;font-size:12px;color:var(--mut);flex:1;min-width:220px}
+  .adv-st{font:8px 'Press Start 2P',monospace;color:#ffd84a;white-space:nowrap}
+  .adv-g{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:4px}
+  .adv-d{position:relative;aspect-ratio:1;max-height:52px;display:flex;align-items:center;justify-content:center;padding:0;background:#141a33;box-shadow:inset 0 0 0 1px #3a3466;color:var(--mut);font:800 12px 'Unbounded',var(--fb);text-align:center;border:0}
+  .adv-d small{display:none}
+  .adv-d.missed{opacity:.35}.adv-d.missed::after{content:'';position:absolute;left:20%;right:20%;top:50%;height:2px;background:#ff6b8f;transform:rotate(-35deg)}
+  .adv-d.open{background:rgba(69,232,143,.14);box-shadow:inset 0 0 0 1px #45e88f}
+  .adv-d.today{cursor:pointer;color:#1b0626;background:repeating-linear-gradient(45deg,#e8253a 0 6px,#ffffff 6px 12px);box-shadow:0 0 0 2px #ffd84a,0 0 12px rgba(255,216,74,.7);animation:advPulse 1.4s ease-in-out infinite}
+  .adv-d.today span{background:#ffd84a;padding:1px 3px}
+  @keyframes advPulse{50%{transform:scale(1.08)}}
+  .adv-d.gift.locked{box-shadow:inset 0 0 0 1px #ffd84a;color:#ffd84a}
+  .adv-d.flip{animation:advFlip .6s ease-in-out}@keyframes advFlip{50%{transform:rotateY(90deg)}}
+  .adv-d .ic{font-size:15px;line-height:1}
+  @media(max-width:900px){.adv-g{grid-template-columns:repeat(11,minmax(0,1fr))}}
+  @media(max-width:560px){.adv-g{grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}.adv-d{font-size:9px}.adv-d .ic{font-size:11px}.adv-h p{display:none}.adv{padding:8px 10px}}
+  @media (prefers-reduced-motion:reduce){.adv-d.today,.adv-d.flip{animation:none}}
   .vest{margin:0 0 14px;padding:14px 16px;background:var(--panel);box-shadow:inset 0 0 0 2px #ffd84a}
   .vest-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}.vest-h b{font:800 16px 'Unbounded',var(--fb)}.vest-d{font:9px 'Press Start 2P',monospace;color:#ffd84a}
   .vest-t p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--txt)}.vest-more{margin-top:8px}
@@ -2379,6 +2403,7 @@
   <div class="anbar hidden" id="announceBar" role="status"></div>
   <div class="evbar hidden" id="eventBar" role="status"></div>
   <div class="events">
+    <section class="adv hidden" id="advBox" aria-label="Адвент-календарь"></section>
     <section class="raid hidden" id="raidBox" aria-label="Рейд-босс недели"></section>
     <div class="wrapbox hidden" id="wrapBox"></div>
     <section class="wh hidden" id="weekHeroes" aria-label="Герои недели"></section>
@@ -2918,6 +2943,7 @@ const SPR = {
   'pet-ginger':[{x:'#c47a3a',e:'#3a1f0e',w:'#ffffff',r:'#ff3b30'}, ['..xxxx..','.xexxex.','.xxwwxx.','wxxxxxxw','xxxrxxxx','..xrxx..','.xx..xx.','.ww..ww.']],
   'pet-roach': [{a:'#8a5a3c',d:'#3a1f0e',b:'#7a4420',h:'#c98a5a',l:'#3a1f0e'}, ['a......a','.a....a.','..dddd..','l.bbbb.l','.lbhbbl.','l.bhbb.l','.lbbbbl.','..bbbb..']],
   'pet-danya': [{h:'#4a2c14',s:'#f2c29b',e:'#06070d',m:'#b3123f',t:'#ff2e63',j:'#3b6bff'}, ['..hhhh..','.hhhhhh.','.sesses.','.ssmmss.','..tttt..','.tttttt.','..jjjj..','..j..j..']],
+  'hat-santa': [{r:'#e8253a',d:'#9e1224',w:'#ffffff',g:'#d9e3f0'}, ['.........ww.','.......rrww.','.....rrrrr..','...rrrrrdr..','..rrrrrrrr..','.wwwwwwwwww.','.wgwgwgwgww.']],
   'hat-crown': [{y:'#ffd84a',r:'#ff3b30',b:'#3b8bff',d:'#b8860b'}, ['.y...yy...y.','.yy.yyyy.yy.','.yyyyyyyyyy.','.yryybbyyry.','.dddddddddd.']],
   'pet-thanos':[{y:'#ffd84a',d:'#b8860b',p:'#8e5cc8',q:'#5a3a8a',e:'#29e7ff'}, ['.yyyyyy.','yydyydyy','ypeppepy','.pppppp.','.pqpqpp.','.pqpqpq.','..pppp..','dyyyyyyd']],
   'pet-gold':  [{a:'#ffd84a',e:'#06070d',c:'#fff3b0',n:'#b8860b',w:'#ffffff'}, ['.a....a.','aaaaaaaa','aeaaaaea','aaaaaaaa','.cccccc.','cnccccnc','.cwccwc.','.a.aa.a.']],
@@ -2981,7 +3007,7 @@ function coinIcon(){
 // --- вход (токен хранится в браузере)
 let TOKEN = ''; try { TOKEN = localStorage.getItem('cpr_token') || ''; } catch(e) {}
 let ME = null;
-function setToken(t){ TOKEN=t||''; if(typeof CONTACTS!=='undefined'){ CONTACTS=null; CONTACTS_T=0; } try{ if(t) localStorage.setItem('cpr_token',t); else { localStorage.removeItem('cpr_token'); localStorage.removeItem('cpr_me'); } }catch(e){} }
+function setToken(t){ TOKEN=t||''; if(typeof CONTACTS!=='undefined'){ CONTACTS=null; CONTACTS_T=0; } setTimeout(()=>{ try{ loadAdvent(); }catch(e){} },0); try{ if(t) localStorage.setItem('cpr_token',t); else { localStorage.removeItem('cpr_token'); localStorage.removeItem('cpr_me'); } }catch(e){} }
 // профиль из памяти браузера: сайт сразу показывает, что вы вошли, а свежие данные подтягивает следом
 function saveMe(m){ try{ if(m) localStorage.setItem('cpr_me', JSON.stringify(Object.assign({},m,{newToken:null,achPaid:[],refPaid:0}))); }catch(e){} }
 function gotMe(m){ if(m && m.newToken){ setToken(m.newToken); } ME=m; saveMe(m); }
@@ -3447,6 +3473,22 @@ function vestnikSec(){
   const go=(a,p,cb)=>google.script.run.withSuccessHandler(r=>{ VS=Object.assign({},VS||{},{cfg:r.cfg}); if(r.draft) VS.draft=r.draft; cb&&cb(); draw(); }).withFailureHandler(e=>{ toast(e.message||String(e)); draw(); }).adminVestnik(TOKEN,a,p||{});
   draw(); if(!VS) go('status'); return s;
 }
+// ================= адвент-календарь =================
+let ADV=null;
+function loadAdvent(){ google.script.run.withSuccessHandler(c=>{ ADV=c; renderAdvent(); }).withFailureHandler(()=>{}).getAdvent(TOKEN||''); }
+const ADV_IC={c:'🪙',xp:'⭐',pack:'🃏',item:'🎅'};
+function renderAdvent(){ const b=$('#advBox'); if(!b) return; b.replaceChildren(); const A=ADV; if(!A){ b.classList.add('hidden'); return; } b.classList.remove('hidden');
+  const h=el('div','adv-h'); const t=el('div'); h.append(el('b',null,'🎄 Адвент-календарь'), el('p',null, (A.today<A.from?'С '+A.from+' декабря — ':'')+'одно окошко в день, пропущенное сгорает. '+A.to+'-го главный подарок, за '+A.need+'+ окошек — титул «Дух Нового года».'));
+  h.append( el('span','adv-st', A.me?'открыто '+A.opened+' из '+A.days.length+(A.opened>=A.need?' · титул ваш 31-го':' · до титула '+(A.need-A.opened)):'войдите, чтобы открывать')); b.append(h);
+  const g=el('div','adv-g'); A.days.forEach(d=>{ const c=el(d.st==='today'?'button':'div','adv-d '+d.st+(d.big?' gift':'')); if(d.st==='today') c.type='button';
+    if(d.st==='open'&&d.g){ c.append(el('span','ic',ADV_IC[d.g.k]||'🎁')); c.title=d.d+' декабря: '+d.g.t; }
+    else { c.append(el('span',null,String(d.d))); c.title=d.st==='today'?'Открыть окошко':d.st==='missed'?d.d+' декабря — пропущено':d.big?d.d+' декабря — главный подарок':d.d+' декабря'; }
+    if(d.st==='today'){ c.setAttribute('aria-label','Открыть окошко '+d.d+' декабря'); c.onclick=()=>{ if(!ME){ openLogin(); return; } c.disabled=true; c.classList.add('flip');
+      google.script.run.withSuccessHandler(r=>{ ME=r.me; renderAcct(); ADV=r.cal; setTimeout(()=>{ renderAdvent(); toast('🎁 '+r.day+' декабря: '+r.gift+(r.extra.length?' и '+r.extra.join(', '):'')); playFx&&playFx('fx-confetti',$('#advBox')); },350); })
+        .withFailureHandler(e=>{ c.disabled=false; c.classList.remove('flip'); toast(e.message||String(e)); }).advOpen(TOKEN); }; }
+    g.append(c); }); b.append(g); }
+loadAdvent();
+
 // ================= рейд-босс, итоги года, голо-карты =================
 const BOSS_ART={"galactus":[{"K":"#12081f","P":"#7a2cff","p":"#4a1a9a","M":"#ff3d9a","F":"#5e4f86","f":"#9a8ac0","E":"#29e7ff","B":"#2f3fd0","b":"#1a2280","W":"#ffffff"},["..KK........................KK..",".KPPK......................KPPK.",".KPPK......................KPPK.",".KPpPK....................KPpPK.",".KPpPK......KKKKKKKK......KPpPK.",".KPpPK....KKPPPPPPPPKK....KPpPK.",".KPMpPK..KPPPPPPPPPPPPK..KPpMPK.",".KPMpPPKKPPPPPPPPPPPPPPKKPPpMPK.",".KPMpPPPPPPPMMMMMMMMPPPPPPPpMPK.",".KPpPPPPPPMMKKKKKKKKMMPPPPPPpPK.","..KpPPPPPKKKffffffffKKKPPPPPpK..","..KpPPPPKffffffffffffffKPPPPpK..","..KpPPPKffKKKKffffKKKKffKPPPpK..","..KpPPPKfKEEWKffffKWEEKfKPPPpK..","..KpPPPKffKKKffffffKKKffKPPPpK..","..KpPPPKFffffffffffffffFKPPPpK..","..KpPPPKFffffffKKffffffFKPPPpK..","...KpPPKFFffffKFFKffffFFKPPpK...","...KpPPKFFfffKKFFKKfffFFKPPpK...","....KpPKFFFffffFFffffFFFKPpK....","....KpPPKFFFFFFFFFFFFFFKPPpK....","...KKpPPPKKFFFFFFFFFFKKPPPpKK...","..KBBKpPPPPKKKKKKKKKKPPPPpKBBK..",".KBBBBKpPPPPPPPPPPPPPPPPpKBBBBK.","KBBBBBBKMMpPPPPPPPPPPpMMKBBBBBBK","KBBBBBBBKMMMMPPPPPPMMMMKBBBBBBBK","KBbBBBBBBKMMMMMMMMMMMMKBBBBBBbBK","KBbBBBBBBBKpPPPPPPPPpKBBBBBBBbBK","KBbBBBBBBBBKpPPPPPPpKBBBBBBBBbBK","KBbBBBBBBBBBKMMMMMMKBBBBBBBBBbBK","KBbBBBBBBBBBBKPPPPKBBBBBBBBBBbBK","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]],"ultron":[{"K":"#0d0f1a","S":"#c9cdef","s":"#8a8fb8","D":"#5a5f88","W":"#ffffff","R":"#ff1f2d","r":"#ff8a8a","G":"#3a3f5a"},["................................","..........KKKKKKKKKKKK..........",".........KSSSSWWWWSSSSK.........","........KSSSWWWWWWWWSSSK........","..KK...KSSSSSSSSSSSSSSSSK...KK..","..KSK.KsSSSSSSSSSSSSSSSSsK.KSK..","..KsSKsSSSSSSSSSSSSSSSSSSsKSsK..","..KsSSsSSSSKKKKKKKKKKSSSSsSSsK..","...KsSSSSKKRRrKSSKrRRKKSSSSsK...","...KsSSSKRRRRRKSSKRRRRRKSSSsK...","...KDsSSSKKKKKSSSSKKKKKSSSsDK...","....KDsSSSSSSKKKKKKSSSSSSsDK....","....KDsSSSSSSSSSSSSSSSSSSsDK....","....KDssSSSSSSSssSSSSSSSssDK....",".....KDsSSSSKKKKKKKKSSSSsDK.....",".....KDsSSSKRRRRRRRRKSSSsDK.....",".....KDDsSSSKKKKKKKKSSSsDDK.....","......KDsSSSSSSssSSSSSSsDK......","......KDDsSSSSssssSSSSsDDK......",".......KDDssssssssssssDDK.......","........KKDDDDDDDDDDDDKK........","......KKGGKKKKKKKKKKKKGGKK......","....KKGGGGGGKSSSSSSKGGGGGGKK....","..KKGGGsGGGGGKSSSSKGGGGGsGGGKK..",".KGGGGGsGGGGGGKSSKGGGGGGsGGGGGK.","KGGGGGsGGGGGGGGKKGGGGGGGGsGGGGGK","KGGGGGsGGGGGGGGGGGGGGGGGGsGGGGGK","KGGGGsGGGGRRGGGGGGGGRRGGGGsGGGGK","KGGGGsGGGGRrGGGGGGGGrRGGGGsGGGGK","KGGGGsGGGGGGGGGGGGGGGGGGGGsGGGGK","KGGGsGGGGGGGGGGGGGGGGGGGGGGsGGGK","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]],"dormammu":[{"K":"#1a0505","Y":"#fff3b0","O":"#ffb020","o":"#ff6a1e","R":"#d42020","r":"#8a1010","D":"#2a0a0a","E":"#fff3b0","V":"#6a1fa0","v":"#3a0a5a","G":"#ffd84a"},["......Y..................Y......",".....YO.....Y......Y.....OY.....","....YOO....YO..YY..OY....OOY....","....YOo...YOO.YOOY.OOY...oOY....","...YOoo..YOOoYOOOOYoOOY..ooOY...","..YOooR.YOOoRYOooOYRoOOY.RooOY..","..YOoRR.YOooRYooooYRooOY.RRoOY..",".YOooRRYOooRRYooooYRRooOYRRooOY.",".YOoRRRYOoRRRRoRRoRRRRoOYRRRoOY.",".YOoRrRYOoRRRRRRRRRRRRoOYRrRoOY.","YOooRrRRoRRrrrrRRrrrrRRoRRrRooOY","YOoRRrrRRRrDDDDrrDDDDrRRRrrRRoOY","YOoRrrDDDDDDDDDDDDDDDDDDDDrrRoOY",".YoRrDDDDDDDDDDDDDDDDDDDDDDrRoY.",".YoRrDDDEEDDDDDDDDDDDDEEDDDrRoY.",".YoRrDDEEEEDDDDDDDDDDEEEEDDrRoY.","..oRrDDDEEDDDDDDDDDDDDEEDDDrRo..","..oRrrDDDDDDDDDDDDDDDDDDDDrrRo..","..YoRrDDDDDDDDDDDDDDDDDDDDrRoY..","...oRrrDDDDDDDDDDDDDDDDDDrrRo...","...YoRrrDDDDDDDDDDDDDDDDrrRoY...","....oRRrrDDDDrrrrrrDDDDrrRRo....","....YoRRrrrrrrrRRrrrrrrrRRoY....",".....KVVKoRRRRRRRRRRRRoKVVK.....","....KVVVVKooooooooooooKVVVVK....","...KVVvVVVKGGGGGGGGGGKVVVvVVK...","..KVVVvVVVVKVVVVVVVVKVVVVvVVVK..",".KVVVVvVVVVVKVVVVVVKVVVVVvVVVVK.","KVVVVVvVVVVVVKVVVVKVVVVVVvVVVVVK","KVVVVvVVVVVVVVKVVKVVVVVVVVvVVVVK","KVVVVvVVVVVVVVVKKVVVVVVVVVvVVVVK","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]],"knull":[{"K":"#000000","N":"#1c1c28","n":"#2e2e44","W":"#ffffff","w":"#bfe6ff","G":"#ffd84a","g":"#b8860b","H":"#0e0e16","R":"#ff1f2d"},["..H.......H..........H.......H..","..HH.....HH...HHHH...HH.....HH..","..HnH...HnH..HnHHnH..HnH...HnH..","..HnH..HnnH.HnnHHnnH.HnnH..HnH..","...HnHHnnnHHnnnHHnnnHHnnnHHnH...","...HnnnnnnnnnnHHHHnnnnnnnnnnH...","..HnnnNNNNNNNNNNNNNNNNNNNNnnnH..",".HnnNNNNNNNNNNNNNNNNNNNNNNNNnnH.",".HnNNNNNNNNNNNNNNNNNNNNNNNNNNnH.","HnnNNNNNKKKKKNNNNNNKKKKKNNNNNnnH","HnNNNNNKWWWWWKNNNNKWWWWWKNNNNNnH","HnNNNNNNKwWWWKNNNNKWWWwKNNNNNNnH","HnNNNNNNNKKKKNNNNNNKKKKNNNNNNNnH","HnNNNNNNNNNNNNNNNNNNNNNNNNNNNNnH",".HnNNNNNNNNNNNNNNNNNNNNNNNNNNnH.",".HnNNNNNNNNNNNNGGNNNNNNNNNNNNnH.",".HnNNNNNNNKKKKgGGgKKKKNNNNNNNnH.","..HnNNNNNKWWWWWWWWWWWWKNNNNNnH..","..HnNNNNNNKKKKKKKKKKKKNNNNNNnH..","..HnnNNNNNNNNNNNNNNNNNNNNNNnnH..","...HnNNNNNNNNNNNNNNNNNNNNNNnH...","...HHnNNNNNNNNNNNNNNNNNNNNnHH...","..HNNHHnnNNNNNNNNNNNNNNnnHHNNH..",".HNNNNNHHHHHHHHHHHHHHHHHHNNNNNH.","HNNNGNNNNNNNNNNNNNNNNNNNNNNGNNNH","HNNNGgNNNNNNNNNNNNNNNNNNNNgGNNNH","HNNNNGNNNNNNNNGGGGNNNNNNNNGNNNNH","HNNNNNGgNNNNNGgNNgGNNNNNgGNNNNNH","HNNNNNNGNNNNGNNNNNNGNNNNGNNNNNNH","HNNNNNNNGgNGNNNNNNNNGNgGNNNNNNNH","HNNNNNNNNGGNNNNNNNNNNGGNNNNNNNNH","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]]};
 function bossSvg(id){ const A=BOSS_ART[id]||BOSS_ART.galactus; const rows=A[1].map(r=>r.replace(/./g,c=>A[0][c]?c:'.')); const s=pxSvg([A[0],rows]); s.classList.add('boss-svg','boss-'+id); return s; }
@@ -3954,27 +3996,38 @@ function renderBets(){
   FORM_DIRTY.bets=0;
   const b=$('#betsBody'); b.replaceChildren(); if(!T){ b.textContent='Загрузка…'; return; }
   b.append(el('h2','pc-name','Прогнозы'));
-  b.append(el('p','hint','Угадай победителя матча — получишь ставку ×'+betK()+'. Ставка от '+(CFG.betMin||10)+' до '+(CFG.betMax||200)+' монет, один прогноз на матч. На матчи своей команды ставить нельзя. Монеты только внутренние — их нельзя купить или вывести.'));
+  b.append(el('p','hint','Угадай победителя матча или чемпиона турнира. Коэффициент зависит от силы команд (средний рейтинг): на фаворита — меньше, на андердога — больше. Коэффициент фиксируется в момент прогноза. Ставка от '+(CFG.betMin||10)+' до '+(CFG.betMax||200)+' монет. На матчи своей команды ставить нельзя. Монеты только внутренние — их нельзя купить или вывести.'));
   if(!ME){ const box=el('div','infobox'); box.append(document.createTextNode('Войдите, чтобы делать прогнозы. ')); const g=el('button','btn ghost','Войти'); g.type='button'; g.onclick=openLogin; box.append(g); b.append(box); }
   else { const c=el('div','shop-top'); const d=el('div','stat2'); d.append(el('small',null,'Ваши монеты')); const v=el('b'); v.append(coinIcon(),' '+ME.coins); d.append(v); c.append(d); b.append(c); }
   if(!T.bracket){ b.append(el('p','hint','Прогнозы откроются, когда появится сетка турнира.')); return; }
+  // прогноз на чемпиона
+  const CB=T.champBet; if(CB){ const cb=el('div','champ-b'); cb.append(el('div','sh-h','🏆 Кто выиграет турнир?'));
+    if(CB.mine){ const M=CB.mine, tn=T.teams[M.team]?T.teams[M.team].name:'?'; cb.append(el('p',M.status==='won'?'won':M.status==='lost'?'lost':null, M.status==='won'?'Угадали! «'+tn+'» — чемпион: +'+M.payout+' монет':M.status==='lost'?'«'+tn+'» не стали чемпионами: −'+M.stake:'Ваш прогноз: «'+tn+'» — '+M.stake+' монет × '+String(M.k).replace('.',',')+' = '+Math.round(M.stake*M.k))); }
+    else if(!CB.open) cb.append(el('p','hint','Прогнозы на чемпиона закрыты — турнир уже начался.'));
+    const g=el('div','champ-g'); const inp=el('input'); inp.type='number'; inp.min=CFG.betMin||10; inp.max=CFG.betMax||200; inp.value=50; inp.setAttribute('aria-label','Ставка на чемпиона');
+    T.teams.forEach((tm,i)=>{ const c=el(CB.open&&!CB.mine&&ME?'button':'div','champ-t'+(CB.mine&&CB.mine.team===i?' mine':'')+(T.bracket.champion===i?' win':'')); if(c.tagName==='BUTTON'){ c.type='button'; c.onclick=()=>tCall('placeChampBet',[TOKEN,i,inp.value]); }
+      c.append(el('b',null,tm.name), el('span','k','×'+String(CB.odds[i]).replace('.',',')), el('small',null,'ср. рейтинг '+tm.avg+(CB.pool[i]?' · в пуле '+CB.pool[i]:''))); g.append(c); });
+    if(CB.open&&!CB.mine&&ME){ const r=el('div','ctl'); r.append(el('span','hint','Ставка:'), inp, el('span','hint','— нажмите на команду')); cb.append(r); }
+    cb.append(g); b.append(cb); }
   const open=T.bracket.matches.filter(m=>m.active && m.a!=null && m.b!=null && m.a>=0 && m.b>=0 && m.w==null);
   b.append(el('div','sh-h','Матчи для прогноза ('+open.length+')'));
   if(!open.length) b.append(el('p','hint','Сейчас нет матчей, на которые можно сделать прогноз.'));
   open.forEach(m=>{ const c=el('div','bet');
-    const side=i=>{ const t=el('div','tm'); t.append(el('b',null,T.teams[m[i]].name), el('small',null,'средний рейтинг '+T.teams[m[i]].avg)); return t; };
+    const side=i=>{ const t=el('div','tm'); t.append(el('b',null,T.teams[m[i]].name), el('small',null,'средний рейтинг '+T.teams[m[i]].avg)); if(m.k) t.append(el('span','k','×'+String(m.k[i]).replace('.',','))); return t; };
     c.append(side('a'), el('div','vs','VS'), side('b'));
     c.append(el('div','info',m.id+' · в пуле '+m.pool.a+' / '+m.pool.b+' монет · прогнозов: '+m.pool.n));
     const ctl=el('div','ctl');
-    if(m.my){ ctl.append(el('b',null,'Ваш прогноз: '+T.teams[m[m.my.side]].name+' — '+m.my.stake+' монет')); }
+    if(m.my){ ctl.append(el('b',null,'Ваш прогноз: '+T.teams[m[m.my.side]].name+' — '+m.my.stake+' монет'+(m.my.k?' × '+String(m.my.k).replace('.',',')+' = '+Math.round(m.my.stake*m.my.k):''))); }
     else if(m.locked){ ctl.append(el('span','hint','Прогнозы на этот матч закрыты — матч начался')); }
     else if(ME){ const inp=el('input'); inp.type='number'; inp.min=CFG.betMin||10; inp.max=CFG.betMax||200; inp.value=50; inp.setAttribute('aria-label','Ставка');
-      ['a','b'].forEach(sd=>{ const bt=el('button','sbtn','На «'+T.teams[m[sd]].name+'»'); bt.type='button'; bt.onclick=()=>tCall('placeBet',[TOKEN,m.id,sd,inp.value]); ctl.append(bt); if(sd==='a') ctl.append(inp); }); }
+      ['a','b'].forEach(sd=>{ const bt=el('button','sbtn','На «'+T.teams[m[sd]].name+'»'+(m.k?' ×'+String(m.k[sd]).replace('.',','):'')); bt.type='button'; bt.onclick=()=>tCall('placeBet',[TOKEN,m.id,sd,inp.value]); ctl.append(bt); if(sd==='a') ctl.append(inp); }); }
     c.append(ctl); b.append(c); });
   const mine=T.bracket.matches.filter(m=>m.my);
   if(mine.length){ b.append(el('div','sh-h','Мои прогнозы'));
     mine.forEach(m=>{ const r=el('div','myb'); r.append(el('span',null,m.id+': '+(m.a>=0&&T.teams[m.a]?T.teams[m.a].name:'?')+' — '+(m.b>=0&&T.teams[m.b]?T.teams[m.b].name:'?')));
       const st=m.my.status==='won'?el('span','won','+'+m.my.payout+' ✓'):m.my.status==='lost'?el('span','lost','−'+m.my.stake):el('span',null,m.my.stake+' на «'+T.teams[m[m.my.side]].name+'»'); r.append(st); b.append(r); }); }
+  if(T.forecasters&&T.forecasters.length){ b.append(el('div','sh-h','🔮 Лучшие прогнозисты (за все турниры)')); const L=el('div','fc-l');
+    T.forecasters.forEach((f,i)=>{ const r=el('div','fc'); r.append(el('span','n',String(i+1))); const fz=framed(avatarSvg(f.avatar,'sm'),f.look||{}); r.append(fz||el('span')); r.append(el('b',nickCls(f.look),f.nick), el('small',null,f.w+' из '+f.n+' угадано'), el('span',f.p>=0?'won':'lost',(f.p>0?'+':'')+f.p)); L.append(r); }); b.append(L); }
 }
 
 // ===================== TELEGRAM В КАРТОЧКЕ =====================
@@ -4795,7 +4848,7 @@ function earnPanel(){
   card('Достижения','10–100 разово','Заполните профиль, наберите рейтинг 50/70/90, сыграйте 3/5/10 турниров.',c=>{ const b=el('button','btn ghost go','Мои достижения'); b.type='button'; b.onclick=()=>show('prog'); c.append(b); });
   const tc=CFG.tourCoins||{play:100,third:175,final:250,champion:500};
   card('Турнир','+'+tc.play+' … +'+tc.champion,'Каждому игроку команд: за участие +'+tc.play+(tc.third?', третье место +'+tc.third:'')+', финалистам +'+tc.final+', чемпионам +'+tc.champion+'.');
-  card('Прогнозы','×'+betK()+' ставки','Угадайте победителя матча на вкладке «Прогнозы».');
+  card('Прогнозы','×1,2 … ×12','Угадайте победителя матча или чемпиона турнира на вкладке «Прогнозы». Чем слабее команда, тем выше коэффициент.');
   card('MVP турнира','+'+(CFG.mvpCoins||200),'После турнира игроки голосуют за лучшего — победитель получает монеты и награду в карточку.');
   const rc=CFG.refCoins||[50,25];
   card('Пригласи друга','+'+rc[0]+' вам, +'+rc[1]+' другу','Друг указывает ваш ник при регистрации. Монеты придут, когда его UID проверят и он задаст PIN.',c=>{
@@ -5544,10 +5597,12 @@ function renderProg(){
     (L.rewards||[]).slice().sort((a,c)=>a.lvl-c.lvl).forEach(rw=>{ const got=L.level>=rw.lvl; const c=el('div','tr-it'+(got?' got':' lock')); c.append(el('span','lv','УР. '+rw.lvl));
       const it=SHOPBY[rw.id]||rw; c.append(itemPreview(it), el('span','nm',rw.name), el('small',null,got?'✓ получено — надеть в магазине':SLOT_RU[rw.slot])); tr.append(c); });
     b.append(tr);
-    b.append(el('div','sh-h','Достижения'));
-    const ag=el('div','achs');
-    (ME.ach||[]).forEach(a=>{ const c=el('div','ach'+(a.done?' done':'')); c.append(el('span','ck',a.done?'✓':'')); const t=el('div'); t.append(el('b',null,a.t)); const s=el('small'); s.append(coinIcon(), document.createTextNode('+'+a.coins)); t.append(s); c.append(t); ag.append(c); });
-    b.append(ag);
+    const achBlock=(title,list,hint)=>{ if(!list.length) return; b.append(el('div','sh-h',title+' · '+list.filter(a=>a.done).length+' из '+list.length)); if(hint) b.append(el('p','hint',hint)); const ag=el('div','achs');
+      list.forEach(a=>{ const c=el('div','ach'+(a.done?' done':'')+(a.g?' g':'')); c.append(el('span','ck',a.done?'✓':'')); const t=el('div'); t.append(el('b',null,a.t)); const s=el('small'); s.append(coinIcon(), document.createTextNode('+'+a.coins));
+        if(a.g && !a.done && a.v!=null){ if(a.low){ if(a.v>0) s.append(document.createTextNode(' · сейчас мир #'+a.v)); } else if(a.n>1){ s.append(document.createTextNode(' · '+Math.min(a.v,a.n)+' / '+a.n)); const pg=el('div','ach-pg'); const ii=el('i'); ii.style.width=Math.min(100,Math.round(a.v/a.n*100))+'%'; pg.append(ii); t.append(s,pg); c.append(t); ag.append(c); return; } }
+        t.append(s); c.append(t); ag.append(c); }); b.append(ag); };
+    achBlock('Достижения в Marvel Rivals',(ME.ach||[]).filter(a=>a.g),'По данным rivalsdata: матчи на героях, мировые места, ранг, рост рейтинга. Проверяются после каждого обновления рейтинга, монеты приходят сами.');
+    achBlock('Достижения на сайте',(ME.ach||[]).filter(a=>!a.g));
   }
   const two=el('div','two');
   // подарок
