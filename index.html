@@ -1316,6 +1316,27 @@
   .sbtn:disabled{opacity:.4;cursor:default}
   /* сетка */
   .tab-troph{color:#ffd84a!important}
+  .tab-mrc{color:#ff4fd8!important}
+  .mrc-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 16px}
+  .mrc-top>div{background:var(--field);box-shadow:inset 0 0 0 1px var(--line);padding:10px 12px}.mrc-top small{display:block;color:var(--mut);font-size:12px}.mrc-top b{font-size:20px}
+  .mrc-score b.w{color:#45e88f}.mrc-score b.l{color:#ff6b6b}
+  .mrc-g{display:grid;grid-template-columns:46px minmax(0,1fr) 104px 104px 118px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+  .mrc-g .n{color:var(--mut);font-size:13px}.mrc-g .o{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrc-g .o.tbd{color:var(--mut);font-size:13px}
+  .mrc-g .o small{display:block;color:var(--mut);font-size:12px}
+  .mrc-k{height:42px;border:0;background:var(--field);box-shadow:inset 0 0 0 1px var(--line);color:var(--txt);font:inherit;font-weight:700;cursor:pointer;line-height:1.1}
+  .mrc-k small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+  .mrc-k:hover:not(:disabled){box-shadow:inset 0 0 0 2px #ff4fd8}.mrc-k.sel{box-shadow:inset 0 0 0 2px #29e7ff;background:rgba(41,231,255,.12)}
+  .mrc-k:disabled{cursor:default;color:var(--mut)}.mrc-k.hit{box-shadow:inset 0 0 0 2px #45e88f;color:#45e88f}.mrc-k.my{box-shadow:inset 0 0 0 2px #29e7ff}
+  .mrc-s{font-size:12px;padding:4px 6px;text-align:center}.mrc-s.open{color:#29e7ff;box-shadow:inset 0 0 0 1px #29e7ff}.mrc-s.live{color:#ffd84a;box-shadow:inset 0 0 0 1px #ffd84a;animation:mrcBl 1.4s infinite}@keyframes mrcBl{50%{opacity:.55}}
+  .mrc-s.win{color:#1a0a24;background:#45e88f}.mrc-s.lose{color:#fff;background:#ff4f7a}.mrc-s.off{color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+  .mrc-my{grid-column:2/-1;font-size:13px;color:#29e7ff;margin-top:-4px}.mrc-my .won{color:#45e88f}.mrc-my .lost{color:#ff6b6b}
+  .mrc-head{display:grid;grid-template-columns:46px minmax(0,1fr) 104px 104px 118px;gap:8px;font-size:12px;color:var(--mut)}
+  .mrc-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.mrc-tot .mrc-k{height:52px}
+  .mrc-slip{position:sticky;bottom:10px;margin-top:16px;padding:12px 14px;background:var(--card,#140a24);box-shadow:inset 0 0 0 2px #29e7ff,0 6px 24px rgba(0,0,0,.5);z-index:5}
+  .mrc-slip .mrc-c{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.mrc-slip .mrc-c input{width:110px!important;flex:0 0 110px}.mrc-slip .mrc-q{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mrc-slip .mrc-q button{padding:6px 12px}
+  .mrc-adm .mrc-ag{display:grid;grid-template-columns:34px minmax(120px,1fr) 70px 70px 400px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+  .mrc-adm .mrc-ag input{min-width:0;width:100%}.mrc-adm .adm-row input{width:auto!important;max-width:200px;flex:0 1 auto}.mrc-adm .adm-row input[type=number],.mrc-adm .mrc-tk input{max-width:72px}.mrc-adm .mrc-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.mrc-adm .mrc-tk label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.mrc-adm .mrc-ag .b{display:flex;gap:4px;flex-wrap:wrap}.mrc-adm .mrc-ag .b button{padding:6px 8px;font-size:12px}
+  @media(max-width:640px){.mrc-g,.mrc-head{grid-template-columns:34px minmax(0,1fr) 76px 76px}.mrc-g .mrc-s{grid-column:2/-1;justify-self:start}.mrc-head span:last-child{display:none}.mrc-adm .mrc-ag{grid-template-columns:34px 1fr 60px 60px}.mrc-adm .mrc-ag .b{grid-column:1/-1}}
   .feed{margin:0 0 16px;padding:10px 14px;background:var(--panel);border:1px solid var(--line)}
   .feed-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}.feed-h b{font:10px 'Press Start 2P',monospace;color:var(--acc2)}
   .feed-more{margin-left:auto;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:12px var(--fb)}
@@ -2416,6 +2437,7 @@
     <button class="tab" data-t="shop">Магазин</button>
     <button class="tab" data-t="prog">Прогресс</button>
     <button class="tab" data-t="tour" id="tabTour">Турнир</button>
+    <button class="tab tab-mrc hidden" data-t="mrc" id="mrcTab">Прогнозы MRC</button>
     <button class="tab tab-troph" data-t="troph">Трофеи</button>
     <button class="tab t-slot" data-t="slot"><span>CasiNight</span></button>
     <button class="tab" data-t="games">Мини-игры</button>
@@ -2529,6 +2551,7 @@
   <section id="troph" class="card hidden"><div id="trophBody">Загрузка…</div></section>
   <section id="guides" class="card hidden"><div class="gd-sub" id="gdSub"></div><div id="gdBody">Загрузка…</div></section>
   <section id="bets" class="card hidden"><div class="subnav subt tour-sub"><button type="button" class="tab" data-t="tour">Турнир</button><button type="button" class="tab" data-t="bracket">Сетка</button><button type="button" class="tab" data-t="bets">Прогнозы</button><button type="button" class="tab" data-t="past">Прошедшие турниры</button></div><div id="betsBody">Загрузка…</div></section>
+  <section id="mrc" class="card hidden"><div id="mrcBody">Загрузка…</div></section>
   <section id="past" class="card hidden"><div class="subnav subt tour-sub"><button type="button" class="tab" data-t="tour">Турнир</button><button type="button" class="tab" data-t="bracket">Сетка</button><button type="button" class="tab" data-t="bets">Прогнозы</button><button type="button" class="tab" data-t="past">Прошедшие турниры</button></div><div id="pastBody"></div></section>
   <section id="admin" class="card hidden"><div id="adminBody">Загрузка…</div></section>
 
@@ -2630,7 +2653,7 @@ let CUR_TAB='list';
 function show(t){
   if(typeof statHit==='function') setTimeout(()=>statHit(t),0);
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
-  ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','guides','bets','past','admin'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
+  ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','guides','bets','past','admin','mrc'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
   if(t==='bracket'||t==='bets'||t==='past') $('#tabTour').classList.add('on');
   if(t==='past') loadPast();
   CUR_TAB=t;
@@ -2644,6 +2667,7 @@ function show(t){
   if(t==='admin') loadAdmin();
   if(t==='troph') loadTroph();
   if(t==='guides') loadGuides();
+  if(t==='mrc') loadMrc();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
 setTimeout(()=>{ try{ loadRaid(); wrapEntry(); }catch(e){} },900);
@@ -4059,6 +4083,101 @@ function renderBets(){
     T.forecasters.forEach((f,i)=>{ const r=el('div','fc'); r.append(el('span','n',String(i+1))); const fz=framed(avatarSvg(f.avatar,'sm'),f.look||{}); r.append(fz||el('span')); r.append(el('b',nickCls(f.look),f.nick), el('small',null,f.w+' из '+f.n+' угадано'), el('span',f.p>=0?'won':'lost',(f.p>0?'+':'')+f.p)); L.append(r); }); b.append(L); }
 }
 
+// ===================== ПРОГНОЗЫ MRC =====================
+let MRCD=null, MRC_PICK=null, MRC_T=null;
+function mrcTabInit(){ const m=CFG&&CFG.mrc, t=$('#mrcTab'); if(!t) return; t.classList.toggle('hidden',!(m&&m.on)); if(m&&m.team) t.textContent='Прогнозы MRC '+m.team; }
+mrcTabInit();
+const kf=k=>Number(k).toFixed(2).replace('.',',');
+function loadMrc(){ clearTimeout(MRC_T); google.script.run.withSuccessHandler(r=>{ MRCD=r; renderMrc(); MRC_T=setTimeout(()=>{ if(CUR_TAB==='mrc'&&!document.hidden&&!MRC_PICK) loadMrc(); },30000); }).withFailureHandler(e=>{ $('#mrcBody').textContent=e.message||String(e); }).getMrc(TOKEN||''); }
+function mrcBet(gid,side,stake,btn){ if(btn){ btn.disabled=true; btn.textContent='Ставлю…'; }
+  google.script.run.withSuccessHandler(r=>{ MRCD=r; MRC_PICK=null; renderMrc(); refreshMe&&refreshMe(); toast('Ставка принята'); }).withFailureHandler(e=>{ toast(e.message||String(e)); if(btn){ btn.disabled=false; btn.textContent='Поставить'; } }).placeMrcBet(TOKEN,gid,side,stake); }
+const MRC_ST={open:'Приём ставок',live:'Идёт игра',win:'Победа',lose:'Поражение',off:'Отменена'};
+function renderMrc(){
+  const b=$('#mrcBody'); b.replaceChildren(); const D=MRCD; if(!D){ b.textContent='Загрузка…'; return; }
+  if(!D.on&&!(ME&&ME.isAdmin)){ b.append(el('p','hint','Прогнозы MRC сейчас закрыты.')); return; }
+  if(!D.games){ b.append(el('p','hint','Событие ещё не создано — это делается в панели организатора.')); return; }
+  b.append(el('h2','pc-name',D.team+' на '+D.name));
+  b.append(el('p','hint','Наша команда '+D.team+' играет в официальном турнире Marvel Rivals Championship (MRC). Здесь — прогнозы на её игры за монеты сайта.'));
+  b.append(el('p','hint','Угадай исход каждой игры нашей команды. Коэффициент фиксируется в момент ставки, выигрыш = ставка × коэффициент. Ставки на игру закрываются, когда она началась. Одна ставка на каждую игру, от '+D.min+' до '+D.max+' монет.'));
+  if(!D.on) b.append(el('p','err','Вкладка скрыта от игроков — включите её в панели организатора.'));
+  const top=el('div','mrc-top');
+  const box=(l,v,cls)=>{ const d=el('div',cls); d.append(el('small',null,l)); if(v instanceof Node) d.append(v); else d.append(el('b',null,v)); return d; };
+  const sc=el('b'); sc.append(el('b','w',String(D.score.w)),document.createTextNode(' – '),el('b','l',String(D.score.l)));
+  top.append(box('Счёт '+D.team,sc,'mrc-score'), box('В банке ставок',String(D.bank)), box('Сделали ставки',D.people+' '+plural(D.people,'игрок','игрока','игроков')));
+  if(ME&&D.coins!=null){ const v=el('b'); v.append(coinIcon(),' '+D.coins); top.append(box('Ваши монеты',v)); }
+  b.append(top);
+  if(!ME){ const bx=el('div','infobox'); bx.append(document.createTextNode('Войдите, чтобы делать ставки. ')); const g=el('button','btn ghost','Войти'); g.type='button'; g.onclick=openLogin; bx.append(g); b.append(bx); }
+  // итог квалификации
+  const T=D.tot; b.append(el('div','sh-h','🎯 Сколько игр выиграет '+D.team+' в квалификации'));
+  if(T.res) b.append(el('p','hint','Итог: '+T.res.wins+' '+plural(T.res.wins,'победа','победы','побед')+'.'));
+  else if(!T.open) b.append(el('p','hint','Приём ставок на итог закрыт — квалификация уже началась.'));
+  const tg=el('div','mrc-tot');
+  T.opts.forEach((o,i)=>{ const my=T.my&&T.my.side===String(i), hit=T.res&&T.res.opt===i, sel=MRC_PICK&&MRC_PICK.g==='TOT'&&MRC_PICK.s===String(i);
+    const k=el('button','mrc-k'+(sel?' sel':'')+(my?' my':'')+(hit?' hit':'')); k.type='button'; k.append(el('small',null,o.t),document.createTextNode('×'+kf(o.k)));
+    k.disabled=!T.open||!ME||!!T.my; k.onclick=()=>{ MRC_PICK={g:'TOT',s:String(i),k:o.k,t:'Итог: '+o.t}; renderMrc(); }; tg.append(k); });
+  b.append(tg);
+  if(T.my){ const o=T.opts[Number(T.my.side)]; b.append(el('p','mrc-my',T.my.status==='won'?'Угадали: +'+T.my.pay+' монет':T.my.status==='lost'?'Не угадали: −'+T.my.stake:'Ваш прогноз: '+(o?o.t:'?')+' — '+T.my.stake+' × '+kf(T.my.k)+' = '+Math.round(T.my.stake*T.my.k))); }
+  // игры по этапам
+  let stage='';
+  D.games.forEach(g=>{
+    if(g.stage!==stage){ stage=g.stage; b.append(el('div','sh-h','🎮 '+stage)); const h=el('div','mrc-head'); ['Игра','Соперник','Победа '+D.team,'Победа соперника','Статус'].forEach(t=>h.append(el('span',null,t))); b.append(h); }
+    const r=el('div','mrc-g'); r.append(el('span','n','№'+g.id.slice(1)));
+    const o=el('span','o'+(g.opp?'':' tbd'),g.opp||'Соперник станет известен'); if(g.pool.n) o.append(el('small',null,'ставок: '+g.pool.n+' · в пуле '+(g.pool.w+g.pool.l))); r.append(o);
+    ['w','l'].forEach(sd=>{ const my=g.my&&g.my.side===sd, hit=(g.s==='win'&&sd==='w')||(g.s==='lose'&&sd==='l'), sel=MRC_PICK&&MRC_PICK.g===g.id&&MRC_PICK.s===sd;
+      const k=el('button','mrc-k'+(sel?' sel':'')+(my?' my':'')+(hit?' hit':'')); k.type='button'; k.textContent='×'+kf(g.k[sd]);
+      k.disabled=g.s!=='open'||!g.opp||!ME||!!g.my; k.setAttribute('aria-label',(sd==='w'?'Победа '+D.team:'Победа соперника')+' ×'+kf(g.k[sd]));
+      k.onclick=()=>{ MRC_PICK={g:g.id,s:sd,k:g.k[sd],t:'Игра '+g.id.slice(1)+': '+(sd==='w'?'победа '+D.team:'победа '+(g.opp||'соперника'))}; renderMrc(); }; r.append(k); });
+    r.append(el('span','mrc-s '+(g.s==='open'&&!g.opp?'off':g.s),g.s==='open'&&!g.opp?'Ждём соперника':(MRC_ST[g.s]||g.s)));
+    if(g.my){ const m=el('div','mrc-my'); const who=g.my.side==='w'?D.team:(g.opp||'соперник');
+      if(g.my.status==='won') m.append(el('span','won','Ваш прогноз на «'+who+'» сыграл: +'+g.my.pay+' монет'));
+      else if(g.my.status==='lost') m.append(el('span','lost','Ваш прогноз на «'+who+'» не сыграл: −'+g.my.stake));
+      else if(g.my.status==='void') m.append(document.createTextNode('Игра отменена — ставка '+g.my.stake+' возвращена'));
+      else m.append(document.createTextNode('Ваш прогноз: «'+who+'» — '+g.my.stake+' × '+kf(g.my.k)+' = '+Math.round(g.my.stake*g.my.k)+' при выигрыше'));
+      r.append(m); }
+    b.append(r); });
+  // купон
+  if(MRC_PICK&&ME){ const P=MRC_PICK, sl=el('div','mrc-slip'); sl.append(el('b',null,P.t+' · ×'+kf(P.k)));
+    const c=el('div','mrc-c'), inp=el('input'); inp.type='number'; inp.min=D.min; inp.max=D.max; inp.step=10; inp.value=Math.min(D.max,Math.max(D.min,100)); inp.setAttribute('aria-label','Сумма ставки');
+    const out=el('span','hint'), err=el('div','err'); const upd=()=>{ const v=Math.floor(+inp.value||0); out.textContent='Выигрыш: '+Math.round(v*P.k)+' монет'; err.textContent=''; }; inp.oninput=upd; upd();
+    const q=el('div','mrc-q'); [50,100,250,500].forEach(v=>{ const x=el('button','sbtn alt',String(v)); x.type='button'; x.onclick=()=>{ inp.value=v; upd(); }; q.append(x); });
+    const go=el('button','sbtn','Поставить'); go.type='button'; go.onclick=()=>{ const v=Math.floor(+inp.value||0); if(v<D.min||v>D.max){ err.textContent='Ставка — от '+D.min+' до '+D.max+' монет'; return; } if(D.coins!=null&&v>D.coins){ err.textContent='Не хватает монет: у вас '+D.coins; return; } mrcBet(P.g,P.s,v,go); };
+    const cancel=el('button','sbtn alt','Отмена'); cancel.type='button'; cancel.onclick=()=>{ MRC_PICK=null; renderMrc(); };
+    c.append(inp,go,cancel,out); sl.append(q,c,err); b.append(sl); }
+  if(D.top&&D.top.length){ b.append(el('div','sh-h','🔮 Лучшие прогнозисты MRC')); const L=el('div','fc-l');
+    D.top.forEach((f,i)=>{ const r=el('div','fc'); r.append(el('span','n',String(i+1))); const fz=framed(avatarSvg(f.avatar,'sm'),f.look||{}); r.append(fz||el('span')); r.append(el('b',nickCls(f.look),f.nick), el('small',null,f.w+' из '+f.n+' угадано'), el('span',f.p>=0?'won':'lost',(f.p>0?'+':'')+f.p)); r.onclick=()=>openCard(f.uid); L.append(r); }); b.append(L); }
+}
+// панель организатора
+let MRCA=null;
+function mrcSec(){
+  const s=el('div','adm-sec mrc-adm'); s.append(el('h3',null,'Прогнозы MRC: наша команда в официальном турнире Marvel Rivals'));
+  s.append(el('p','hint','Marvel Rivals Championship проводит сама игра, а здесь — только наши прогнозы на матчи команды. Впишите соперника, когда он станет известен, — на игру откроются ставки. «Старт» закрывает приём ставок, «Победа»/«Поражение» сразу выплачивает выигрыши (ошиблись — нажмите другой результат или «Отменить результат»). «Отменить игру» возвращает все ставки. Итог квалификации рассчитывается сам после последней игры.'));
+  const body=el('div'); s.append(body);
+  const call=(a,p,cb)=>google.script.run.withSuccessHandler(r=>{ MRCA=r; MRCD=r; mrcTabSet(r); draw(); cb&&cb(); }).withFailureHandler(e=>{ toast(e.message||String(e)); draw(); }).adminMrc(TOKEN,a,p||{});
+  const draw=()=>{ body.replaceChildren(); const D=MRCA; if(!D){ body.textContent='Загрузка…'; return; }
+    if(!D.games){ const r=el('div','adm-row'); const nm=el('input'); nm.value='Marvel Rivals Championship — квалификация'; nm.placeholder='Название'; const tm=el('input'); tm.value='GAVNO'; tm.placeholder='Команда'; tm.style.width='110px'; const n=el('input'); n.type='number'; n.value=10; n.style.width='70px';
+      const go=el('button','sbtn','Создать'); go.type='button'; go.onclick=()=>call('create',{name:nm.value,team:tm.value,n:n.value}); r.append(nm,tm,n,el('span','hint','игр'),go); body.append(r); return; }
+    const r0=el('div','adm-row'); r0.append(el('b',null,D.team+' — '+D.name+' · счёт '+D.score.w+':'+D.score.l+' · банк '+D.bank));
+    const tg=el('button','sbtn'+(D.on?' alt':''),D.on?'Скрыть вкладку':'Показать вкладку'); tg.type='button'; tg.onclick=()=>call('toggle'); r0.append(tg); body.append(r0);
+    D.games.forEach(g=>{ const r=el('div','mrc-ag'); r.append(el('span','hint',g.id));
+      const o=el('input'); o.value=g.opp||''; o.placeholder='Соперник'; const w=el('input'); w.value=g.base.w; w.title='Коэф. на победу '+D.team; const l=el('input'); l.value=g.base.l; l.title='Коэф. на соперника';
+      const save=()=>call('game',{id:g.id,opp:o.value,w:w.value,l:l.value}); [o,w,l].forEach(x=>x.onchange=save);
+      const bx=el('div','b'); const B=(t,a,p,cls)=>{ const x=el('button','sbtn'+(cls?' '+cls:''),t); x.type='button'; x.onclick=()=>{ x.disabled=true; call(a,Object.assign({id:g.id},p||{})); }; bx.append(x); };
+      bx.append(el('span','mrc-s '+g.s,MRC_ST[g.s]+(g.pool.n?' · '+g.pool.n:'')));
+      if(g.s==='open') B('Старт','live',null,'alt');
+      if(g.s==='live') B('Открыть снова','reopen',null,'alt');
+      if(g.s==='open'||g.s==='live'){ B('Победа','result',{r:'win'}); B('Поражение','result',{r:'lose'},'alt'); B('Отменить игру','cancel',null,'alt'); }
+      if(g.s==='win'||g.s==='lose'){ B(g.s==='win'?'→ Поражение':'→ Победа','result',{r:g.s==='win'?'lose':'win'},'alt'); B('Отменить результат','undo',null,'alt'); }
+      r.append(o,w,l,bx); body.append(r); });
+    const ra=el('div','adm-row'); const n=el('input'); n.type='number'; n.value=3; n.style.width='60px'; const stg=el('input'); stg.value='Плей-офф'; stg.style.width='140px';
+    const add=el('button','sbtn alt','Добавить игры'); add.type='button'; add.onclick=()=>call('add',{n:n.value,stage:stg.value}); ra.append(el('span','hint','Продолжение:'),n,stg,add); body.append(ra);
+    const rt=el('div','mrc-tk'); rt.append(el('span','hint','Коэф. на итог:')); const ins=D.tot.opts.map(o=>{ const x=el('input'); x.value=o.base; x.setAttribute('aria-label',o.t); const lb=el('label'); lb.append(document.createTextNode(o.t),x); rt.append(lb); return x; });
+    const sv=el('button','sbtn alt','Сохранить'); sv.type='button'; sv.onclick=()=>call('tot',{k:ins.map(x=>x.value)}); rt.append(sv); body.append(rt);
+    const rn=el('div','adm-row'); const re=el('button','sbtn alt','Новое событие (заново)'); re.type='button'; re.onclick=()=>{ MRCA={on:false}; draw(); }; rn.append(re); body.append(rn);
+  };
+  draw(); google.script.run.withSuccessHandler(r=>{ MRCA=r; draw(); }).withFailureHandler(()=>{}).getMrc(TOKEN); return s;
+}
+function mrcTabSet(r){ const t=$('#mrcTab'); if(!t) return; t.classList.toggle('hidden',!r.on); if(r.team) t.textContent='Прогнозы MRC '+r.team; }
+
 // ===================== TELEGRAM В КАРТОЧКЕ =====================
 var TGI=null, TG_POLL=null;
 function loadTg(){ google.script.run.withSuccessHandler(r=>{ TGI=r.tg; renderTg(); }).withFailureHandler(()=>{}).getMyCard(TOKEN); }
@@ -4366,6 +4485,7 @@ function renderAdmin(){
   b.append(s);
   if(ORG) b.append(vestnikSec());
   if(ORG) b.append(snapSec());
+  if(ORG) b.append(mrcSec());
   // обновление рейтинга: закладка
   s=el('div','adm-sec'); s.append(el('h3',null,'Обновить рейтинг сейчас'));
   s.append(el('p','hint','Перетащите кнопку ниже на панель закладок браузера (один раз; старую закладку замените этой — в ней появились персонажи). Чтобы обновить всё: откройте rivalsdata.com и нажмите закладку. Внизу справа будет видно ход: 1) рейтинги игроков, 2) персонажи и мировые места, 3) история рейтинга и герои недели. Займёт 2–4 минуты, вкладку не закрывайте. Закладка работает только у вас — в ней ваш вход организатора.'));
@@ -4472,7 +4592,7 @@ function renderAdmin(){
   b.append(s);
   segTabs(b,'admin',[['tour','Турнир'],['coins','Монеты'],['mod','Модерация'],['content','Контент'],['site','Сайт'],['other','Ещё']],n=>{
     if(!n.classList.contains('adm-sec')) return n.tagName==='H2'||n.classList.contains('hint')?'':null; const t=(n.querySelector('h3')||{}).textContent||'';
-    return /^Турнир/.test(t)?'tour':/^Монеты/.test(t)?'coins':/внимания|^Чат|титулы/.test(t)?'mod':/^Трофеи|^События|^Объявление|Вестник/.test(t)?'content':/рейтинг|Помощники|Статистика|Быстрая загрузка/.test(t)?'site':'other'; });
+    return /^Турнир|^Прогнозы MRC/.test(t)?'tour':/^Монеты/.test(t)?'coins':/внимания|^Чат|титулы/.test(t)?'mod':/^Трофеи|^События|^Объявление|Вестник/.test(t)?'content':/рейтинг|Помощники|Статистика|Быстрая загрузка/.test(t)?'site':'other'; });
 }
 
 // --- таблица игроков
