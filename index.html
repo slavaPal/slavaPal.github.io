@@ -552,8 +552,11 @@
   .ttl.tt-title-custom{display:table;padding:2px 8px;color:#1b0626!important;background:linear-gradient(90deg,#fff3b0,#ffd84a,#fff3b0);background-size:200% 100%;animation:rb 3s linear infinite;box-shadow:0 0 10px rgba(255,216,74,.5)}
   /* звёзды прокачки */
   .fr.st2{outline:2px solid rgba(255,255,255,.75);outline-offset:2px}
-  .fr.st3{outline:2px solid #ffd84a;outline-offset:2px;animation:st3 1.6s ease-in-out infinite}
-  @keyframes st3{50%{outline-color:#fff3b0;filter:drop-shadow(0 0 8px #ffd84a)}}
+  /* ★3: пульс — на отдельном слое, чтобы не сбивать собственную анимацию рамки (сияние, перелив и т.п.) */
+  .fr.st3{outline:2px solid #ffd84a;outline-offset:2px}
+  .fr.st3::after{content:'';position:absolute;inset:-4px;pointer-events:none;box-shadow:0 0 0 2px #ffd84a;animation:st3 1.6s ease-in-out infinite}
+  @keyframes st3{50%{box-shadow:0 0 0 2px #fff3b0,0 0 10px 2px #ffd84a}}
+  @media (prefers-reduced-motion:reduce){.fr.st3::after{animation:none}}
   svg.pet.st2,svg.hat.st2{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px rgba(255,255,255,.6))}
   svg.pet.st3,svg.hat.st3{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 6px #ffd84a)}
   .nst2{filter:drop-shadow(0 0 4px rgba(255,255,255,.55))}.nst3{filter:drop-shadow(0 0 3px #ffd84a) drop-shadow(0 0 8px rgba(255,216,74,.7))}
@@ -1837,7 +1840,7 @@
   .amb-name{position:absolute;left:50%;top:-18px;transform:translateX(-50%);white-space:nowrap;font:8px/1 'Press Start 2P',monospace;color:#fff;background:#b3121f;padding:3px 5px;box-shadow:0 2px 0 #5a0a10}
   .boost{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);white-space:nowrap;font:600 11px/1 var(--fb);color:#03040a;background:#ffd84a;padding:3px 6px;border-radius:6px;pointer-events:none}
   .boost::after{content:'';position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:#ffd84a}
-  .hsx .hs-nick{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:600 10px/1 var(--fb);color:#fff;background:rgba(0,0,0,.6);padding:2px 4px;pointer-events:none}
+  .hsx .hs-nick{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font:600 12px/1 var(--fb);color:#fff;background:rgba(0,0,0,.6);padding:2px 4px;pointer-events:none}
   .hsx svg,.hsx .ava{width:100%!important;height:100%!important;display:block}
   .cart-pct{position:absolute;left:10px;top:10px;font:12px 'Press Start 2P',monospace;color:#29e7ff}
   .cart-road.burn{box-shadow:inset 0 0 0 3px #ff3b30}.cart-road.burn .cart-pct{color:#ff3b30}.cart-road.burn .cart-fill{background:#ff3b30;box-shadow:0 0 10px #ff3b30}
@@ -3528,6 +3531,7 @@ function snapSec(){
     if(V.push) li(!V.err,'Последняя выкладка: '+fmt(V.push)+(V.ok&&V.ok!==V.push?' · проверка: '+fmt(V.ok):''));
     if(V.err) li(false,'Ошибка '+fmt(V.errT)+': '+V.err);
     const age=window.__snapAge&&window.__snapAge(); li(age!=null, age!=null?'Эта страница загрузилась из снимка ('+Math.round(age/60)+' мин назад)':'Эта страница загрузилась напрямую с Google');
+    if(V.props){ const kb=Math.round(V.props.bytes/1024), pc=Math.round(V.props.bytes/V.props.max*100); li(pc<80,'Хранилище скрипта (свойства): '+kb+' КБ из 500 — '+pc+'%'+(pc>=80?' · почти заполнено, напишите разработчику':'')); }
     body.append(st);
     const r=el('div','adm-row');
     const on=el('button','sbtn',V.on?'Выключить':'Включить снимки'); on.type='button'; on.onclick=()=>{ on.disabled=true; on.textContent='Подождите…'; go(V.on?'off':'on'); };
@@ -4139,7 +4143,7 @@ function renderMrc(){
   if(MRC_PICK&&ME){ const P=MRC_PICK, sl=el('div','mrc-slip'); sl.append(el('b',null,P.t+' · ×'+kf(P.k)));
     const c=el('div','mrc-c'), inp=el('input'); inp.type='number'; inp.min=D.min; inp.max=D.max; inp.step=10; inp.value=Math.min(D.max,Math.max(D.min,100)); inp.setAttribute('aria-label','Сумма ставки');
     const out=el('span','hint'), err=el('div','err'); const upd=()=>{ const v=Math.floor(+inp.value||0); out.textContent='Выигрыш: '+Math.round(v*P.k)+' монет'; err.textContent=''; }; inp.oninput=upd; upd();
-    const q=el('div','mrc-q'); [50,100,250,500].forEach(v=>{ const x=el('button','sbtn alt',String(v)); x.type='button'; x.onclick=()=>{ inp.value=v; upd(); }; q.append(x); });
+    const q=el('div','mrc-q'); [100,250,500,1000].forEach(v=>{ const x=el('button','sbtn alt',String(v)); x.type='button'; x.onclick=()=>{ inp.value=v; upd(); }; q.append(x); });
     const go=el('button','sbtn','Поставить'); go.type='button'; go.onclick=()=>{ const v=Math.floor(+inp.value||0); if(v<D.min||v>D.max){ err.textContent='Ставка — от '+D.min+' до '+D.max+' монет'; return; } if(D.coins!=null&&v>D.coins){ err.textContent='Не хватает монет: у вас '+D.coins; return; } mrcBet(P.g,P.s,v,go); };
     const cancel=el('button','sbtn alt','Отмена'); cancel.type='button'; cancel.onclick=()=>{ MRC_PICK=null; renderMrc(); };
     c.append(inp,go,cancel,out); sl.append(q,c,err); b.append(sl); }
@@ -5581,11 +5585,13 @@ function renderMines(){
 }
 function minesDo(a,i){ if(CAS.mnBusy) return; CAS.mnBusy=true; if(a==='start'){ CAS.mnOut=''; CAS.mnCls=''; }
   const args=a==='start'?[CAS.mnBet||10,CAS.mnM||5]:a==='open'?[i]:[];
-  google.script.run.withSuccessHandler(v=>{ CAS.mnBusy=false; if(v&&v.gone){ renderMines(); return; } CAS.mn=v; if(v.coins!=null) casDone(v,'mines');
+  google.script.run.withSuccessHandler(v=>{ CAS.mnBusy=false; if(v&&v.gone){ CAS.mn=null; CAS.mnOut='Эта партия уже закончена — начните новую'; CAS.mnCls=''; renderMines(); try{ refreshMe&&refreshMe(); }catch(e){} return; } CAS.mn=v; if(v.coins!=null) casDone(v,'mines');
     if(v.done){ if(v.boom!=null){ CAS.mnOut='Мактрахер! Ставка сгорела'; CAS.mnCls='lose'; } else { CAS.mnOut='Забрал '+fmtX(v.mult)+' — +'+v.win; CAS.mnCls='win'; } }
     else CAS.mnOut='';
     renderMines(); if(v.done&&v.win) casWinFx($('#casBody .cas-out'),v.win,v.mult>=5); })
-    .withFailureHandler(casFail('mn',renderMines)).playMines(TOKEN,a,...args); }
+    .withFailureHandler(e=>{ casFail('mn',renderMines)(e); minesSync(); }).playMines(TOKEN,a,...args); }
+// связь оборвалась — спрашиваем сервер, что с партией на самом деле, и обновляем монеты
+function minesSync(){ google.script.run.withSuccessHandler(v=>{ CAS.mn=v||null; if(v&&!v.done) CAS.mnOut='Партия продолжается — открывайте плитки'; if(CAS.sub==='mines') renderMines(); try{ refreshMe&&refreshMe(); }catch(e){} }).withFailureHandler(()=>{}).playMines(TOKEN,'state'); }
 
 // ---------- 🔻 Плинко ----------
 const PL_RANKS=[['ETERNITY','#ff4f4f'],['GRANDMASTER','#b06bff'],['PLATINUM','#6fe3d0'],['SILVER','#c0c8d8'],['BRONZE','#c4834a'],['GOLD','#ffcc33'],['DIAMOND','#6fb8ff'],['CELESTIAL','#ff7ad9'],['ONE ABOVE ALL','#ffffff']];
@@ -6026,8 +6032,8 @@ function gHead(){
   const N=8, times=[]; let t0=0, tgt=null, armed=false, over=false, tm=null;
   const upd=()=>{ const avg=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):0; S.hud.replaceChildren(document.createTextNode('Мишень '+Math.min(times.length+1,N)+'/'+N+' · Среднее '), el('b',null,(avg||'—')+(avg?' мс':''))); };
   const next=()=>{ if(over) return; armed=false; if(tgt){ tgt.remove(); tgt=null; } tm=setTimeout(()=>{ if(over) return;
-      const W=f.clientWidth, H=f.clientHeight, s=W<500?34:40; tgt=el('button','tgt hsx'); tgt.type='button'; tgt.setAttribute('aria-label','Мишень');
-      const s2=s+10; tgt.style.cssText='left:'+Math.round(W*0.08+Math.random()*(W*0.84-s2))+'px;top:'+Math.round(H*0.14+Math.random()*(H*0.66-s2))+'px;width:'+s2+'px;height:'+s2+'px;color:#ff4f7a';
+      const W=f.clientWidth, H=f.clientHeight, s=W<500?54:70; tgt=el('button','tgt hsx'); tgt.type='button'; tgt.setAttribute('aria-label','Мишень');
+      const s2=s+10; tgt.style.cssText='left:'+Math.round(W*0.08+Math.random()*(W*0.84-s2))+'px;top:'+Math.round(H*0.08+Math.random()*Math.max(10,H*0.74-s2-16))+'px;width:'+s2+'px;height:'+s2+'px;color:#ff4f7a';
       const pp=(ALL||[]).filter(x=>x.avatar&&/[1-9a-d]/.test(x.avatar)); const who=pp.length?pp[Math.floor(Math.random()*pp.length)]:null;
       const av=who?avatarSvg(who.avatar,'sm'):null; tgt.append(av||pxSvg([{h:'#3a1f0e',s:'#f2c29b',k:'#06070d',t:'#ff4f7a'},['.hhhh.','hhhhhh','skssks','ssssss','.tttt.','tttttt']])); tgt.append(el('span','hs-nick',who?who.nick:'новичок')); tgt.setAttribute('aria-label',who?who.nick:'Игрок');
       tgt.onpointerdown=e=>{ e.stopPropagation(); hit(); }; f.append(tgt); t0=performance.now(); armed=true; }, 700+Math.random()*1600); };
