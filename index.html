@@ -1320,6 +1320,45 @@
   /* сетка */
   .tab-troph{color:#ffd84a!important}
   .tab-mrc{color:#ff4fd8!important}
+
+  /* ===== мобильная навигация: верхняя шапка, нижнее меню, боковое меню ===== */
+  .mtop,.mbar,.mdrw,.mdrw-bg{display:none}
+  @media(max-width:760px){
+    body.mnav .wrap>.tabs{display:none}
+    body.mnav{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+    body.mnav .chatfab{bottom:calc(84px + env(safe-area-inset-bottom));right:12px}
+    .mtop{display:flex;position:sticky;top:0;z-index:160;align-items:center;gap:8px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+    .mtop .mb{width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--field);border:0;box-shadow:inset 0 0 0 2px var(--line);color:var(--txt);cursor:pointer}
+    .mtop .mb svg{width:22px;height:22px}
+    .mtop .lg{font:10px/1.2 'Press Start 2P',monospace;color:var(--txt);letter-spacing:.02em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mtop .lg b{color:#ff4fd8;font-weight:400}
+    .mtop .mc{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;background:var(--field);box-shadow:inset 0 0 0 2px #ffd84a55;border:0;color:var(--txt);font:700 15px var(--fb,inherit);cursor:pointer}
+    .mtop .mc svg{width:18px;height:18px}
+    .mtop .mav{width:40px;height:40px;flex:none;border:0;padding:0;background:var(--field);box-shadow:inset 0 0 0 2px #29e7ff;cursor:pointer;display:grid;place-items:center;overflow:hidden}
+    .mtop .mav svg,.mtop .mav .ava{width:34px!important;height:34px!important}
+    .mbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:170;height:62px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line),0 8px 30px rgba(0,0,0,.55)}
+    .mbar button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 11px/1 var(--fb,inherit);cursor:pointer;position:relative}
+    .mbar button svg{width:22px;height:22px}
+    .mbar button.on{color:var(--txt)}.mbar button.on::before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;background:#ff4fd8}
+    .mbar .mid i{width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd84a,#ff8a1e);box-shadow:0 0 0 3px var(--panel),0 0 16px rgba(255,216,74,.55)}
+    .mbar .mid i svg{width:26px;height:26px}.mbar .mid{color:#ffd84a}
+    .mbar .dot{position:absolute;top:8px;left:calc(50% + 6px);width:8px;height:8px;background:#ff4f7a;box-shadow:0 0 0 2px var(--panel)}
+    .mdrw-bg{display:block;position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+    .mdrw{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;width:min(86vw,340px);z-index:190;background:var(--panel);box-shadow:inset -2px 0 0 var(--line);transform:translateX(-102%);transition:transform .22s ease;overflow-y:auto;padding:14px 12px calc(90px + env(safe-area-inset-bottom))}
+    body.mdrw-on .mdrw{transform:none}body.mdrw-on .mdrw-bg{opacity:1;pointer-events:auto}body.mdrw-on{overflow:hidden}
+    .mdrw .dh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.mdrw .dh b{font:11px/1.3 'Press Start 2P',monospace;flex:1}
+    .mdrw .dx{width:38px;height:38px;border:0;background:var(--field);box-shadow:inset 0 0 0 2px var(--line);color:var(--txt);font-size:20px;cursor:pointer}
+    .mdrw .me{display:flex;align-items:center;gap:10px;padding:10px;background:var(--field);box-shadow:inset 0 0 0 2px var(--line);margin-bottom:10px}
+    .mdrw .me .n{flex:1;min-width:0}.mdrw .me .n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdrw .me .n small{color:var(--mut)}
+    .mdrw .gh{font:9px/1 'Press Start 2P',monospace;color:var(--mut);margin:14px 4px 6px}
+    .mdrw .it,.mdrw button.it{all:unset;box-sizing:border-box;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;color:var(--txt);font:600 15px/1.2 var(--fb,system-ui);text-align:left;cursor:pointer;text-decoration:none;box-shadow:none;transform:none}
+    .mdrw .it::before,.mdrw .it::after{display:none!important}
+    .mdrw .it:hover,.mdrw .it:focus-visible{background:var(--field)}.mdrw .it:focus-visible{outline:2px solid #29e7ff;outline-offset:-2px}
+    .mdrw .it.on{background:var(--field);box-shadow:inset 3px 0 0 #ff4fd8}
+    .mdrw .it .e{width:26px;text-align:center;font-size:18px;flex:none}.mdrw .it .tg{margin-left:auto;font-size:11px;padding:3px 6px;background:#ff4fd8;color:#1b0626;font-weight:800}
+    .mdrw .it.gold{color:#ffd84a}
+  }
+  @media(max-width:760px) and (prefers-reduced-motion:reduce){.mdrw,.mdrw-bg{transition:none}}
   .mrc-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 16px}
   .mrc-top>div{background:var(--field);box-shadow:inset 0 0 0 1px var(--line);padding:10px 12px}.mrc-top small{display:block;color:var(--mut);font-size:12px}.mrc-top b{font-size:20px}
   .mrc-score b.w{color:#45e88f}.mrc-score b.l{color:#ff6b6b}
@@ -4181,6 +4220,71 @@ function mrcSec(){
   draw(); google.script.run.withSuccessHandler(r=>{ MRCA=r; draw(); }).withFailureHandler(()=>{}).getMrc(TOKEN); return s;
 }
 function mrcTabSet(r){ const t=$('#mrcTab'); if(!t) return; t.classList.toggle('hidden',!r.on); if(r.team) t.textContent='Прогнозы MRC '+r.team; }
+
+// ===================== МОБИЛЬНАЯ НАВИГАЦИЯ =====================
+// На телефоне: шапка (меню · монеты · аватар), нижнее меню (Главная · Мини-игры · CasiNight · Профиль · Меню) и боковое меню со всеми разделами.
+const MNAV_ICONS={
+  home:[{a:'currentColor'},['...aa...','..aaaa..','.aaaaaa.','aaaaaaaa','.aa..aa.','.aa..aa.','.aa..aa.','.aaaaaa.']],
+  games:[{a:'currentColor'},['........','.aaaaaa.','aaaaaaaa','a.aaa.aa','...aaa.a','a.aaa.aa','aaaaaaaa','.aa..aa.']],
+  casino:[{a:'#1b0626'},['..aaaa..','.a....a.','a..aa..a','a.a..a.a','a.a..a.a','a..aa..a','.a....a.','..aaaa..']],
+  user:[{a:'currentColor'},['..aaaa..','.aaaaaa.','.aaaaaa.','..aaaa..','........','.aaaaaa.','aaaaaaaa','aaaaaaaa']],
+  menu:[{a:'currentColor'},['........','aaaaaaaa','aaaaaaaa','........','aaaaaaaa','........','aaaaaaaa','aaaaaaaa']]
+};
+const MNAV_GROUPS=()=>[
+  ['Рейтинг',[{t:'list',lv:'table',e:'🏆',n:'Рейтинг игроков'},{t:'list',lv:'heroes',e:'🦸',n:'Персонажи'},{t:'list',lv:'exch',e:'📈',n:'Биржа'},{t:'troph',e:'🥇',n:'Трофеи'}]],
+  ['Игры',[{t:'games',e:'🎮',n:'Мини-игры'},{t:'slot',e:'🎰',n:'CasiNight',cls:'gold'},{t:'bets',e:'🔮',n:'Прогнозы'}].concat(CFG&&CFG.mrc&&CFG.mrc.on?[{t:'mrc',e:'⚔',n:'Прогнозы MRC '+(CFG.mrc.team||''),tag:'NEW'}]:[])],
+  ['Турнир',[{t:'tour',e:'🗓',n:'Турнир'},{t:'past',e:'📜',n:'Прошлые турниры'}]],
+  ['Мой профиль',[{t:'shop',e:'🛒',n:'Магазин'},{t:'prog',e:'⭐',n:'Прогресс и пропуск'}]],
+  ['Ещё',[{t:'guides',e:'📘',n:'Гайды'},{href:'https://t.me/+q_gHvuDFRW1iODg6',e:'✈',n:'Чат в Telegram'}].concat(ME&&(ME.isAdmin||ME.isMod)?[{t:'admin',e:'🛠',n:'Организатор'}]:[])]
+];
+function mnavGo(it){ mnavClose(); if(it.href){ window.open(it.href,'_blank','noopener'); return; }
+  show(it.t); if(it.lv) setLV(it.lv);
+  const sec=$('#'+it.t); if(sec&&it.t!=='list') sec.scrollIntoView({block:'start'}); else window.scrollTo({top:it.t==='list'&&!it.lv?0:($('.wrap>.tabs')||sec).getBoundingClientRect().top+scrollY-60}); }
+function mnavOpen(){ mnavDrawer(); document.body.classList.add('mdrw-on'); setTimeout(()=>{ const x=$('.mdrw .dx'); x&&x.focus(); },50); }
+function mnavClose(){ document.body.classList.remove('mdrw-on'); }
+function mnavDrawer(){
+  const d=$('#mdrw'); d.replaceChildren();
+  const h=el('div','dh'); h.append(el('b',null,'Console Play RU')); const x=el('button','dx','×'); x.type='button'; x.setAttribute('aria-label','Закрыть меню'); x.onclick=mnavClose; h.append(x); d.append(h);
+  const me=el('div','me');
+  if(ME){ const p=(ALL||[]).find(q=>q.uid===ME.uid); const av=p&&p.avatar?framed(avatarSvg(p.avatar,'sm'),p.look||{}):null; if(av) me.append(av);
+    const n=el('div','n'); n.append(el('b',null,ME.nick)); const c=el('small'); c.append(coinIcon(),' '+ME.coins+' монет'); n.append(c); me.append(n);
+    const lo=el('button','sbtn alt','Выйти'); lo.type='button'; lo.onclick=()=>{ mnavClose(); setToken(''); ME=null; renderAcct(); }; me.append(lo); }
+  else { me.append(el('div','n',ME?'':'Вы не вошли')); const li=el('button','sbtn','Войти'); li.type='button'; li.onclick=()=>{ mnavClose(); openLogin(); }; const rg=el('button','sbtn alt','Регистрация'); rg.type='button'; rg.onclick=()=>{ mnavClose(); show('reg'); }; me.append(li,rg); }
+  d.append(me);
+  MNAV_GROUPS().forEach(([g,items])=>{ d.append(el('div','gh',g)); items.forEach(it=>{ const b=el(it.href?'a':'button','it'+(it.cls?' '+it.cls:'')+(!it.href&&CUR_TAB===it.t&&(!it.lv||it.lv===LV)?' on':'')); if(it.href){ b.href=it.href; b.target='_blank'; b.rel='noopener'; } else b.type='button';
+    b.append(el('span','e',it.e), document.createTextNode(it.n)); if(it.tag) b.append(el('span','tg',it.tag)); b.onclick=e=>{ e.preventDefault(); mnavGo(it); }; d.append(b); }); });
+}
+function mnavTop(){
+  const t=$('#mtop'); if(!t) return; t.replaceChildren();
+  const mb=el('button','mb'); mb.type='button'; mb.setAttribute('aria-label','Открыть меню'); mb.append(pxSvg(MNAV_ICONS.menu)); mb.onclick=mnavOpen;
+  const lg=el('div','lg'); lg.append(document.createTextNode('CONSOLE '), el('b',null,'PLAY')); lg.onclick=()=>mnavGo({t:'list'});
+  t.append(mb,lg);
+  if(ME){ const c=el('button','mc'); c.type='button'; c.setAttribute('aria-label','Монеты: '+ME.coins+'. Открыть магазин'); c.append(coinIcon(), document.createTextNode(String(ME.coins))); c.onclick=()=>mnavGo({t:'shop'}); t.append(c);
+    const p=(ALL||[]).find(q=>q.uid===ME.uid); const av=el('button','mav'); av.type='button'; av.setAttribute('aria-label','Моя карточка'); const s=p&&p.avatar?avatarSvg(p.avatar,'sm'):pxSvg(MNAV_ICONS.user); av.append(s); av.onclick=()=>openCard(ME.uid); t.append(av); }
+  else { const c=el('button','mc'); c.type='button'; c.append(coinIcon(), document.createTextNode('Войти')); c.onclick=openLogin; t.append(c); }
+}
+function mnavBar(){
+  const b=$('#mbar'); if(!b) return; b.replaceChildren();
+  const it=(k,n,fn,cls,on)=>{ const x=el('button',(cls||'')+(on?' on':'')); x.type='button'; const ic=pxSvg(MNAV_ICONS[k]); if(cls==='mid'){ const i=el('i'); i.append(ic); x.append(i); } else x.append(ic); x.append(el('span',null,n)); x.onclick=fn; b.append(x); return x; };
+  const T=CUR_TAB, mine=T==='card'&&ME&&window.CARD_UID===ME.uid;
+  it('home','Главная',()=>mnavGo({t:'list'}),'',T==='list');
+  it('games','Мини-игры',()=>mnavGo({t:'games'}),'',T==='games');
+  it('casino','CasiNight',()=>mnavGo({t:'slot'}),'mid',T==='slot');
+  const pr=it('user',ME?'Профиль':'Войти',()=>{ if(ME) openCard(ME.uid); else openLogin(); },'',mine||T==='prog');
+  if(ME&&ME.daily&&!ME.daily.claimed) pr.append(el('span','dot'));
+  it('menu','Меню',mnavOpen,'',document.body.classList.contains('mdrw-on'));
+}
+(function(){
+  document.body.classList.add('mnav');
+  const top=el('div','mtop'); top.id='mtop'; document.body.prepend(top);
+  const bar=el('nav','mbar'); bar.id='mbar'; bar.setAttribute('aria-label','Основное меню'); document.body.append(bar);
+  const bg=el('div','mdrw-bg'); bg.onclick=mnavClose; const dr=el('div','mdrw'); dr.id='mdrw'; dr.setAttribute('role','dialog'); dr.setAttribute('aria-label','Все разделы'); document.body.append(bg,dr);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') mnavClose(); });
+  const _show=show; show=function(t){ _show.apply(this,arguments); try{ mnavBar(); }catch(e){} };
+  const _ra=renderAcct; renderAcct=function(){ _ra.apply(this,arguments); try{ mnavTop(); mnavBar(); }catch(e){} };
+  const _oc=openCard; openCard=function(u){ window.CARD_UID=u; _oc.apply(this,arguments); if(window.matchMedia('(max-width:760px)').matches){ const c=$('#card'); c&&c.scrollIntoView({block:'start'}); } };
+  mnavTop(); mnavBar();
+})();
 
 // ===================== TELEGRAM В КАРТОЧКЕ =====================
 var TGI=null, TG_POLL=null;
