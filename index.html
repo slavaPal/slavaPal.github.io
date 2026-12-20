@@ -2537,6 +2537,7 @@
     <button class="tab" data-t="prog">Прогресс</button>
     <button class="tab" data-t="tour" id="tabTour">Турнир</button>
     <button class="tab tab-mrc hidden" data-t="mrc" id="mrcTab">Прогнозы MRC</button>
+    <button class="tab" data-t="nora">Нора</button>
     <button class="tab" data-t="dle">Консольдл</button>
     <button class="tab" data-t="fantasy">Fantasy-лига</button>
     <button class="tab" data-t="squads">Сквады</button>
@@ -2654,6 +2655,7 @@
   <section id="guides" class="card hidden"><div class="gd-sub" id="gdSub"></div><div id="gdBody">Загрузка…</div></section>
   <section id="bets" class="card hidden"><div class="subnav subt tour-sub"><button type="button" class="tab" data-t="tour">Турнир</button><button type="button" class="tab" data-t="bracket">Сетка</button><button type="button" class="tab" data-t="bets">Прогнозы</button><button type="button" class="tab" data-t="past">Прошедшие турниры</button></div><div id="betsBody">Загрузка…</div></section>
   <section id="mrc" class="card hidden"><div id="mrcBody">Загрузка…</div></section>
+  <section id="nora" class="card hidden"><div id="noraAdm"></div><div id="noraRoot">Загрузка…</div></section>
   <section id="dle" class="card hidden"><div id="dleBody">Загрузка…</div></section>
   <section id="fantasy" class="card hidden"><div id="fanBody">Загрузка…</div></section>
   <section id="squads" class="card hidden"><div id="sqBody">Загрузка…</div></section>
@@ -2758,7 +2760,7 @@ let CUR_TAB='list';
 function show(t){
   if(typeof statHit==='function') setTimeout(()=>statHit(t),0);
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
-  ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','guides','bets','past','admin','mrc','dle','fantasy','squads'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
+  ['reg','list','card','shop','slot','games','prog','tour','bracket','troph','guides','bets','past','admin','mrc','dle','fantasy','squads','nora'].forEach(id=>$('#'+id).classList.toggle('hidden', id!==t));
   if(t==='bracket'||t==='bets'||t==='past') $('#tabTour').classList.add('on');
   if(t==='past') loadPast();
   CUR_TAB=t;
@@ -2774,6 +2776,7 @@ function show(t){
   if(t==='guides') loadGuides();
   if(t==='mrc') loadMrc();
   if(t==='dle') loadDle();
+  if(t==='nora') loadNora();
   if(t==='fantasy') loadFan();
   if(t==='squads') loadSq();
 }
@@ -4299,7 +4302,7 @@ const MNAV_ICONS={
 const MNAV_GROUPS=()=>[
   ['Рейтинг',[{t:'list',lv:'table',e:'🏆',n:'Рейтинг игроков'},{t:'list',lv:'heroes',e:'🦸',n:'Персонажи'},{t:'list',lv:'exch',e:'📈',n:'Биржа'},{t:'troph',e:'🥇',n:'Трофеи'}]],
   ['Лиги',[{t:'fantasy',e:'⚽',n:'Fantasy-лига',tag:'NEW'},{t:'squads',e:'🛡',n:'Сквады',tag:'NEW'}]],
-  ['Игры',[{t:'dle',e:'🧩',n:'Консольдл',tag:'NEW'},{t:'games',e:'🎮',n:'Мини-игры'},{t:'slot',e:'🎰',n:'CasiNight',cls:'gold'},{t:'bets',e:'🔮',n:'Прогнозы'}].concat(CFG&&CFG.mrc&&CFG.mrc.on?[{t:'mrc',e:'⚔',n:'Прогнозы MRC '+(CFG.mrc.team||''),tag:'NEW'}]:[])],
+  ['Игры',[{t:'nora',e:'🐇',n:'Нора Dark Zaichik',tag:'NEW'},{t:'dle',e:'🧩',n:'Консольдл'},{t:'games',e:'🎮',n:'Мини-игры'},{t:'slot',e:'🎰',n:'CasiNight',cls:'gold'},{t:'bets',e:'🔮',n:'Прогнозы'}].concat(CFG&&CFG.mrc&&CFG.mrc.on?[{t:'mrc',e:'⚔',n:'Прогнозы MRC '+(CFG.mrc.team||''),tag:'NEW'}]:[])],
   ['Турнир',[{t:'tour',e:'🗓',n:'Турнир'},{t:'past',e:'📜',n:'Прошлые турниры'}]],
   ['Мой профиль',[{t:'shop',e:'🛒',n:'Магазин'},{t:'prog',e:'⭐',n:'Прогресс и пропуск'}]],
   ['Ещё',[{t:'guides',e:'📘',n:'Гайды'},{href:'https://t.me/+q_gHvuDFRW1iODg6',e:'✈',n:'Чат в Telegram'}].concat(ME&&(ME.isAdmin||ME.isMod)?[{t:'admin',e:'🛠',n:'Организатор'}]:[])]
@@ -4352,7 +4355,7 @@ function mnavBar(){
   const _oc=openCard; openCard=function(u){ window.CARD_UID=u; _oc.apply(this,arguments); if(window.matchMedia('(max-width:760px)').matches){ const c=$('#card'); c&&c.scrollIntoView({block:'start'}); } };
   mnavTop(); mnavBar();
   // ссылка вида consoleplay.ru/#squads открывает нужную вкладку
-  const hs=(location.hash||'').slice(1); if(['dle','fantasy','squads','games','troph','shop','tour'].includes(hs)) setTimeout(()=>{ show(hs); const sc=$('#'+hs); sc&&sc.scrollIntoView({block:'start'}); },400);
+  const hs=(location.hash||'').slice(1); if(['nora','dle','fantasy','squads','games','troph','shop','tour'].includes(hs)) setTimeout(()=>{ show(hs); const sc=$('#'+hs); sc&&sc.scrollIntoView({block:'start'}); },400);
 })();
 
 // ===================== TELEGRAM В КАРТОЧКЕ =====================
@@ -6087,6 +6090,26 @@ function renderGames(){
 
 // ===================== КОНСОЛЬДЛ =====================
 let DLED=null;
+// ===== Нора Dark Zaichik: файлы игры лежат в папке nora/ рядом с сайтом и грузятся при первом открытии =====
+let NORA_LOADING=null;
+function noraFiles(){ if(NORA_LOADING) return NORA_LOADING; const v='?v=1';
+  const css=document.createElement('link'); css.rel='stylesheet'; css.href='nora/nora.css'+v; document.head.append(css);
+  const js=f=>new Promise((ok,no)=>{ const x=document.createElement('script'); x.src='nora/'+f+v; x.onload=ok; x.onerror=()=>no(new Error('Не загрузился файл nora/'+f+' — проверьте, что папка nora загружена на GitHub')); document.head.append(x); });
+  NORA_LOADING=js('nora-client-data.js').then(()=>js('nora-ui.js')).catch(e=>{ NORA_LOADING=null; throw e; }); return NORA_LOADING; }
+function noraCall(fn,args){ return new Promise((ok,no)=>{ google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](TOKEN,...(args||[])); }); }
+function loadNora(){ const root=$('#noraRoot');
+  if(!TOKEN||!ME){ root.replaceChildren(el('p',null,'Нора открывается после входа на сайт: нужен ваш профиль, монеты и аватар.')); return; }
+  noraFiles().then(()=>{ NZ.init({ root, assets:'nora/a/', call:noraCall, me:{nick:ME.nick, avatar:ME.avatar||''}, onCoins:c=>{ if(ME&&ME.coins!==c){ ME.coins=c; saveMe(ME); renderAcct(); } } }); noraAdmin(); })
+    .catch(e=>{ root.replaceChildren(el('p',null,e.message)); }); }
+function noraAdmin(){ const box=$('#noraAdm'); box.replaceChildren(); if(!(ME&&ME.isAdmin)) return;
+  const b=el('button','btn ghost','Записки игроков (модерация)'); b.type='button'; b.style.margin='0 0 10px';
+  b.onclick=()=>noraCall('adminNora',['list']).then(list=>{ box.replaceChildren(b); const t=el('div'); t.style.cssText='display:grid;gap:6px;margin:0 0 12px';
+    if(!list.length) t.append(el('p',null,'Записок пока нет.'));
+    list.forEach(n=>{ const r=el('div'); r.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid #3a2e66'+(n.status!=='ok'?';opacity:.5':'');
+      r.append(el('b',null,n.nick), el('span',null,'«'+n.text+'»'), el('small',null,n.field+' · клетка '+n.p+' · 👍'+n.likes+' · '+new Date(n.at).toLocaleString('ru')));
+      const x=el('button','btn ghost',n.status==='ok'?'Удалить':'Вернуть'); x.type='button'; x.onclick=()=>noraCall('adminNora',[n.status==='ok'?'delNote':'restoreNote',n.id]).then(()=>b.onclick()).catch(e=>alert(e.message)); r.append(x); t.append(r); });
+    box.append(t); }).catch(e=>alert(e.message));
+  box.append(b); }
 function loadDle(){ google.script.run.withSuccessHandler(d=>{ DLED=d; renderDle(); }).withFailureHandler(e=>{ $('#dleBody').textContent=e.message||String(e); }).getDle(TOKEN||''); }
 function renderDle(){
   const b=$('#dleBody'), D=DLED; b.replaceChildren(); if(!D) return;
