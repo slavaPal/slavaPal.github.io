@@ -115,11 +115,12 @@
   // ---------- действие → события → показ ----------
   function doAct(a, arg) {
     if (busy) return; busy = true; clearInterval(T); setBtns();
+    if (a === 'roll' && UI.die) { sfx('dice'); UI.die.innerHTML = ''; var dd = (arg ? [1, 2] : [1]).map(function () { var x = el('div', 'die roll'); UI.die.append(x); return x; }); clearInterval(UI.spin); UI.spin = setInterval(function () { dd.forEach(function (x) { x.innerHTML = dieSvg(1 + Math.floor(Math.random() * 6)); }); }, 80); }
     return C.call('noraAct', [a, arg]).then(function (o) {
       var old = V; V = o.view; setCoins(V.coins);
       if (a === 'start') { busy = false; game(); return play(o.ev, old); }
       return play(o.ev, old);
-    }).catch(function (e) { busy = false; setBtns(); err(e); });
+    }).catch(function (e) { clearInterval(UI.spin); busy = false; setBtns(); err(e); });
   }
   function play(ev, old) {
     var q = Promise.resolve(); ev.forEach(function (e) { q = q.then(function () { return show(e); }); });
@@ -129,7 +130,7 @@
   function show(e) {
     var r = V.run;
     switch (e.e) {
-      case 'roll': sfx('dice'); return rollAnim(e.d);
+      case 'roll': if (!UI.spin) sfx('dice'); return rollAnim(e.d);
       case 'step': UI.pos = e.p; place(true); return sleep(170);
       case 'jump': UI.pos = e.p; place(true); if (e.trap) return msg('dz', 'joy', 'Ха! Обратно на старт поля.'); return sleep(350);
       case 'pick': lg('Подобрано: ' + e.got + '/' + e.n); fxText('+' + (K.ERRANDS[UI.g].ic || '✦'), K.ERRANDS[UI.g].col || '#ffd27a'); sfx('coin'); UI.picked = (UI.picked || 0) + 1; return sleep(120);
@@ -189,8 +190,8 @@
     return talk(g, lines); }
   function intro(fid) { var Fd = K.FIELDS.find(function (x) { return x.id === fid; }), g = K.G[Fd.g];
     return talk('dz', [['sly', V.run.fi === 0 ? 'Добро пожаловать на уровень «' + LVK(V.run.lv).n + '». Первое поле — ' + Fd.name + '.' : 'Поле второе — ' + Fd.name + '. Здесь сторожит ' + g.name + '.'], ['calm', 'Страж ждёт в конце тропы. Светящиеся печати — места, где он может с тобой заговорить. Кидай кубик.']]); }
-  function rollAnim(d) { return new Promise(function (res) { UI.die.innerHTML = ''; var ds = d.map(function () { var x = el('div', 'die roll'); UI.die.append(x); return x; }), n = 0;
-    var sp = setInterval(function () { ds.forEach(function (x) { x.innerHTML = dieSvg(1 + Math.floor(Math.random() * 6)); }); if (++n > 6) { clearInterval(sp); ds.forEach(function (x, i) { x.innerHTML = dieSvg(d[i], d.length > 1 && d[0] === d[1]); }); lg(d.length > 1 ? 'Два кубика: ' + d[0] + ' + ' + d[1] + ' = ' + (d[0] + d[1]) : 'Кубик: ' + d[0]); setTimeout(res, 150); } }, 70); }); }
+  function rollAnim(d) { var had = !!UI.spin; clearInterval(UI.spin); UI.spin = null; return new Promise(function (res) { UI.die.innerHTML = ''; var ds = d.map(function () { var x = el('div', 'die roll'); UI.die.append(x); return x; }), n = 0;
+    var sp = setInterval(function () { ds.forEach(function (x) { x.innerHTML = dieSvg(1 + Math.floor(Math.random() * 6)); }); if (++n > (had ? 2 : 6)) { clearInterval(sp); ds.forEach(function (x, i) { x.innerHTML = dieSvg(d[i], d.length > 1 && d[0] === d[1]); }); lg(d.length > 1 ? 'Два кубика: ' + d[0] + ' + ' + d[1] + ' = ' + (d[0] + d[1]) : 'Кубик: ' + d[0]); setTimeout(res, 150); } }, 70); }); }
 
   // ---------- экран поля ----------
   function game() {
