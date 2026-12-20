@@ -957,6 +957,17 @@
   @media(max-width:560px){.dr-top{flex-wrap:wrap;gap:12px}.dr-ring{width:60px;height:60px}.dr-ring::before{width:48px;height:48px}.dr-team{font-size:16px}.dr-flash b{font-size:20px}}
   @media (prefers-reduced-motion:reduce){.raid-art .boss-svg,.raid-btn.claim,.wrap-btn,.dr-top.mine,.dr-ring.low b{animation:none!important}.pk-flip{transition:none}}
   /* CasiNight — самая яркая вкладка: переливается золотом и неоном, по ней пробегает блик */
+  /* кнопка норы: тёмная, с горящими глазами зайчика */
+  body .tab.t-nora,body.chrome-titles[data-theme=neonarcade] .tab.t-nora,body[data-theme] .tab.t-nora{position:relative;display:inline-flex;align-items:center;gap:9px;overflow:visible;transform:none;clip-path:none;border-radius:12px;border:2px solid #9d7bff;padding:9px 16px 9px 12px;background:radial-gradient(120% 140% at 15% 50%,#3b1f8a 0,#160b33 55%,#07040f 100%);color:#efe9ff;-webkit-text-fill-color:#efe9ff;text-shadow:0 0 8px rgba(157,123,255,.9);font:800 14px/1.1 var(--fb);text-transform:none;letter-spacing:.2px;box-shadow:0 0 0 1px #2a1a55,0 0 18px rgba(124,77,255,.55),inset 0 0 14px rgba(124,77,255,.35);animation:nzPulse 2.6s ease-in-out infinite}
+  body .tab.t-nora span{position:relative;z-index:1}
+  body .tab.t-nora em{font:800 9px/1 var(--fb);font-style:normal;padding:3px 5px;border-radius:5px;background:#ff3b6b;color:#fff;-webkit-text-fill-color:#fff;text-shadow:none;letter-spacing:.5px}
+  body .tab.t-nora .nz-eyes{display:inline-flex;gap:5px;padding:5px 6px;border-radius:8px;background:#05030b;box-shadow:inset 0 0 0 1px #3b2a7a}
+  body .tab.t-nora .nz-eyes b{width:7px;height:7px;background:#8f6bff;box-shadow:0 0 6px #b79bff,0 0 12px #7c4dff;animation:nzBlink 4s steps(1) infinite}
+  body .tab.t-nora:hover{filter:brightness(1.15);box-shadow:0 0 0 1px #2a1a55,0 0 26px rgba(157,123,255,.85),inset 0 0 16px rgba(124,77,255,.5)}
+  body .tab.t-nora.on{border-color:#fff;box-shadow:0 0 0 2px #9d7bff,0 0 28px rgba(157,123,255,.95),inset 0 0 18px rgba(124,77,255,.55)}
+  @keyframes nzPulse{50%{box-shadow:0 0 0 1px #2a1a55,0 0 28px rgba(124,77,255,.8),inset 0 0 18px rgba(124,77,255,.5)}}
+  @keyframes nzBlink{0%,93%{transform:scaleY(1)}94%,97%{transform:scaleY(.15)}}
+  @media (prefers-reduced-motion:reduce){body .tab.t-nora,body .tab.t-nora .nz-eyes b{animation:none}}
   body .tab.t-slot,body.chrome-titles[data-theme=neonarcade] .tab.t-slot{position:relative;overflow:hidden;color:#1b0626;text-shadow:none;background:linear-gradient(100deg,#ffd84a,#ff8a3d,#ff4fd8,#a64dff,#29e7ff,#ffd84a);background-size:400% 100%;animation:casGrad 6s linear infinite,casGlow 1.8s ease-in-out infinite;box-shadow:0 -3px 0 0 #fff3b0,0 3px 0 0 #b8860b,-3px 0 0 0 #ffd84a,3px 0 0 0 #ffd84a}
   body .tab.t-slot span,body.chrome-titles[data-theme=neonarcade] .tab.t-slot span{position:relative;z-index:1;background:none;color:#1b0626;-webkit-text-fill-color:#1b0626;animation:none;font-weight:800}
   body .tab.t-slot span::before{content:'✦ ';color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 6px #fff}
@@ -2533,11 +2544,11 @@
   </div>
   <div class="tabs">
     <button class="tab on" data-t="list">Игроки и рейтинг</button>
+    <button class="tab t-nora" data-t="nora" title="Нора Dark Zaichik — игра с кубиками, вопросами и стражами"><i class="nz-eyes" aria-hidden="true"><b></b><b></b></i><span>Нора Dark Zaichik</span><em>NEW</em></button>
     <button class="tab" data-t="shop">Магазин</button>
     <button class="tab" data-t="prog">Прогресс</button>
     <button class="tab" data-t="tour" id="tabTour">Турнир</button>
     <button class="tab tab-mrc hidden" data-t="mrc" id="mrcTab">Прогнозы MRC</button>
-    <button class="tab" data-t="nora">Нора</button>
     <button class="tab" data-t="dle">Консольдл</button>
     <button class="tab" data-t="fantasy">Fantasy-лига</button>
     <button class="tab" data-t="squads">Сквады</button>
