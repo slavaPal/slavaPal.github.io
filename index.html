@@ -6103,14 +6103,19 @@ function renderGames(){
 let DLED=null;
 // ===== Нора Dark Zaichik: файлы игры лежат в папке nora/ рядом с сайтом и грузятся при первом открытии =====
 let NORA_LOADING=null;
-function noraFiles(){ if(NORA_LOADING) return NORA_LOADING; const v='?v=1';
-  const css=document.createElement('link'); css.rel='stylesheet'; css.href='nora/nora.css'+v; document.head.append(css);
+function noraFiles(){ if(NORA_LOADING) return NORA_LOADING; const v='?v=2';
   const js=f=>new Promise((ok,no)=>{ const x=document.createElement('script'); x.src='nora/'+f+v; x.onload=ok; x.onerror=()=>no(new Error('Не загрузился файл nora/'+f+' — проверьте, что папка nora загружена на GitHub')); document.head.append(x); });
   NORA_LOADING=js('nora-client-data.js').then(()=>js('nora-ui.js')).catch(e=>{ NORA_LOADING=null; throw e; }); return NORA_LOADING; }
 function noraCall(fn,args){ return new Promise((ok,no)=>{ google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](TOKEN,...(args||[])); }); }
-function loadNora(){ const root=$('#noraRoot');
-  if(!TOKEN||!ME){ root.replaceChildren(el('p',null,'Нора открывается после входа на сайт: нужен ваш профиль, монеты и аватар.')); return; }
-  noraFiles().then(()=>{ NZ.init({ root, assets:'nora/a/', call:noraCall, me:{nick:ME.nick, avatar:ME.avatar||''}, onCoins:c=>{ if(ME&&ME.coins!==c){ ME.coins=c; saveMe(ME); renderAcct(); } } }); noraAdmin(); })
+// игра живёт в своём «теневом» блоке: стили сайта её не задевают, а её стили — сайт
+let NORA_SR=null;
+function noraMount(){ const host=$('#noraRoot'); if(!NORA_SR){ host.replaceChildren(); NORA_SR=host.attachShadow({mode:'open'}); const st=document.createElement('style'); st.textContent=':host{display:block}'; NORA_SR.append(st); }
+  let m=NORA_SR.querySelector('.nzm'); if(!m){ m=document.createElement('div'); m.className='nzm'; NORA_SR.append(m); } return m; }
+function noraCss(){ return new Promise(ok=>{ if(NORA_SR.querySelector('link')) return ok(); const l=document.createElement('link'); l.rel='stylesheet'; l.href='nora/nora.css?v=2'; l.onload=ok; l.onerror=ok; NORA_SR.prepend(l); }); }
+function loadNora(){ const root=noraMount();
+  if(!TOKEN||!ME){ root.replaceChildren(el('p',null,'Нора открывается после входа на сайт: нужен ваш профиль, монеты и аватар.')); root.style.cssText='color:#cfc6ee;padding:16px'; return; }
+  root.style.cssText='';
+  noraFiles().then(noraCss).then(()=>{ NZ.init({ root, assets:'nora/a/', call:noraCall, me:{nick:ME.nick, avatar:ME.avatar||''}, onCoins:c=>{ if(ME&&ME.coins!==c){ ME.coins=c; saveMe(ME); renderAcct(); } } }); noraAdmin(); })
     .catch(e=>{ root.replaceChildren(el('p',null,e.message)); }); }
 function noraAdmin(){ const box=$('#noraAdm'); box.replaceChildren(); if(!(ME&&ME.isAdmin)) return;
   const b=el('button','btn ghost','Записки игроков (модерация)'); b.type='button'; b.style.margin='0 0 10px';
