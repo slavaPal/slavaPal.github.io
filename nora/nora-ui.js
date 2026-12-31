@@ -170,7 +170,7 @@
       case 'cut': return;
       case 'field': if (UI.fid !== e.id) game(); return intro(e.id);
       case 'start': return;
-      case 'end': sfx('win'); return endScreen(true, 'Уровень «' + LVK(e.lv).n + '» пройден', 'Приз ' + e.prize + ' + копилка ' + e.bank + ' = ' + e.tot + ' монет.' + (e.title ? ' Титул: «' + e.title + '».' : ''));
+      case 'end': sfx('win'); return endScreen(true, 'Уровень «' + LVK(e.lv).n + '» пройден', 'Приз ' + e.prize + ' + копилка ' + e.bank + ' = ' + e.tot + ' монет.' + (e.rep ? ' Повторное прохождение — награда меньше, полный приз только за первое.' : '') + (e.title ? ' Титул «' + e.title + '» уже в профиле — наденьте его в магазине.' : ''));
       case 'over': sfx('lose'); var lo = e.g === 'dz' ? ['joy', 'Жизни кончились. Копилка сгорела.'] : K.G[e.g].lose[0]; if (UI.D && e.g !== 'dz') arena('win');
         return msg(e.g, lo[0], lo[1]).then(function () { return endScreen(false, 'Нора тебя проглотила', 'Копилка (' + e.burn + ') сгорела. Уровень начнётся сначала — вход снова платный.'); });
     }
@@ -265,7 +265,7 @@
   function renderPend() {
     var r = V.run; if (!r || !UI.dl || busy) return; var p = r.pend; wait = false; stat();
     if (!p) { if (UI.D && !r.duel) { var a = UI.bw.querySelector('.arena'); if (a) a.remove(); UI.D = null; }
-      say('dz', 'sly', V.rolls > 0 ? pick(['Кидай. Нора ждёт.', 'Твой ход.', 'Кубик сам себя не бросит.']) : 'Броски на сегодня кончились. Нора откроется завтра — прогресс сохранится.'); return; }
+      say('dz', 'sly', V.rolls > 0 ? pick(['Кидай. Нора ждёт.', 'Твой ход.', 'Кубик сам себя не бросит.']) : 'Броски на сегодня кончились. Новые 30 бросков — в 00:00 по Москве, заход и копилка сохранятся.'); return; }
     if (p.t === 'q') return qBox(p);
     var g = p.g || UI.g, gg = K.G[g] || K.G.dz;
     if (p.kind === 'errand') return say(g, 'calm', 'У меня есть поручение. ' + K.ERRANDS[g].t + ' Сделаешь — буду мягче в дуэли.', [{ t: 'Взяться за поручение', sub: 'выполнил — у стража −1 сердце, +монеты, отношения теплеют', fn: function () { doAct('choose', 'take'); } }, { t: 'Отказаться', sub: 'отношения чуть холоднее', fn: function () { doAct('choose', 'no'); } }]);
