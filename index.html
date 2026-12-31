@@ -3235,7 +3235,7 @@ function fmtLeft(ms){ const s=Math.max(0,Math.floor(ms/1000)), d=Math.floor(s/86
 let TICK=null;
 function tickers(){ clearInterval(TICK); TICK=setInterval(()=>{ const ns=document.querySelectorAll('[data-end]'); if(!ns.length){ clearInterval(TICK); TICK=null; return; } ns.forEach(n=>n.textContent=fmtLeft(Number(n.dataset.end)-Date.now())); },1000); }
 function timerEl(ms){ const t=el('b','timer',fmtLeft(ms)); t.dataset.end=String(Date.now()+ms); setTimeout(tickers,0); return t; }
-const itemValue = it => !it ? 0 : it.custom ? 2000 : it.setReward ? 1500 : it.coll ? 1000 : it.pass ? 400 : it.limit ? it.price*2 : it.price || (it.lvl ? it.lvl*25 : it.need ? it.need*12 : 0);
+const itemValue = it => !it ? 0 : it.custom ? 2000 : it.setReward ? 1500 : it.coll ? 1000 : it.nora ? 1200 : it.pass ? 400 : it.limit ? it.price*2 : it.price || (it.lvl ? it.lvl*25 : it.need ? it.need*12 : 0);
 function lookValue(l){ if(!l) return 0; let v=0; Object.keys(l).forEach(s=>{ if(s[0]==='_') return; const it=SHOPBY[l[s]]; if(!it) return; v+=itemValue(it); const st=l._st&&l._st[s]; if(st>1) v+=starCost(it,2)+(st>2?starCost(it,3):0); }); if(l._inf===6) v+=1000; return v; }
 
 // --- перчатка бесконечности: 6 гнёзд, горят собранные камни
@@ -3298,7 +3298,7 @@ function tryOn(it){
   else { buy.disabled=ME.coins<priceOf(it); buy.onclick=()=>{ act('buyItem',[TOKEN,it.id]); close(); }; }
   const x=el('button','btn ghost','Закрыть'); x.type='button'; x.onclick=close; row.append(buy,x); bx.append(row);
 }
-function canBuy(it){ return it.price>0 && !it.need && !it.lvl && !it.pass && !it.coll && !it.setReward && inSeason(it) && !(it.limit && (SXo().lim||{})[it.id]>=it.limit); }
+function canBuy(it){ return it.price>0 && !it.nora && !it.need && !it.lvl && !it.pass && !it.coll && !it.setReward && inSeason(it) && !(it.limit && (SXo().lim||{})[it.id]>=it.limit); }
 // --- подарок вещи
 function giftDlg(it){
   const {bx,close}=modalBox('Подарить «'+it.name+'»');
@@ -3333,7 +3333,7 @@ function shopCard(it, opt){
   c.append(el('span','rar '+(it.rarity||'common'),RAR_RU[it.rarity||'common']));
   if(it.stone){ const sd=el('span','stone-dot'); sd.style.setProperty('--sc',STONES[it.stone][1]); sd.title='Камень '+STONES[it.stone][0]; c.append(sd); }
   c.append(itemPreview(it, own?myStars(it.id):1), el('div','nm',it.name));
-  if(own && (it.price||it.lvl||it.need||it.coll||it.pass||it.set||it.setReward)) c.append(starsEl(myStars(it.id)));
+  if(own && (it.price||it.lvl||it.need||it.coll||it.pass||it.set||it.setReward||it.nora)) c.append(starsEl(myStars(it.id)));
   if(it.months) c.append(el('div','ss','Сезонный: только в '+it.months.map(m=>MON_RU[m]).join(' и ')));
   if(it.limit){ const sold=(SXo().lim||{})[it.id]||0, left=Math.max(0,it.limit-sold); const lb=el('div','limbar'); const i=el('i'); i.style.width=Math.round(sold/it.limit*100)+'%'; lb.append(i);
     const no=ME&&ME.look&&ME.look._no&&on?ME.look._no[it.slot]:0;
@@ -3343,6 +3343,7 @@ function shopCard(it, opt){
   else if(it.need) pr.append(document.createTextNode('за '+it.need+' пришельцев'));
   else if(it.pass) pr.append(document.createTextNode('только в пропуске'));
   else if(it.coll) pr.append(document.createTextNode('за коллекцию'));
+  else if(it.nora) pr.append(document.createTextNode('за Нору'));
   else if(it.setReward) pr.append(document.createTextNode('за все 6 камней'));
   else { pr.append(coinIcon()); const sp=priceOf(it); if(sp!==it.price){ pr.append(el('s','oldp',String(it.price))); pr.append(el('b','newp',String(sp))); } else pr.append(document.createTextNode(String(it.price))); }
   c.append(pr);
@@ -3352,7 +3353,7 @@ function shopCard(it, opt){
   else if(own){ btn.textContent='Надеть'; btn.onclick=()=>act('equipItem',[TOKEN,it.slot,it.id]); }
   else if(it.lvl){ btn.textContent='Откроется на '+it.lvl+' уровне'; btn.disabled=true; }
   else if(it.need){ btn.textContent='Поймано '+ME.caught+' из '+it.need; btn.disabled=true; }
-  else if(it.pass||it.coll||it.setReward){ btn.textContent='Пока не получено'; btn.disabled=true; }
+  else if(it.pass||it.coll||it.setReward||it.nora){ btn.textContent='Пока не получено'; btn.disabled=true; }
   else if(!inSeason(it)){ btn.textContent='Не сезон'; btn.disabled=true; }
   else if(it.limit && ((SXo().lim||{})[it.id]||0)>=it.limit){ btn.textContent='Распродано'; btn.disabled=true; }
   else { const p=priceOf(it); btn.textContent = ME.coins>=p ? 'Купить' : 'Не хватает монет'; btn.disabled = ME.coins<p; btn.onclick=()=>act('buyItem',[TOKEN,it.id]); }
@@ -4569,6 +4570,13 @@ function renderStats(){
   const rb=el('button','sbtn alt','Обновить'); rb.type='button'; rb.onclick=()=>{ b.textContent='Загрузка…'; loadStats(); }; b.append(rb);
 }
 // отметка захода и открытых вкладок (случайный id браузера, без личных данных)
+// ошибки в браузере → организатору (не больше 5 разных за визит)
+(function(){ const sent={}; let n=0;
+  function rep(msg, where){ try{ msg=String(msg||'').slice(0,300); if(!msg||/ResizeObserver|Script error\.?$/.test(msg)) return; const k=msg+'|'+where; if(sent[k]||n>=5) return; sent[k]=1; n++;
+    google.script.run.withFailureHandler(()=>{}).logClientErr(statVid(), (typeof TOKEN!=='undefined'&&TOKEN)||'', msg, where, (typeof CUR_TAB!=='undefined'&&CUR_TAB)||'', navigator.userAgent); }catch(e){} }
+  window.addEventListener('error', e=>{ if(e.target&&e.target!==window){ if(!/^(SCRIPT|LINK)$/.test(e.target.tagName||'')) return; return rep('Не загрузился файл', String(e.target.src||e.target.href).replace(location.origin,'')); } rep(e.message, String(e.filename||'').replace(location.origin,'')+':'+e.lineno+':'+e.colno); }, true);
+  window.addEventListener('unhandledrejection', e=>{ const r=e.reason; rep('Promise: '+(r&&r.message||r), String(r&&r.stack||'').split('\n')[1]||''); });
+})();
 function statVid(){ let v=''; try{ v=localStorage.getItem('cpr_vid')||''; if(!v){ v=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4); localStorage.setItem('cpr_vid',v); } }catch(e){ v='anon'+Math.random().toString(36).slice(2,8); } return v; }
 function statHit(tab){ const SS=window.__statSeen=window.__statSeen||{}; if(SS[tab]) return; SS[tab]=1; try{ google.script.run.withFailureHandler(()=>{}).statHit(statVid(), TOKEN||'', tab); }catch(e){} }
 
@@ -6103,7 +6111,7 @@ function renderGames(){
 let DLED=null;
 // ===== Нора Dark Zaichik: файлы игры лежат в папке nora/ рядом с сайтом и грузятся при первом открытии =====
 let NORA_LOADING=null;
-function noraFiles(){ if(NORA_LOADING) return NORA_LOADING; const v='?v=2';
+function noraFiles(){ if(NORA_LOADING) return NORA_LOADING; const v='?v=3';
   const js=f=>new Promise((ok,no)=>{ const x=document.createElement('script'); x.src='nora/'+f+v; x.onload=ok; x.onerror=()=>no(new Error('Не загрузился файл nora/'+f+' — проверьте, что папка nora загружена на GitHub')); document.head.append(x); });
   NORA_LOADING=js('nora-client-data.js').then(()=>js('nora-ui.js')).catch(e=>{ NORA_LOADING=null; throw e; }); return NORA_LOADING; }
 function noraCall(fn,args){ return new Promise((ok,no)=>{ google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](TOKEN,...(args||[])); }); }
